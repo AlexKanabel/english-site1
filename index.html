@@ -16,6 +16,7 @@
             --bg-warm: #F5F0E8;
             --text: #2D2A26;
             --text-light: #6B6560;
+            --text-done: #A8A29E;
             --accent-lex: #E07A5F;
             --accent-lex-hover: #C96A52;
             --accent-grm: #3D405B;
@@ -119,19 +120,6 @@
             color: var(--text);
         }
 
-        .streak-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: linear-gradient(135deg, #F4A261, #E07A5F);
-            color: white;
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 24px;
-        }
-
         .progress-section {
             margin-bottom: 24px;
         }
@@ -167,20 +155,21 @@
         .progress-fill.grm { background: linear-gradient(90deg, #81B29A, #5E8B73); }
         .progress-fill.total { background: linear-gradient(90deg, #E07A5F, #3D405B); }
 
-        .topic-progress-list {
+        /* Cabinet Topic Progress List */
+        .cabinet-topic-progress-list {
             margin-top: 20px;
-            max-height: 240px;
+            max-height: 280px;
             overflow-y: auto;
         }
 
-        .topic-progress-item {
+        .cabinet-topic-progress-item {
             display: flex;
             align-items: center;
             gap: 12px;
             margin-bottom: 14px;
         }
 
-        .topic-progress-item span {
+        .cabinet-topic-progress-item span {
             font-size: 13px;
             color: var(--text-light);
             width: 100px;
@@ -189,12 +178,12 @@
             text-overflow: ellipsis;
         }
 
-        .topic-progress-item .progress-bar {
+        .cabinet-topic-progress-item .progress-bar {
             flex: 1;
             height: 6px;
         }
 
-        .topic-progress-item .percent {
+        .cabinet-topic-progress-item .percent {
             font-size: 13px;
             font-weight: 600;
             color: var(--text);
@@ -320,7 +309,7 @@
         }
 
         .direction-card.open .topics-list {
-            max-height: 2000px;
+            max-height: 3000px;
         }
 
         .topics-inner {
@@ -350,9 +339,46 @@
             background: rgba(0,0,0,0.02);
         }
 
+        .topic-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topic-progress-bar {
+            flex: 1;
+            height: 6px;
+            background: var(--bg-warm);
+            border-radius: 50px;
+            overflow: hidden;
+            max-width: 200px;
+        }
+
+        .topic-progress-fill {
+            height: 100%;
+            border-radius: 50px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .lex-section .topic-progress-fill { background: linear-gradient(90deg, #F4A261, #E07A5F); }
+        .grm-section .topic-progress-fill { background: linear-gradient(90deg, #81B29A, #5E8B73); }
+
+        .topic-progress-percent {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+            min-width: 36px;
+            text-align: right;
+        }
+
         .topic-name {
             font-size: 16px;
             font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .topic-count {
@@ -382,7 +408,7 @@
         }
 
         .topic-item.open .subtopics-list {
-            max-height: 800px;
+            max-height: 1200px;
         }
 
         .subtopics-inner {
@@ -393,7 +419,9 @@
         }
 
         .subtopic-link {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 12px;
             padding: 12px 16px;
             border-radius: 8px;
             text-decoration: none;
@@ -401,11 +429,11 @@
             font-size: 15px;
             transition: all 0.2s ease;
             border-left: 3px solid transparent;
+            cursor: pointer;
         }
 
         .subtopic-link:hover {
             background: var(--card);
-            border-left-color: var(--accent-lex);
             padding-left: 20px;
         }
 
@@ -417,6 +445,55 @@
             border-left-color: var(--accent-grm);
         }
 
+        /* Checkbox */
+        .subtopic-checkbox {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            border: 2px solid rgba(45, 42, 38, 0.25);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .subtopic-checkbox svg {
+            width: 14px;
+            height: 14px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .subtopic-checkbox.checked {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .subtopic-checkbox.checked svg {
+            opacity: 1;
+        }
+
+        .subtopic-link.done .subtopic-checkbox {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .subtopic-link.done .subtopic-checkbox svg {
+            opacity: 1;
+        }
+
+        .subtopic-link.done .subtopic-name {
+            text-decoration: line-through;
+            color: var(--text-done);
+        }
+
+        .subtopic-name {
+            transition: color 0.2s ease;
+        }
+
         /* Responsive */
         @media (max-width: 640px) {
             .header { padding: 0 20px; }
@@ -425,6 +502,7 @@
             .direction-header { padding: 20px 24px; }
             .topics-inner { padding: 0 24px 20px; }
             .cabinet-dropdown { width: calc(100vw - 40px); right: -10px; }
+            .topic-progress-bar { max-width: 100px; }
         }
 
         /* Scrollbar */
@@ -432,6 +510,7 @@
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(45,42,38,0.15); border-radius: 10px; }
     </style>
+<base target="_blank">
 </head>
 <body>
 
@@ -445,41 +524,37 @@
             <div class="cabinet-dropdown" id="cabinetDropdown">
                 <div class="cabinet-title">Твій прогрес</div>
 
-                <div class="streak-badge">
-                    🔥 12 днів підряд
-                </div>
-
                 <div class="progress-section">
                     <div class="progress-label">
                         <span>Загальний прогрес</span>
-                        <strong>34%</strong>
+                        <strong id="totalProgressLabel">0%</strong>
                     </div>
                     <div class="progress-bar">
-                        <div class="progress-fill total" style="width: 34%"></div>
+                        <div class="progress-fill total" id="totalProgressBar" style="width: 0%"></div>
                     </div>
                 </div>
 
                 <div class="progress-section">
                     <div class="progress-label">
                         <span>Лексика</span>
-                        <strong>8/35 тем</strong>
+                        <strong id="lexProgressLabel">0%</strong>
                     </div>
                     <div class="progress-bar">
-                        <div class="progress-fill lex" style="width: 23%"></div>
+                        <div class="progress-fill lex" id="lexProgressBar" style="width: 0%"></div>
                     </div>
                 </div>
 
                 <div class="progress-section">
                     <div class="progress-label">
                         <span>Граматика</span>
-                        <strong>17/73 тем</strong>
+                        <strong id="grmProgressLabel">0%</strong>
                     </div>
                     <div class="progress-bar">
-                        <div class="progress-fill grm" style="width: 23%"></div>
+                        <div class="progress-fill grm" id="grmProgressBar" style="width: 0%"></div>
                     </div>
                 </div>
 
-                <div class="topic-progress-list" id="topicProgressList">
+                <div class="cabinet-topic-progress-list" id="cabinetTopicProgressList">
                     <!-- Generated by JS -->
                 </div>
             </div>
@@ -611,6 +686,79 @@
             }
         ];
 
+        // ==================== STATE ====================
+
+        // Load done subtopics from localStorage
+        function loadDoneSubtopics() {
+            try {
+                const saved = localStorage.getItem('nmt_done_subtopics');
+                return saved ? JSON.parse(saved) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveDoneSubtopics(done) {
+            try {
+                localStorage.setItem('nmt_done_subtopics', JSON.stringify(done));
+            } catch (e) {}
+        }
+
+        let doneSubtopics = loadDoneSubtopics();
+
+        function getSubtopicKey(topicName, subtopicName) {
+            return topicName + "::" + subtopicName;
+        }
+
+        function isSubtopicDone(topicName, subtopicName) {
+            return !!doneSubtopics[getSubtopicKey(topicName, subtopicName)];
+        }
+
+        function toggleSubtopicDone(topicName, subtopicName) {
+            const key = getSubtopicKey(topicName, subtopicName);
+            if (doneSubtopics[key]) {
+                delete doneSubtopics[key];
+            } else {
+                doneSubtopics[key] = true;
+            }
+            saveDoneSubtopics(doneSubtopics);
+            renderAll();
+        }
+
+        function getTopicProgress(topic) {
+            const total = topic.subtopics.length;
+            if (total === 0) return 0;
+            const done = topic.subtopics.filter(st => isSubtopicDone(topic.name, st)).length;
+            return Math.round((done / total) * 100);
+        }
+
+        function getSectionProgress(topics) {
+            let totalSubtopics = 0;
+            let doneSubtopics = 0;
+            topics.forEach(t => {
+                totalSubtopics += t.subtopics.length;
+                t.subtopics.forEach(st => {
+                    if (isSubtopicDone(t.name, st)) doneSubtopics++;
+                });
+            });
+            if (totalSubtopics === 0) return 0;
+            return Math.round((doneSubtopics / totalSubtopics) * 100);
+        }
+
+        function getTotalProgress() {
+            const allTopics = [...lexTopics, ...grmTopics];
+            let totalSubtopics = 0;
+            let done = 0;
+            allTopics.forEach(t => {
+                totalSubtopics += t.subtopics.length;
+                t.subtopics.forEach(st => {
+                    if (isSubtopicDone(t.name, st)) done++;
+                });
+            });
+            if (totalSubtopics === 0) return 0;
+            return Math.round((done / totalSubtopics) * 100);
+        }
+
         // ==================== HELPERS ====================
 
         function toSlug(text) {
@@ -623,18 +771,36 @@
 
         // ==================== RENDER ====================
 
-        function createSubtopicLink(subtopic, type) {
+        function createSubtopicLink(subtopic, topicName, type) {
             const slug = toSlug(subtopic);
             const folder = type === 'lex' ? 'lexicon' : 'grammar';
-            return `<a href="${folder}/${slug}.html" class="subtopic-link">${subtopic}</a>`;
+            const done = isSubtopicDone(topicName, subtopic);
+            const doneClass = done ? 'done' : '';
+            return `
+                <div class="subtopic-link ${doneClass}" onclick="handleSubtopicClick(event, '${topicName.replace(/'/g, "\'")}', '${subtopic.replace(/'/g, "\'")}')">
+                    <div class="subtopic-checkbox ${done ? 'checked' : ''}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <span class="subtopic-name">${subtopic}</span>
+                </div>
+            `;
         }
 
         function createTopicItem(topic, type) {
-            const subtopicsHtml = topic.subtopics.map(st => createSubtopicLink(st, type)).join('');
+            const progress = getTopicProgress(topic);
+            const subtopicsHtml = topic.subtopics.map(st => createSubtopicLink(st, topic.name, type)).join('');
             return `
                 <div class="topic-item" data-topic="${toSlug(topic.name)}">
                     <div class="topic-header" onclick="toggleTopic(this)">
-                        <span class="topic-name">${topic.name}</span>
+                        <div class="topic-header-left">
+                            <span class="topic-name">${topic.name}</span>
+                            <div class="topic-progress-bar">
+                                <div class="topic-progress-fill" style="width: ${progress}%"></div>
+                            </div>
+                            <span class="topic-progress-percent">${progress}%</span>
+                        </div>
                         <div style="display:flex;align-items:center;">
                             <span class="topic-count">${topic.subtopics.length} підтем</span>
                             <span class="topic-arrow">›</span>
@@ -680,6 +846,48 @@
                 createDirectionCard('grm', 'Граматика', '12 розділів, 63 підтеми', '📘', grmTopics);
         }
 
+        function renderCabinetProgress() {
+            const total = getTotalProgress();
+            const lex = getSectionProgress(lexTopics);
+            const grm = getSectionProgress(grmTopics);
+
+            document.getElementById('totalProgressLabel').textContent = total + '%';
+            document.getElementById('totalProgressBar').style.width = total + '%';
+            document.getElementById('lexProgressLabel').textContent = lex + '%';
+            document.getElementById('lexProgressBar').style.width = lex + '%';
+            document.getElementById('grmProgressLabel').textContent = grm + '%';
+            document.getElementById('grmProgressBar').style.width = grm + '%';
+        }
+
+        function renderCabinetTopicProgress() {
+            const list = document.getElementById('cabinetTopicProgressList');
+            const allTopics = [
+                ...lexTopics.map(t => ({ name: t.name, type: 'lex', progress: getTopicProgress(t) })),
+                ...grmTopics.map(t => ({ name: t.name, type: 'grm', progress: getTopicProgress(t) }))
+            ];
+
+            const html = allTopics.map(t => {
+                const fillClass = t.type === 'lex' ? 'lex' : 'grm';
+                return `
+                    <div class="cabinet-topic-progress-item">
+                        <span title="${t.name}">${t.name}</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill ${fillClass}" style="width: ${t.progress}%"></div>
+                        </div>
+                        <span class="percent">${t.progress}%</span>
+                    </div>
+                `;
+            }).join('');
+
+            list.innerHTML = html;
+        }
+
+        function renderAll() {
+            renderDirections();
+            renderCabinetProgress();
+            renderCabinetTopicProgress();
+        }
+
         // ==================== INTERACTIONS ====================
 
         function toggleDirection(type) {
@@ -707,6 +915,24 @@
             }
         }
 
+        function handleSubtopicClick(event, topicName, subtopicName) {
+            // If clicking the checkbox area, toggle done state
+            // If clicking the text, navigate to the page
+            const target = event.target;
+            const linkEl = target.closest('.subtopic-link');
+            const checkboxEl = target.closest('.subtopic-checkbox');
+
+            if (checkboxEl) {
+                event.preventDefault();
+                toggleSubtopicDone(topicName, subtopicName);
+            } else {
+                // Navigate to the subtopic page
+                const slug = toSlug(subtopicName);
+                const folder = lexTopics.some(t => t.name === topicName) ? 'lexicon' : 'grammar';
+                window.location.href = `${folder}/${slug}.html`;
+            }
+        }
+
         // ==================== CABINET ====================
 
         function toggleCabinet() {
@@ -723,34 +949,9 @@
             }
         });
 
-        function renderTopicProgress() {
-            const list = document.getElementById('topicProgressList');
-            const allTopics = [
-                ...lexTopics.map(t => ({ name: t.name, type: 'lex' })),
-                ...grmTopics.map(t => ({ name: t.name, type: 'grm' }))
-            ];
-
-            const html = allTopics.slice(0, 8).map(t => {
-                const percent = Math.floor(Math.random() * 100);
-                const fillClass = t.type === 'lex' ? 'lex' : 'grm';
-                return `
-                    <div class="topic-progress-item">
-                        <span title="${t.name}">${t.name}</span>
-                        <div class="progress-bar">
-                            <div class="progress-fill ${fillClass}" style="width: ${percent}%"></div>
-                        </div>
-                        <span class="percent">${percent}%</span>
-                    </div>
-                `;
-            }).join('');
-
-            list.innerHTML = html;
-        }
-
         // ==================== INIT ====================
 
-        renderDirections();
-        renderTopicProgress();
+        renderAll();
 
         setTimeout(() => {
             document.querySelectorAll('.progress-fill').forEach(bar => {
