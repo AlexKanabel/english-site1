@@ -1,0 +1,641 @@
+  ```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Household Chores — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Household Chores</h1>
+        <div class="breadcrumb">Лексика → LIFESTYLE → Household Chores</div>
+
+        <!-- VOCABULARY -->
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">household chores</div><div class="vocab-meaning">робота по дому</div></div>
+                <div class="vocab-card"><div class="vocab-word">clean</div><div class="vocab-meaning">прибирати</div></div>
+                <div class="vocab-card"><div class="vocab-word">tidy up</div><div class="vocab-meaning">приводити до ладу</div></div>
+                <div class="vocab-card"><div class="vocab-word">dust</div><div class="vocab-meaning">витирати пил</div></div>
+                <div class="vocab-card"><div class="vocab-word">vacuum</div><div class="vocab-meaning">пилососити</div></div>
+                <div class="vocab-card"><div class="vocab-word">sweep</div><div class="vocab-meaning">підмітати</div></div>
+                <div class="vocab-card"><div class="vocab-word">mop</div><div class="vocab-meaning">мити підлогу</div></div>
+                <div class="vocab-card"><div class="vocab-word">do the laundry</div><div class="vocab-meaning">прати одяг</div></div>
+                <div class="vocab-card"><div class="vocab-word">hang out the washing</div><div class="vocab-meaning">розвішувати білизну</div></div>
+                <div class="vocab-card"><div class="vocab-word">fold clothes</div><div class="vocab-meaning">складати одяг</div></div>
+                <div class="vocab-card"><div class="vocab-word">iron</div><div class="vocab-meaning">прасувати</div></div>
+                <div class="vocab-card"><div class="vocab-word">do the dishes</div><div class="vocab-meaning">мити посуд</div></div>
+                <div class="vocab-card"><div class="vocab-word">load the dishwasher</div><div class="vocab-meaning">завантажувати посудомийку</div></div>
+                <div class="vocab-card"><div class="vocab-word">take out the rubbish</div><div class="vocab-meaning">виносити сміття</div></div>
+                <div class="vocab-card"><div class="vocab-word">water plants</div><div class="vocab-meaning">поливати рослини</div></div>
+                <div class="vocab-card"><div class="vocab-word">mow the lawn</div><div class="vocab-meaning">косити газон</div></div>
+                <div class="vocab-card"><div class="vocab-word">weed the garden</div><div class="vocab-meaning">прополювати город</div></div>
+                <div class="vocab-card"><div class="vocab-word">wash the windows</div><div class="vocab-meaning">мити вікна</div></div>
+                <div class="vocab-card"><div class="vocab-word">make the bed</div><div class="vocab-meaning">застеляти ліжко</div></div>
+                <div class="vocab-card"><div class="vocab-word">change the sheets</div><div class="vocab-meaning">змінювати постіль</div></div>
+                <div class="vocab-card"><div class="vocab-word">cook a meal</div><div class="vocab-meaning">готувати їжу</div></div>
+                <div class="vocab-card"><div class="vocab-word">set the table</div><div class="vocab-meaning">накрывати на стіл</div></div>
+                <div class="vocab-card"><div class="vocab-word">clear the table</div><div class="vocab-meaning">прибирати зі столу</div></div>
+                <div class="vocab-card"><div class="vocab-word">grocery shopping</div><div class="vocab-meaning">покупка продуктів</div></div>
+                <div class="vocab-card"><div class="vocab-word">do the shopping</div><div class="vocab-meaning">робити покупки</div></div>
+                <div class="vocab-card"><div class="vocab-word">polish</div><div class="vocab-meaning">полірувати, натирати до блиску</div></div>
+                <div class="vocab-card"><div class="vocab-word">scrub</div><div class="vocab-meaning">скребти, терти</div></div>
+                <div class="vocab-card"><div class="vocab-word">wipe</div><div class="vocab-meaning">витирати</div></div>
+                <div class="vocab-card"><div class="vocab-word">chore</div><div class="vocab-meaning">обов'язок, робота</div></div>
+                <div class="vocab-card"><div class="vocab-word">responsibility</div><div class="vocab-meaning">відповідальність</div></div>
+                <div class="vocab-card"><div class="vocab-word">share housework</div><div class="vocab-meaning">ділити домашню роботу</div></div>
+            </div>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">2</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                Every Saturday, our family <input type="text" class="gap-input" id="e1_1" placeholder="1"> the house together. My father <input type="text" class="gap-input" id="e1_2" placeholder="2"> the lawn and <input type="text" class="gap-input" id="e1_3" placeholder="3"> out the rubbish. My mother <input type="text" class="gap-input" id="e1_4" placeholder="4"> the laundry and <input type="text" class="gap-input" id="e1_5" placeholder="5"> the dishes. I have to <input type="text" class="gap-input" id="e1_6" placeholder="6"> my room, <input type="text" class="gap-input" id="e1_7" placeholder="7"> the bed, and <input type="text" class="gap-input" id="e1_8" placeholder="8"> the plants.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Matching -->
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. scrub</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>витирати</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>скребти, терти</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>мити</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>полірувати</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. hang out the washing</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>прати одяг</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>складати одяг</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>розвішувати білизну</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>прасувати одяг</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. polish</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>фарбувати</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>полірувати, натирати до блиску</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>мити</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>витирати пил</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. weed the garden</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>поливати город</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>косити газон</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>прополювати город</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>садити квіти</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. clear the table</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>накрывати на стіл</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>прибирати зі столу</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>мити стіл</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>переставляти стіл</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. What do you use to clean carpets?</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>A mop</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>A broom</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>A vacuum cleaner</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>A duster</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What do you do with dirty clothes before washing them?</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>Iron them</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>Fold them</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>Sort them</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>Hang them</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Which chore is done in the garden?</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>Do the dishes</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>Make the bed</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>Mow the lawn</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>Dust the shelves</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What do you do after washing the dishes?</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>Set the table</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>Dry them and put them away</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>Load the dishwasher</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>Clear the table</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. When do you usually change the sheets?</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>Every day</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>Once a week</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>Once a month</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>Once a year</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Моя мама прасує одяг щонеділі.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Ми ділимо домашню роботу порівну між усіма членами сім'ї.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Він витирає пил з полиць і мить вікна.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Діти повинні застеляти свої ліжка щоранку.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Я виніс сміття і розвісив білизну на балконі.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Reading -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                The Johnsons believe that everyone in the family should share housework. Every Sunday morning, they have a cleaning routine. Mr. Johnson starts by mowing the lawn and weeding the garden while Mrs. Johnson does the laundry. She sorts the clothes by colour, puts them in the washing machine, and later hangs out the washing in the backyard.
+                <br><br>
+                Their teenage daughter, Emma, is responsible for her own room. She tidies up, makes her bed, and changes the sheets once a week. She also waters the indoor plants and dusts the furniture in the living room. Her younger brother, Tom, helps by taking out the rubbish and setting the table for meals.
+                <br><br>
+                After lunch, the whole family works together in the kitchen. Mr. Johnson washes the windows while Mrs. Johnson wipes the worktops. Emma loads the dishwasher, and Tom clears the table. By 3 p.m., all the chores are done, and they can enjoy the rest of the day relaxing or going out.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. What does Mr. Johnson do on Sunday mornings?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>He does the laundry</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>He mows the lawn and weeds the garden</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>He washes the windows</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>He cooks lunch</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. How often does Emma change her sheets?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>Every day</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>Once a week</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>Twice a week</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>Once a month</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What is Tom responsible for?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>Watering plants and dusting</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>Taking out the rubbish and setting the table</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>Doing the laundry</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>Mowing the lawn</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Who loads the dishwasher?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>Mr. Johnson</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>Mrs. Johnson</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>Emma</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>Tom</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. When are all the chores usually finished?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>By noon</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>By 3 p.m.</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>By 5 p.m.</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>By evening</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- EXERCISE 6: Present Continuous vs Present Simple -->
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: вставте дієслово у формі Present Simple або Present Continuous</h2>
+            <div class="exercise-text">
+                1. She usually <input type="text" class="gap-input" id="e6_1" placeholder="1"> (do) the laundry on Saturdays, but today she <input type="text" class="gap-input" id="e6_2" placeholder="2"> (iron) clothes.<br>
+                2. Look! He <input type="text" class="gap-input" id="e6_3" placeholder="3"> (mop) the kitchen floor right now.<br>
+                3. My father <input type="text" class="gap-input" id="e6_4" placeholder="4"> (not/cook) often, but tonight he <input type="text" class="gap-input" id="e6_5" placeholder="5"> (prepare) dinner for us.<br>
+                4. They always <input type="text" class="gap-input" id="e6_6" placeholder="6"> (take) out the rubbish after dinner.<br>
+                5. <input type="text" class="gap-input" id="e6_7" placeholder="7"> (you/vacuum) the carpet at the moment?<br>
+                6. We <input type="text" class="gap-input" id="e6_8" placeholder="8"> (not/have) a dishwasher, so we wash dishes by hand.
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/33</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/8</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+                <div class="summary-box"><div class="label">Present Simple / Continuous</div><div class="value" id="scoreEx6">0/8</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/33</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false };
+        const maxScores = { ex1: 8, ex2: 5, ex3: 5, ex4: 5, ex5: 5, ex6: 8 };
+        const totalMax = 36;
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6;
+            document.getElementById('stickyScore').textContent = total + '/' + totalMax;
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/' + totalMax;
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/' + maxScores.ex1;
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/' + maxScores.ex2;
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/' + maxScores.ex3;
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/' + maxScores.ex4;
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/' + maxScores.ex5;
+                document.getElementById('scoreEx6').textContent = scores.ex6 + '/' + maxScores.ex6;
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['clean', 'mows', 'takes', 'does', 'does', 'tidy', 'make', 'water'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 8 ? '✅ Відмінно! 8/8' : `❌ Результат: ${correct}/8. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 8 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'c', e2_3: 'b', e2_4: 'c', e2_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'c', e3_2: 'c', e3_3: 'c', e3_4: 'b', e3_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['my mother irons clothes every sunday', 'my mum irons the clothes every sunday'],
+                ['we share housework equally among all family members', 'we divide housework equally between all family members'],
+                ['he dusts the shelves and washes the windows', 'he wipes the dust from the shelves and washes the windows'],
+                ['children must make their beds every morning', 'kids should make their beds every morning'],
+                ['i took out the rubbish and hung out the washing on the balcony', 'i took out the trash and hung the laundry on the balcony']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'b', e5_3: 'b', e5_4: 'c', e5_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = ['does', 'is ironing', 'is mopping', 'does not cook', 'is preparing', 'take', 'are you vacuuming', 'do not have'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e6_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/'/g, '');
+                const normalizedAns = ans.toLowerCase().replace(/'/g, '');
+                if (val === normalizedAns || val === normalizedAns.replace('do not', 'dont').replace('does not', 'doesnt')) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = correct === 8 ? '✅ Відмінно! 8/8' : `❌ Результат: ${correct}/8. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 8 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+    </script>
+</body>
+</html>
+```

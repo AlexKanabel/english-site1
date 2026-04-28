@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working in an Office — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Working in an Office</h1>
+        <div class="breadcrumb">Лексика → WORK & BUSINESS → Working in an Office</div>
+
+        <!-- VOCABULARY -->
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">office</div><div class="vocab-meaning">офіс</div></div>
+                <div class="vocab-card"><div class="vocab-word">headquarters (HQ)</div><div class="vocab-meaning">головний офіс</div></div>
+                <div class="vocab-card"><div class="vocab-word">branch</div><div class="vocab-meaning">філія</div></div>
+                <div class="vocab-card"><div class="vocab-word">open-plan office</div><div class="vocab-meaning">офіс відкритого планування</div></div>
+                <div class="vocab-card"><div class="vocab-word">cubicle</div><div class="vocab-meaning">кабінка, робоче місце з перегородками</div></div>
+                <div class="vocab-card"><div class="vocab-word">workstation</div><div class="vocab-meaning">робоче місце</div></div>
+                <div class="vocab-card"><div class="vocab-word">desk</div><div class="vocab-meaning">письмовий стіл</div></div>
+                <div class="vocab-card"><div class="vocab-word">drawer</div><div class="vocab-meaning">шухляда</div></div>
+                <div class="vocab-card"><div class="vocab-word">filing cabinet</div><div class="vocab-meaning">картотека, шафа для документів</div></div>
+                <div class="vocab-card"><div class="vocab-word">shelf</div><div class="vocab-meaning">полиця</div></div>
+                <div class="vocab-card"><div class="vocab-word">stationery</div><div class="vocab-meaning">канцелярські товари</div></div>
+                <div class="vocab-card"><div class="vocab-word">paperclip</div><div class="vocab-meaning">скріпка</div></div>
+                <div class="vocab-card"><div class="vocab-word">stapler</div><div class="vocab-meaning">степлер</div></div>
+                <div class="vocab-card"><div class="vocab-word">hole punch</div><div class="vocab-meaning">дірокол</div></div>
+                <div class="vocab-card"><div class="vocab-word">envelope</div><div class="vocab-meaning">конверт</div></div>
+                <div class="vocab-card"><div class="vocab-word">letterhead</div><div class="vocab-meaning">фірмовий бланк</div></div>
+                <div class="vocab-card"><div class="vocab-word">memo</div><div class="vocab-meaning">службова записка</div></div>
+                <div class="vocab-card"><div class="vocab-word">document</div><div class="vocab-meaning">документ</div></div>
+                <div class="vocab-card"><div class="vocab-word">file</div><div class="vocab-meaning">файл, папка</div></div>
+                <div class="vocab-card"><div class="vocab-word">folder</div><div class="vocab-meaning">папка</div></div>
+                <div class="vocab-card"><div class="vocab-word">binder</div><div class="vocab-meaning">папка-реєстратор</div></div>
+                <div class="vocab-card"><div class="vocab-word">clipboard</div><div class="vocab-meaning">планшет для паперів</div></div>
+                <div class="vocab-card"><div class="vocab-word">whiteboard</div><div class="vocab-meaning">маркерна дошка</div></div>
+                <div class="vocab-card"><div class="vocab-word">flip chart</div><div class="vocab-meaning">фліпчарт</div></div>
+                <div class="vocab-card"><div class="vocab-word">projector</div><div class="vocab-meaning">проектор</div></div>
+                <div class="vocab-card"><div class="vocab-word">photocopier</div><div class="vocab-meaning">ксерокс, копіювальний апарат</div></div>
+                <div class="vocab-card"><div class="vocab-word">scanner</div><div class="vocab-meaning">сканер</div></div>
+                <div class="vocab-card"><div class="vocab-word">printer</div><div class="vocab-meaning">принтер</div></div>
+                <div class="vocab-card"><div class="vocab-word">shredder</div><div class="vocab-meaning">шредер, подрібнювач паперу</div></div>
+                <div class="vocab-card"><div class="vocab-word">laminator</div><div class="vocab-meaning">ламінатор</div></div>
+                <div class="vocab-card"><div class="vocab-word">meeting room</div><div class="vocab-meaning">переговорна кімната</div></div>
+                <div class="vocab-card"><div class="vocab-word">conference room</div><div class="vocab-meaning">конференц-зал</div></div>
+                <div class="vocab-card"><div class="vocab-word">boardroom</div><div class="vocab-meaning">зал засідань</div></div>
+                <div class="vocab-card"><div class="vocab-word">reception</div><div class="vocab-meaning">рецепція</div></div>
+                <div class="vocab-card"><div class="vocab-word">waiting area</div><div class="vocab-meaning">зона очікування</div></div>
+                <div class="vocab-card"><div class="vocab-word">break room</div><div class="vocab-meaning">кімната відпочинку</div></div>
+                <div class="vocab-card"><div class="vocab-word">coffee machine</div><div class="vocab-meaning">кавомашина</div></div>
+                <div class="vocab-card"><div class="vocab-word">water cooler</div><div class="vocab-meaning">кулер для води</div></div>
+                <div class="vocab-card"><div class="vocab-word">locker</div><div class="vocab-meaning">шафка для речей</div></div>
+                <div class="vocab-card"><div class="vocab-word">name badge</div><div class="vocab-meaning">бейджик з іменем</div></div>
+                <div class="vocab-card"><div class="vocab-word">appointment</div><div class="vocab-meaning">зустріч, призначення</div></div>
+                <div class="vocab-card"><div class="vocab-word">schedule</div><div class="vocab-meaning">розклад</div></div>
+                <div class="vocab-card"><div class="vocab-word">agenda</div><div class="vocab-meaning">порядок денний</div></div>
+                <div class="vocab-card"><div class="vocab-word">minutes</div><div class="vocab-meaning">протокол (засідання)</div></div>
+                <div class="vocab-card"><div class="vocab-word">deadline</div><div class="vocab-meaning">термін виконання</div></div>
+                <div class="vocab-card"><div class="vocab-word">overtime</div><div class="vocab-meaning">понаднормові години</div></div>
+                <div class="vocab-card"><div class="vocab-word">workload</div><div class="vocab-meaning">обсяг роботи</div></div>
+                <div class="vocab-card"><div class="vocab-word">remote work</div><div class="vocab-meaning">віддалена робота</div></div>
+                <div class="vocab-card"><div class="vocab-word">flexible hours</div><div class="vocab-meaning">гнучкий графік</div></div>
+            </div>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">2</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                Every morning, I arrive at the <input type="text" class="gap-input" id="e1_1" placeholder="1"> at 9 a.m. and sit down at my <input type="text" class="gap-input" id="e1_2" placeholder="2"> . I check my <input type="text" class="gap-input" id="e1_3" placeholder="3"> and review the <input type="text" class="gap-input" id="e1_4" placeholder="4"> for the day. At 10 a.m., we have a team meeting in the <input type="text" class="gap-input" id="e1_5" placeholder="5"> , where we discuss the <input type="text" class="gap-input" id="e1_6" placeholder="6"> and set <input type="text" class="gap-input" id="e1_7" placeholder="7"> for our projects. I often use the <input type="text" class="gap-input" id="e1_8" placeholder="8"> to print important <input type="text" class="gap-input" id="e1_9" placeholder="9"> and the <input type="text" class="gap-input" id="e1_10" placeholder="10"> to make copies for everyone.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Matching -->
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. stapler</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>степлер</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>степ</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>скріпка</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>стіл</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. shredder</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>швейна машинка</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>подрібнювач паперу</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>сканер</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>принтер</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. agenda</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>агент</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>агенція</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>порядок денний</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>агітація</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. whiteboard</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>біла дошка</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>маркерна дошка</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>екран</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>фліпчарт</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. workload</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>робоче навантаження</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>робочий день</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>робоче місце</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>робоча сила</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. What is the room called where important company decisions are made by directors?</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>Meeting room</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>Break room</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>Boardroom</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>Reception</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What do you call the official written record of what was discussed at a meeting?</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>An agenda</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>The minutes</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>A memo</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>A schedule</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Which device is used to destroy confidential documents?</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>A printer</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>A scanner</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>A shredder</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>A photocopier</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What does "flexible hours" mean?</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>Working only at night</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>Working from home</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>Being able to vary your start and finish times</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>Working overtime every day</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Where do visitors usually wait before their appointment?</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>The boardroom</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>The waiting area</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>The break room</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>The cubicle</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Будь ласка, надішліть мені протокол зустрічі до кінця дня.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Наш офіс відкритого планування має сучасні робочі місця.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Мені потрібно скористатися ксероксом, щоб зробити копії цього документа.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. У нас гнучкий графік роботи, тому я можу приходити о десятій.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Секретарка попросила гостей почекати в зоні очікування.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Reading -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Our company recently moved to a new headquarters in the city centre. The building has ten floors, and our department occupies the fifth floor. It is an open-plan office with about fifty workstations arranged in clusters. Each employee has a desk with a computer, a drawer for personal items, and access to shared filing cabinets. At the centre of the floor, there is a large meeting room with a whiteboard, a projector, and a flip chart for presentations. Next to it is a smaller conference room for video calls with our international branches. The break room is quite comfortable, with a coffee machine, a water cooler, and some sofas where we can relax during lunch. There is also a small kitchen area with a microwave and a fridge. The reception is on the ground floor, where visitors sign in and receive name badges before going up to their appointments. Many employees appreciate the flexible hours policy, which allows them to start between 8 a.m. and 10 a.m. Some people work remotely two days a week, but most prefer to be in the office for team collaboration.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. On which floor is the narrator's department located?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>The ground floor</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>The fifth floor</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>The tenth floor</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>The first floor</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What equipment is available in the large meeting room?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>A coffee machine and a fridge</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>A whiteboard, a projector, and a flip chart</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>A photocopier and a scanner</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>A shredder and a laminator</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Where do visitors get their name badges?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>At the meeting room</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>At the break room</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>At the reception on the ground floor</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>At their workstation</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What is the company's policy on working hours?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>Everyone must start at 8 a.m. sharp</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>Flexible hours between 8 a.m. and 10 a.m.</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>Everyone works from home</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>Overtime is mandatory</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. How often do some employees work remotely?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>Every day</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>Never</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>Two days a week</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>Only on weekends</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- EXERCISE 6: Word formation -->
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: утворіть слово від слова в дужках</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Please keep all <input type="text" class="gap-input" id="e6_1" placeholder="1"> information in the locked drawer. (confide)</div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. The <input type="text" class="gap-input" id="e6_2" placeholder="2"> of the meeting will be sent to all participants. (minute)</div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. We need to improve our office <input type="text" class="gap-input" id="e6_3" placeholder="3"> to work more efficiently. (organise)</div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. The manager asked for a detailed <input type="text" class="gap-input" id="e6_4" placeholder="4"> of the project costs. (present)</div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Working <input type="text" class="gap-input" id="e6_5" placeholder="5"> has become very popular since the pandemic. (remote)</div>
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/30</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/10</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/30</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6;
+            document.getElementById('stickyScore').textContent = total + '/30';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/30';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/10';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['office', 'desk', 'emails', 'schedule', 'meeting room', 'agenda', 'deadlines', 'printer', 'documents', 'photocopier'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 10 ? '✅ Відмінно! 10/10' : `❌ Результат: ${correct}/10. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 10 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'a', e2_2: 'b', e2_3: 'c', e2_4: 'b', e2_5: 'a' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'c', e3_2: 'b', e3_3: 'c', e3_4: 'c', e3_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['please send me the minutes of the meeting by the end of the day'],
+                ['our open-plan office has modern workstations'],
+                ['i need to use the photocopier to make copies of this document'],
+                ['we have flexible working hours so i can come at ten'],
+                ['the secretary asked the guests to wait in the waiting area']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'b', e5_3: 'c', e5_4: 'b', e5_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = ['confidential', 'minutes', 'organisation', 'presentation', 'remotely'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e6_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

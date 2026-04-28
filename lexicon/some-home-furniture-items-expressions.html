@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Some Home Furniture, Items & Expressions — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Some Home Furniture, Items & Expressions</h1>
+        <div class="breadcrumb">Лексика → HOME → Some Home Furniture, Items & Expressions</div>
+
+        <!-- VOCABULARY -->
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">furniture</div><div class="vocab-meaning">меблі</div></div>
+                <div class="vocab-card"><div class="vocab-word">table</div><div class="vocab-meaning">стіл</div></div>
+                <div class="vocab-card"><div class="vocab-word">chair</div><div class="vocab-meaning">стілець</div></div>
+                <div class="vocab-card"><div class="vocab-word">desk</div><div class="vocab-meaning">письмовий стіл</div></div>
+                <div class="vocab-card"><div class="vocab-word">shelf</div><div class="vocab-meaning">полиця</div></div>
+                <div class="vocab-card"><div class="vocab-word">drawer</div><div class="vocab-meaning">шухляда</div></div>
+                <div class="vocab-card"><div class="vocab-word">cabinet</div><div class="vocab-meaning">шафка, комод</div></div>
+                <div class="vocab-card"><div class="vocab-word">mirror</div><div class="vocab-meaning">дзеркало</div></div>
+                <div class="vocab-card"><div class="vocab-word">clock</div><div class="vocab-meaning">годинник</div></div>
+                <div class="vocab-card"><div class="vocab-word">vase</div><div class="vocab-meaning">ваза</div></div>
+                <div class="vocab-card"><div class="vocab-word">candle</div><div class="vocab-meaning">свічка</div></div>
+                <div class="vocab-card"><div class="vocab-word">carpet</div><div class="vocab-meaning">килим</div></div>
+                <div class="vocab-card"><div class="vocab-word">rug</div><div class="vocab-meaning">килимок</div></div>
+                <div class="vocab-card"><div class="vocab-word">curtains</div><div class="vocab-meaning">штори</div></div>
+                <div class="vocab-card"><div class="vocab-word">blinds</div><div class="vocab-meaning">жалюзі</div></div>
+                <div class="vocab-card"><div class="vocab-word">picture / painting</div><div class="vocab-meaning">картина</div></div>
+                <div class="vocab-card"><div class="vocab-word">photo frame</div><div class="vocab-meaning">рамка для фото</div></div>
+                <div class="vocab-card"><div class="vocab-word">lamp shade</div><div class="vocab-meaning">абажур</div></div>
+                <div class="vocab-card"><div class="vocab-word">plant / flower pot</div><div class="vocab-meaning">рослина / горщик для квітів</div></div>
+                <div class="vocab-card"><div class="vocab-word">wastebasket</div><div class="vocab-meaning">кошик для сміття</div></div>
+                <div class="vocab-card"><div class="vocab-word">coatrack</div><div class="vocab-meaning">вішалка для одягу</div></div>
+                <div class="vocab-card"><div class="vocab-word">doormat</div><div class="vocab-meaning">килимок біля дверей</div></div>
+                <div class="vocab-card"><div class="vocab-word">cushion</div><div class="vocab-meaning">подушка (декоративна)</div></div>
+                <div class="vocab-card"><div class="vocab-word">throw</div><div class="vocab-meaning">плед, накидка</div></div>
+                <div class="vocab-card"><div class="vocab-word">ornament</div><div class="vocab-meaning">прикраса, декор</div></div>
+                <div class="vocab-card"><div class="vocab-word">bookcase</div><div class="vocab-meaning">книжкова шафа</div></div>
+                <div class="vocab-card"><div class="vocab-word">stool</div><div class="vocab-meaning">табурет</div></div>
+                <div class="vocab-card"><div class="vocab-word">bench</div><div class="vocab-meaning">лавка</div></div>
+                <div class="vocab-card"><div class="vocab-word">ottoman</div><div class="vocab-meaning">пуф</div></div>
+                <div class="vocab-card"><div class="vocab-word">to move house</div><div class="vocab-meaning">переїжджати</div></div>
+                <div class="vocab-card"><div class="vocab-word">to do up / renovate</div><div class="vocab-meaning">ремонтувати</div></div>
+            </div>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">2</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                When we decided to <input type="text" class="gap-input" id="e1_1" placeholder="1"> , we had to buy a lot of new <input type="text" class="gap-input" id="e1_2" placeholder="2"> . I chose a beautiful <input type="text" class="gap-input" id="e1_3" placeholder="3"> for the living room wall and a soft <input type="text" class="gap-input" id="e1_4" placeholder="4"> for the floor. My wife put fresh flowers in a lovely <input type="text" class="gap-input" id="e1_5" placeholder="5"> on the table. We also bought thick <input type="text" class="gap-input" id="e1_6" placeholder="6"> to keep the sunlight out. Now our home looks really <input type="text" class="gap-input" id="e1_7" placeholder="7"> and comfortable.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Matching -->
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. doormat</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>килим</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>килимок біля дверей</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>ганчірка</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>підлога</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. ottoman</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>диван</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>пуф</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>стілець</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>стіл</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. blinds</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>штори</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>жалюзі</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>фіранки</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>вікна</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. wastebasket</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>сміттєвий бак</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>кошик для сміття</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>контейнер</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>ящик</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. lamp shade</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>лампа</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>лампочка</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>абажур</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>світильник</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. What do you call a small carpet that covers only part of the floor?</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>A carpet</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>A rug</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>A curtain</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>A blanket</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Where do people usually hang their coats when they come home?</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>On the shelf</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>On the coatrack</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>In the drawer</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>Under the table</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What do you put a plant in?</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>A vase</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>A frame</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>A flower pot</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>A cabinet</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Which of these is used to cover windows and block light?</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>A mirror</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>A picture</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>Blinds</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>A clock</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What does "to do up a house" mean?</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>To clean it</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>To sell it</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>To renovate it</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>To paint it</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. На стіні висить гарна картина в рамці.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Вона запалила свічку і вимкнула світло.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Ми вирішили зробити ремонт у старій квартирі.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. У кімнаті стоїть книжкова шафа, повна книжок.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Він поклав плед на диван, щоб зробити його затишнішим.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Reading -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Last summer, my parents decided to do up our old cottage in the countryside. The house had been empty for years, so there was a lot of work to do. First, they replaced all the old furniture. My mother chose a beautiful oak table and matching chairs for the dining room. She also bought a soft rug to put under the table.
+                <br><br>
+                In the living room, my father hung some new paintings on the walls and put up blinds instead of the old torn curtains. My sister added her own touch by placing several potted plants on the windowsills and shelves. She also put photo frames with family pictures on the bookcase.
+                <br><br>
+                I helped by assembling a new desk for my room and putting a comfortable cushion on the window seat. We also bought a new doormat with the words "Welcome Home" written on it. By the end of the summer, the cottage looked completely different — warm, bright, and full of life.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. What did the mother buy for the dining room?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>A sofa and armchairs</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>An oak table and chairs</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>A bookcase</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>A new desk</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What did the father replace the old curtains with?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>New curtains</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>Blinds</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>Paintings</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>Mirrors</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Where did the sister put the family pictures?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>On the walls</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>On the bookcase</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>On the desk</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>On the table</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What did the narrator put on the window seat?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>A plant</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>A cushion</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>A rug</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>A throw</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What was written on the new doormat?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>"Goodbye"</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>"Welcome Home"</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>"Hello"</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>"Sweet Home"</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- EXERCISE 6: Prepositions In/On/At -->
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: вставте прийменник (in / on / at)</h2>
+            <div class="exercise-text">
+                1. The vase is <input type="text" class="gap-input" id="e6_1" placeholder="1"> the table.<br>
+                2. There is a beautiful painting <input type="text" class="gap-input" id="e6_2" placeholder="2"> the wall.<br>
+                3. The cushions are <input type="text" class="gap-input" id="e6_3" placeholder="3"> the sofa.<br>
+                4. I left my keys <input type="text" class="gap-input" id="e6_4" placeholder="4"> the drawer.<br>
+                5. The clock is hanging <input type="text" class="gap-input" id="e6_5" placeholder="5"> the shelf.<br>
+                6. The doormat is <input type="text" class="gap-input" id="e6_6" placeholder="6"> the door.<br>
+                7. The plants are <input type="text" class="gap-input" id="e6_7" placeholder="7"> the windowsill.<br>
+                8. The wastebasket is <input type="text" class="gap-input" id="e6_8" placeholder="8"> the corner of the room.
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/33</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/7</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+                <div class="summary-box"><div class="label">Прийменники</div><div class="value" id="scoreEx6">0/8</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/33</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false };
+        const maxScores = { ex1: 7, ex2: 5, ex3: 5, ex4: 5, ex5: 5, ex6: 8 };
+        const totalMax = 35;
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6;
+            document.getElementById('stickyScore').textContent = total + '/' + totalMax;
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/' + totalMax;
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/' + maxScores.ex1;
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/' + maxScores.ex2;
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/' + maxScores.ex3;
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/' + maxScores.ex4;
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/' + maxScores.ex5;
+                document.getElementById('scoreEx6').textContent = scores.ex6 + '/' + maxScores.ex6;
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['move house', 'furniture', 'painting', 'rug', 'vase', 'curtains', 'cosy'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 7 ? '✅ Відмінно! 7/7' : `❌ Результат: ${correct}/7. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 7 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'b', e2_3: 'b', e2_4: 'b', e2_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'b', e3_2: 'b', e3_3: 'c', e3_4: 'c', e3_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['there is a beautiful painting in a frame on the wall', 'a beautiful painting in a frame hangs on the wall'],
+                ['she lit a candle and turned off the light', 'she lighted a candle and switched off the light'],
+                ['we decided to renovate the old flat', 'we decided to do up the old apartment'],
+                ['there is a bookcase full of books in the room', 'a bookcase full of books stands in the room'],
+                ['he put a throw on the sofa to make it cosier', 'he laid a throw on the couch to make it more comfortable']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'b', e5_3: 'b', e5_4: 'b', e5_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = ['on', 'on', 'on', 'in', 'on', 'at', 'on', 'in'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e6_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = correct === 8 ? '✅ Відмінно! 8/8' : `❌ Результат: ${correct}/8. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 8 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

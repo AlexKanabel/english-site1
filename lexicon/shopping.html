@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        .rule-box {
+            background: var(--bg-warm); padding: 16px 20px;
+            border-radius: var(--radius-sm); margin-bottom: 16px;
+            border-left: 4px solid var(--accent);
+        }
+        .rule-box p { margin-bottom: 8px; }
+        .rule-box p:last-child { margin-bottom: 0; }
+        .rule-box .example {
+            color: var(--text-light); font-style: italic;
+            padding-left: 12px; border-left: 2px solid var(--green);
+            margin-top: 6px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Shopping</h1>
+        <div class="breadcrumb">Лексика → SHOPPING → Shopping</div>
+
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">shopping</div><div class="vocab-meaning">покупки, шопінг</div></div>
+                <div class="vocab-card"><div class="vocab-word">customer</div><div class="vocab-meaning">покупець, клієнт</div></div>
+                <div class="vocab-card"><div class="vocab-word">shop assistant</div><div class="vocab-meaning">продавець-консультант</div></div>
+                <div class="vocab-card"><div class="vocab-word">cashier</div><div class="vocab-meaning">касир</div></div>
+                <div class="vocab-card"><div class="vocab-word">basket</div><div class="vocab-meaning">кошик</div></div>
+                <div class="vocab-card"><div class="vocab-word">trolley / cart</div><div class="vocab-meaning">візок для покупок</div></div>
+                <div class="vocab-card"><div class="vocab-word">shelf</div><div class="vocab-meaning">полиця</div></div>
+                <div class="vocab-card"><div class="vocab-word">aisle</div><div class="vocab-meaning">прохід між рядами</div></div>
+                <div class="vocab-card"><div class="vocab-word">checkout</div><div class="vocab-meaning">каса</div></div>
+                <div class="vocab-card"><div class="vocab-word">queue / line</div><div class="vocab-meaning">черга</div></div>
+                <div class="vocab-card"><div class="vocab-word">price</div><div class="vocab-meaning">ціна</div></div>
+                <div class="vocab-card"><div class="vocab-word">price tag</div><div class="vocab-meaning">цінник</div></div>
+                <div class="vocab-card"><div class="vocab-word">discount</div><div class="vocab-meaning">знижка</div></div>
+                <div class="vocab-card"><div class="vocab-word">sale</div><div class="vocab-meaning">розпродаж</div></div>
+                <div class="vocab-card"><div class="vocab-word">bargain</div><div class="vocab-meaning">вигідна покупка</div></div>
+                <div class="vocab-card"><div class="vocab-word">receipt</div><div class="vocab-meaning">чек</div></div>
+                <div class="vocab-card"><div class="vocab-word">refund</div><div class="vocab-meaning">повернення грошей</div></div>
+                <div class="vocab-card"><div class="vocab-word">exchange</div><div class="vocab-meaning">обмін</div></div>
+                <div class="vocab-card"><div class="vocab-word">item</div><div class="vocab-meaning">товар, предмет</div></div>
+                <div class="vocab-card"><div class="vocab-word">product</div><div class="vocab-meaning">продукт, товар</div></div>
+                <div class="vocab-card"><div class="vocab-word">brand</div><div class="vocab-meaning">бренд, марка</div></div>
+                <div class="vocab-card"><div class="vocab-word">quality</div><div class="vocab-meaning">якість</div></div>
+                <div class="vocab-card"><div class="vocab-word">value for money</div><div class="vocab-meaning">співвідношення ціна-якість</div></div>
+                <div class="vocab-card"><div class="vocab-word">affordable</div><div class="vocab-meaning">доступний за ціною</div></div>
+                <div class="vocab-card"><div class="vocab-word">overpriced</div><div class="vocab-meaning">переоцінений</div></div>
+                <div class="vocab-card"><div class="vocab-word">pay</div><div class="vocab-meaning">платити</div></div>
+                <div class="vocab-card"><div class="vocab-word">cash</div><div class="vocab-meaning">готівка</div></div>
+                <div class="vocab-card"><div class="vocab-word">credit card</div><div class="vocab-meaning">кредитна картка</div></div>
+                <div class="vocab-card"><div class="vocab-word">debit card</div><div class="vocab-meaning">дебетова картка</div></div>
+                <div class="vocab-card"><div class="vocab-word">self-checkout</div><div class="vocab-meaning">самообслуговування (каса)</div></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">2</span>Пояснення теми</h2>
+            <p style="margin-bottom: 16px; font-size: 16px; line-height: 1.7;">
+                Тема <strong>Shopping</strong> (покупки) охоплює лексику, пов'язану з процесом купівлі товарів, спілкуванням у магазині, способами оплати та поверненням товарів. На НМТ часто трапляються діалоги в магазині, тексти про споживчі звички та завдання на вживання фразових дієслів.
+            </p>
+            
+            <div class="rule-box">
+                <p><strong>Ключові колокації:</strong></p>
+                <p class="example">do the shopping — робити покупки (продукти)</p>
+                <p class="example">go shopping — ходити за покупками (одяг, розваги)</p>
+                <p class="example">window shopping — розглядати вітрини</p>
+                <p class="example">pay in cash / by card — платити готівкою / карткою</p>
+                <p class="example">pay for something — платити за щось</p>
+                <p class="example">spend money on something — витрачати гроші на щось</p>
+                <p class="example">save money — економити гроші</p>
+                <p class="example">waste money — марнувати гроші</p>
+            </div>
+
+            <div class="rule-box">
+                <p><strong>Корисні фрази в магазині:</strong></p>
+                <p class="example">Can I help you? / Are you looking for anything in particular? — Чим можу допомогти?</p>
+                <p class="example">I'm just browsing, thanks. — Я просто дивлюся, дякую.</p>
+                <p class="example">Do you have this in a different colour? — Чи є це в іншому кольорі?</p>
+                <p class="example">Where can I find...? — Де я можу знайти...?</p>
+                <p class="example">I'd like to return this, please. — Я хотів би повернути це.</p>
+                <p class="example">Is this on sale? — Чи це на розпродажі?</p>
+            </div>
+
+            <div class="rule-box">
+                <p><strong>Особливості вживання:</strong></p>
+                <p>• <strong>buy</strong> — купувати (загальне): <em>I bought a new phone.</em></p>
+                <p>• <strong>purchase</strong> — більш формальне: <em>He made a large purchase.</em></p>
+                <p>• <strong>spend</strong> — витрачати (гроші, час): <em>She spent 50 dollars on shoes.</em></p>
+                <p>• <strong>cost</strong> — коштувати (предмет є підметом): <em>The bag costs 30 pounds.</em></p>
+                <p>• <strong>worth</strong> — вартий: <em>It's worth buying. / It's not worth the price.</em></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                Last weekend I went <input type="text" class="gap-input" id="e1_1" placeholder="1"> with my sister. We needed to <input type="text" class="gap-input" id="e1_2" placeholder="2"> some food for the party. I took a <input type="text" class="gap-input" id="e1_3" placeholder="3"> and walked through the <input type="text" class="gap-input" id="e1_4" placeholder="4"> looking for the items on my list. At the <input type="text" class="gap-input" id="e1_5" placeholder="5"> there was a long <input type="text" class="gap-input" id="e1_6" placeholder="6"> , so I had to wait. The total <input type="text" class="gap-input" id="e1_7" placeholder="7"> was quite high, but I used my <input type="text" class="gap-input" id="e1_8" placeholder="8"> card to <input type="text" class="gap-input" id="e1_9" placeholder="9"> . The cashier gave me a <input type="text" class="gap-input" id="e1_10" placeholder="10"> and I left the store.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. checkout</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>перевірка</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>виїзд</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>каса</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>вихід</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. aisle</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>острів</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>прохід між рядами</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>підлога</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>ряд</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. value for money</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>вартість грошей</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>співвідношення ціна-якість</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>цінність грошей</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>грошова вартість</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. overpriced</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>переоцінений</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>дорогий</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>розкішний</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>поза ціною</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. self-checkout</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>самоперевірка</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>самообслуговування (каса)</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>самовивіз</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>автоматична каса</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. When you look at things in shop windows without buying, you are...</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>doing the shopping</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>going shopping</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>window shopping</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>spending money</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. If a product gives you good quality for the price, it is good...</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>expensive</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>value for money</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>overpriced</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>a bargain</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. The place in a supermarket where you pay for your items is called the...</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>aisle</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>shelf</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>checkout</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>basket</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Which verb is used when the subject is a person and you mention what they bought?</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>cost</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>spend</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>buy</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>worth</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. If you want to get your money back because the product is faulty, you ask for a...</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>discount</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>receipt</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>refund</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>sale</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Я витратив 100 доларів на нові кросівки.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Цей телефон коштує занадто дорого, він переоцінений.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Чи можу я заплатити карткою, чи лише готівкою?</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. У магазині була велика черга, тому я чекав 15 хвилин.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Цей ноутбук варто купити, він має чудове співвідношення ціна-якість.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Tom hates doing the shopping, but every Saturday he has to buy groceries for his family. Last week he decided to try online shopping instead. He opened a supermarket website, added all the items to his virtual basket, and chose home delivery. The total cost was 75 pounds, which seemed reasonable. However, when the delivery arrived, Tom noticed that two products were missing and one item was damaged. He called customer service and asked for a refund for the damaged product. They promised to send the missing items the next day. Tom realised that online shopping saves time, but sometimes it is better to go to the shop yourself to check the quality. Next time he will probably use the self-checkout at his local store to avoid long queues.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. Why did Tom try online shopping?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>Because he loves technology</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>Because he hates going to the supermarket</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>Because the shop was closed</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>Because he had a discount</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. How much did Tom pay for his online order?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>50 pounds</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>75 pounds</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>100 pounds</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>It was free</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What problem did Tom have with his delivery?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>It arrived late</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>Two items were missing and one was damaged</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>The price was too high</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>He got the wrong products</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What did Tom ask customer service for?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>A discount</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>A refund for the damaged product</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>An exchange</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>Free delivery</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What will Tom probably do next time?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>He will shop online again</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>He will use the self-checkout at his local store</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>He will stop shopping completely</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>He will ask his sister to shop for him</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">8</span>Вправа: spend, cost, pay чи worth?</h2>
+            <p style="margin-bottom: 16px; font-size: 15px; color: var(--text-light);">Оберіть правильне слово для кожного речення.</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. How much did you ______ on this jacket?</div>
+                <div class="options" id="e6_1_opts">
+                    <label class="opt-label"><input type="radio" name="e6_1" value="a"><span class="radio"></span>spend</label>
+                    <label class="opt-label"><input type="radio" name="e6_1" value="b"><span class="radio"></span>cost</label>
+                    <label class="opt-label"><input type="radio" name="e6_1" value="c"><span class="radio"></span>pay</label>
+                    <label class="opt-label"><input type="radio" name="e6_1" value="d"><span class="radio"></span>worth</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. This watch ______ over 500 dollars.</div>
+                <div class="options" id="e6_2_opts">
+                    <label class="opt-label"><input type="radio" name="e6_2" value="a"><span class="radio"></span>spends</label>
+                    <label class="opt-label"><input type="radio" name="e6_2" value="b"><span class="radio"></span>costs</label>
+                    <label class="opt-label"><input type="radio" name="e6_2" value="c"><span class="radio"></span>pays</label>
+                    <label class="opt-label"><input type="radio" name="e6_2" value="d"><span class="radio"></span>worth</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. I need to ______ for my groceries at the checkout.</div>
+                <div class="options" id="e6_3_opts">
+                    <label class="opt-label"><input type="radio" name="e6_3" value="a"><span class="radio"></span>spend</label>
+                    <label class="opt-label"><input type="radio" name="e6_3" value="b"><span class="radio"></span>cost</label>
+                    <label class="opt-label"><input type="radio" name="e6_3" value="c"><span class="radio"></span>pay</label>
+                    <label class="opt-label"><input type="radio" name="e6_3" value="d"><span class="radio"></span>worth</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. This camera is not ______ buying — the quality is poor.</div>
+                <div class="options" id="e6_4_opts">
+                    <label class="opt-label"><input type="radio" name="e6_4" value="a"><span class="radio"></span>spend</label>
+                    <label class="opt-label"><input type="radio" name="e6_4" value="b"><span class="radio"></span>cost</label>
+                    <label class="opt-label"><input type="radio" name="e6_4" value="c"><span class="radio"></span>pay</label>
+                    <label class="opt-label"><input type="radio" name="e6_4" value="d"><span class="radio"></span>worth</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. She ______ too much money on things she doesn't need.</div>
+                <div class="options" id="e6_5_opts">
+                    <label class="opt-label"><input type="radio" name="e6_5" value="a"><span class="radio"></span>spends</label>
+                    <label class="opt-label"><input type="radio" name="e6_5" value="b"><span class="radio"></span>costs</label>
+                    <label class="opt-label"><input type="radio" name="e6_5" value="c"><span class="radio"></span>pays</label>
+                    <label class="opt-label"><input type="radio" name="e6_5" value="d"><span class="radio"></span>worths</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/35</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/10</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+                <div class="summary-box"><div class="label">Spend / Cost / Pay / Worth</div><div class="value" id="scoreEx6">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/35</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6;
+            document.getElementById('stickyScore').textContent = total + '/35';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/35';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/10';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('scoreEx6').textContent = scores.ex6 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['shopping', 'buy', 'trolley', 'aisles', 'checkout', 'queue', 'price', 'debit', 'pay', 'receipt'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 10 ? '✅ Відмінно! 10/10' : `❌ Результат: ${correct}/10. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 10 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'c', e2_2: 'b', e2_3: 'b', e2_4: 'a', e2_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'c', e3_2: 'b', e3_3: 'c', e3_4: 'c', e3_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['i spent 100 dollars on new trainers', 'i spent one hundred dollars on new sneakers'],
+                ['this phone costs too much it is overpriced', 'this phone is too expensive it is overpriced'],
+                ['can i pay by card or only in cash', 'can i pay with a card or only in cash'],
+                ['there was a long queue at the shop so i waited 15 minutes', 'there was a long line at the store so i waited fifteen minutes'],
+                ['this laptop is worth buying it has excellent value for money', 'this laptop is worth buying it has great value for money']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '').replace(/'/g, '').replace(/’/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, '').replace(/'/g, '').replace(/’/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'b', e5_3: 'b', e5_4: 'b', e5_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = { e6_1: 'a', e6_2: 'b', e6_3: 'c', e6_4: 'd', e6_5: 'a' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

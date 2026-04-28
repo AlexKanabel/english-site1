@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prepositions of Place and Movement — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #3D405B;
+            --accent-hover: #2F3247;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; }
+        .logo span { color: #E07A5F; }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+        }
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+            flex-shrink: 0;
+        }
+        .theory-block { margin-bottom: 24px; }
+        .theory-block h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .theory-block p, .theory-block li { font-size: 16px; line-height: 1.7; margin-bottom: 8px; }
+        .theory-block ul { padding-left: 22px; margin-bottom: 12px; }
+        .example-box {
+            background: var(--bg-warm); border-left: 4px solid var(--accent);
+            padding: 12px 16px; border-radius: 0 10px 10px 0;
+            margin: 10px 0; font-size: 15px;
+        }
+        .example-box .en { font-weight: 600; }
+        .example-box .ua { color: var(--text-light); font-size: 14px; margin-top: 4px; }
+
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 15px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        .mini-table th {
+            background: var(--accent);
+            color: white;
+            text-align: left;
+            padding: 10px 12px;
+        }
+        .mini-table td {
+            background: var(--bg-warm);
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .mini-table tr:last-child td { border-bottom: none; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 140px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px;
+        }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; margin-top: 10px;
+        }
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s; border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #5E60A3);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">English<span>NMT</span></div>
+    <a href="../index.html" class="back-btn">← На головну</a>
+</header>
+
+<main class="main">
+    <h1>Prepositions of Place and Movement</h1>
+    <div class="breadcrumb">Граматика → PREPOSITION → Prepositions of Place and Movement</div>
+
+    <div class="section">
+        <h2><span class="num">1</span>Пояснення теми</h2>
+        <p><strong>Prepositions of Place</strong> показують, <strong>де</strong> знаходиться предмет або людина. Вони відповідають на питання <strong>where?</strong></p>
+        <p><strong>Prepositions of Movement</strong> показують, <strong>куди</strong>, <strong>звідки</strong> або <strong>яким шляхом</strong> рухається предмет чи людина. Вони відповідають на питання <strong>where to?</strong>, <strong>where from?</strong>, <strong>which way?</strong></p>
+        <p>Ця тема не дублює <strong>In / On / At</strong>, а розширює її: тут головне — просторові відносини між об’єктами та напрям руху.</p>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">2</span>Прийменники місця: де знаходиться об’єкт</h2>
+
+        <div class="theory-block">
+            <h3>2.1 Under / Below / Above / Over</h3>
+            <p><strong>Under</strong> — під чимось, часто прямо під об’єктом.</p>
+            <div class="example-box">
+                <div class="en">The cat is <u>under</u> the table.</div>
+                <div class="ua">Кіт під столом.</div>
+            </div>
+
+            <p><strong>Below</strong> — нижче за рівнем, не обов’язково прямо під об’єктом.</p>
+            <div class="example-box">
+                <div class="en">The temperature is <u>below</u> zero.</div>
+                <div class="ua">Температура нижче нуля.</div>
+            </div>
+
+            <p><strong>Above</strong> — вище, без контакту.</p>
+            <div class="example-box">
+                <div class="en">There is a lamp <u>above</u> the table.</div>
+                <div class="ua">Над столом є лампа.</div>
+            </div>
+
+            <p><strong>Over</strong> — над чимось, часто з ідеєю покриття або руху над об’єктом.</p>
+            <div class="example-box">
+                <div class="en">There is a bridge <u>over</u> the river.</div>
+                <div class="ua">Над річкою є міст.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.2 In front of / Behind / Opposite</h3>
+            <p><strong>In front of</strong> — перед чимось.</p>
+            <div class="example-box">
+                <div class="en">The car is <u>in front of</u> the house.</div>
+                <div class="ua">Машина перед будинком.</div>
+            </div>
+
+            <p><strong>Behind</strong> — позаду.</p>
+            <div class="example-box">
+                <div class="en">The garden is <u>behind</u> the house.</div>
+                <div class="ua">Сад позаду будинку.</div>
+            </div>
+
+            <p><strong>Opposite</strong> — навпроти.</p>
+            <div class="example-box">
+                <div class="en">The bank is <u>opposite</u> the supermarket.</div>
+                <div class="ua">Банк навпроти супермаркету.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.3 Between / Among</h3>
+            <p><strong>Between</strong> — між двома або чітко окремими об’єктами.</p>
+            <div class="example-box">
+                <div class="en">The shop is <u>between</u> the bank and the cinema.</div>
+                <div class="ua">Магазин між банком і кінотеатром.</div>
+            </div>
+
+            <p><strong>Among</strong> — серед групи, коли об’єкти не розглядаються окремо.</p>
+            <div class="example-box">
+                <div class="en">She was standing <u>among</u> her friends.</div>
+                <div class="ua">Вона стояла серед друзів.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.4 Next to / Beside / Near / By</h3>
+            <p><strong>Next to</strong> і <strong>beside</strong> означають “поруч із”. <strong>Near</strong> — близько, але не обов’язково дуже поруч. <strong>By</strong> часто означає “біля / поряд”.</p>
+            <div class="example-box">
+                <div class="en">She sat <u>next to</u> me.</div>
+                <div class="ua">Вона сиділа поруч зі мною.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">There is a small house <u>near</u> the river.</div>
+                <div class="ua">Біля річки є маленький будинок.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">3</span>Прийменники руху: напрямок і шлях</h2>
+
+        <div class="theory-block">
+            <h3>3.1 To / From</h3>
+            <p><strong>To</strong> показує напрямок до місця. <strong>From</strong> показує початкову точку руху.</p>
+            <div class="example-box">
+                <div class="en">I go <u>to</u> school every day.</div>
+                <div class="ua">Я ходжу до школи щодня.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">She came <u>from</u> work late.</div>
+                <div class="ua">Вона прийшла з роботи пізно.</div>
+            </div>
+            <p><strong>Важливо:</strong> з <strong>home</strong> часто не ставимо <strong>to</strong>: <em>go home</em>, але <em>come from home</em>.</p>
+        </div>
+
+        <div class="theory-block">
+            <h3>3.2 Into / Out of</h3>
+            <p><strong>Into</strong> — рух всередину. <strong>Out of</strong> — рух назовні.</p>
+            <div class="example-box">
+                <div class="en">She went <u>into</u> the room.</div>
+                <div class="ua">Вона зайшла в кімнату.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">He ran <u>out of</u> the building.</div>
+                <div class="ua">Він вибіг із будівлі.</div>
+            </div>
+            <p><strong>In</strong> = де? <strong>Into</strong> = куди?</p>
+            <div class="example-box">
+                <div class="en">He is <u>in</u> the room. / He went <u>into</u> the room.</div>
+                <div class="ua">Він у кімнаті. / Він зайшов у кімнату.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>3.3 Onto / Off</h3>
+            <p><strong>Onto</strong> — рух на поверхню. <strong>Off</strong> — рух із поверхні.</p>
+            <div class="example-box">
+                <div class="en">The cat jumped <u>onto</u> the table.</div>
+                <div class="ua">Кіт стрибнув на стіл.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">The book fell <u>off</u> the shelf.</div>
+                <div class="ua">Книга впала з полиці.</div>
+            </div>
+            <p><strong>On</strong> = де? <strong>Onto</strong> = куди?</p>
+        </div>
+
+        <div class="theory-block">
+            <h3>3.4 Across / Through / Along / Around</h3>
+            <p><strong>Across</strong> — через відкриту поверхню з одного боку на інший.</p>
+            <div class="example-box">
+                <div class="en">They walked <u>across</u> the street.</div>
+                <div class="ua">Вони перейшли через вулицю.</div>
+            </div>
+
+            <p><strong>Through</strong> — крізь простір або середовище.</p>
+            <div class="example-box">
+                <div class="en">We walked <u>through</u> the forest.</div>
+                <div class="ua">Ми йшли крізь ліс.</div>
+            </div>
+
+            <p><strong>Along</strong> — вздовж.</p>
+            <div class="example-box">
+                <div class="en">She walked <u>along</u> the river.</div>
+                <div class="ua">Вона йшла вздовж річки.</div>
+            </div>
+
+            <p><strong>Around</strong> — навколо або по території.</p>
+            <div class="example-box">
+                <div class="en">We walked <u>around</u> the city.</div>
+                <div class="ua">Ми гуляли містом / навколо міста.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>3.5 Towards / Away from / Past</h3>
+            <p><strong>Towards</strong> — у напрямку до. <strong>Away from</strong> — геть від. <strong>Past</strong> — повз.</p>
+            <div class="example-box">
+                <div class="en">He walked <u>towards</u> the door.</div>
+                <div class="ua">Він пішов у напрямку до дверей.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">The dog ran <u>away from</u> the house.</div>
+                <div class="ua">Собака побіг геть від будинку.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">She walked <u>past</u> the shop.</div>
+                <div class="ua">Вона пройшла повз магазин.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">4</span>Особливості та типові помилки</h2>
+        <ul>
+            <li><strong>In</strong> = перебування всередині, <strong>into</strong> = рух всередину: <em>in the room</em> vs <em>go into the room</em>.</li>
+            <li><strong>On</strong> = на поверхні, <strong>onto</strong> = рух на поверхню: <em>on the table</em> vs <em>jump onto the table</em>.</li>
+            <li><strong>To</strong> не вживається з <strong>home</strong>: ✅ <em>go home</em>, ❌ <em>go to home</em>.</li>
+            <li><strong>Arrive at</strong> — невелика точка або подія: <em>arrive at the station</em>. <strong>Arrive in</strong> — місто або країна: <em>arrive in London</em>.</li>
+            <li><strong>Get in / into</strong> — для car, taxi. <strong>Get on / onto</strong> — для bus, train, plane.</li>
+            <li><strong>Across</strong> — через поверхню, <strong>through</strong> — крізь простір: <em>across the road</em>, <em>through the tunnel</em>.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">5</span>Вправа: впишіть прийменник місця або руху</h2>
+        <div class="exercise-text">
+            1. The cat is sleeping <input type="text" class="gap-input" id="g1" placeholder="1"> the table.<br>
+            2. She walked <input type="text" class="gap-input" id="g2" placeholder="2"> the forest alone.<br>
+            3. The bank is <input type="text" class="gap-input" id="g3" placeholder="3"> the supermarket.<br>
+            4. He jumped <input type="text" class="gap-input" id="g4" placeholder="4"> the swimming pool.<br>
+            5. We walked <input type="text" class="gap-input" id="g5" placeholder="5"> the river for an hour.
+        </div>
+        <button class="check-btn" onclick="checkGaps('g',5,[['under'],['through'],['opposite'],['into'],['along']])">Перевірити</button>
+        <div class="feedback" id="fg"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">6</span>Вправа: оберіть правильний варіант</h2>
+
+        <div class="exercise-item">
+            <div class="question">1. The picture is hanging _____ the wall.</div>
+            <div class="options" id="c1_opts">
+                <label class="opt-label"><input type="radio" name="c1" value="a"><span class="radio"></span>on</label>
+                <label class="opt-label"><input type="radio" name="c1" value="b"><span class="radio"></span>into</label>
+                <label class="opt-label"><input type="radio" name="c1" value="c"><span class="radio"></span>through</label>
+                <label class="opt-label"><input type="radio" name="c1" value="d"><span class="radio"></span>to</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">2. The dog ran _____ the house when it heard the noise.</div>
+            <div class="options" id="c2_opts">
+                <label class="opt-label"><input type="radio" name="c2" value="a"><span class="radio"></span>away from</label>
+                <label class="opt-label"><input type="radio" name="c2" value="b"><span class="radio"></span>among</label>
+                <label class="opt-label"><input type="radio" name="c2" value="c"><span class="radio"></span>below</label>
+                <label class="opt-label"><input type="radio" name="c2" value="d"><span class="radio"></span>beside</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">3. The shop is _____ the bank and the café.</div>
+            <div class="options" id="c3_opts">
+                <label class="opt-label"><input type="radio" name="c3" value="a"><span class="radio"></span>between</label>
+                <label class="opt-label"><input type="radio" name="c3" value="b"><span class="radio"></span>through</label>
+                <label class="opt-label"><input type="radio" name="c3" value="c"><span class="radio"></span>along</label>
+                <label class="opt-label"><input type="radio" name="c3" value="d"><span class="radio"></span>onto</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">4. She got _____ the bus at the last stop.</div>
+            <div class="options" id="c4_opts">
+                <label class="opt-label"><input type="radio" name="c4" value="a"><span class="radio"></span>on</label>
+                <label class="opt-label"><input type="radio" name="c4" value="b"><span class="radio"></span>in</label>
+                <label class="opt-label"><input type="radio" name="c4" value="c"><span class="radio"></span>into</label>
+                <label class="opt-label"><input type="radio" name="c4" value="d"><span class="radio"></span>under</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">5. They walked _____ the bridge to the other side.</div>
+            <div class="options" id="c5_opts">
+                <label class="opt-label"><input type="radio" name="c5" value="a"><span class="radio"></span>across</label>
+                <label class="opt-label"><input type="radio" name="c5" value="b"><span class="radio"></span>among</label>
+                <label class="opt-label"><input type="radio" name="c5" value="c"><span class="radio"></span>under</label>
+                <label class="opt-label"><input type="radio" name="c5" value="d"><span class="radio"></span>behind</label>
+            </div>
+        </div>
+
+        <button class="check-btn" onclick="checkChoice({c1:'a',c2:'a',c3:'a',c4:'a',c5:'a'},'fc')">Перевірити</button>
+        <div class="feedback" id="fc"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">7</span>Вправа: виправте помилки</h2>
+
+        <div class="exercise-item">
+            <div class="question">1. She went in the room.</div>
+            <div class="options" id="e1_opts">
+                <label class="opt-label"><input type="radio" name="e1" value="a"><span class="radio"></span>She went into the room.</label>
+                <label class="opt-label"><input type="radio" name="e1" value="b"><span class="radio"></span>She went at the room.</label>
+                <label class="opt-label"><input type="radio" name="e1" value="c"><span class="radio"></span>She went on the room.</label>
+                <label class="opt-label"><input type="radio" name="e1" value="d"><span class="radio"></span>She went by the room.</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">2. The cat jumped on the table. (рух на поверхню)</div>
+            <div class="options" id="e2_opts">
+                <label class="opt-label"><input type="radio" name="e2" value="a"><span class="radio"></span>The cat jumped onto the table.</label>
+                <label class="opt-label"><input type="radio" name="e2" value="b"><span class="radio"></span>The cat jumped under the table.</label>
+                <label class="opt-label"><input type="radio" name="e2" value="c"><span class="radio"></span>The cat jumped through the table.</label>
+                <label class="opt-label"><input type="radio" name="e2" value="d"><span class="radio"></span>The cat jumped among the table.</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">3. I go to home after school.</div>
+            <div class="options" id="e3_opts">
+                <label class="opt-label"><input type="radio" name="e3" value="a"><span class="radio"></span>I go home after school.</label>
+                <label class="opt-label"><input type="radio" name="e3" value="b"><span class="radio"></span>I go at home after school.</label>
+                <label class="opt-label"><input type="radio" name="e3" value="c"><span class="radio"></span>I go into home after school.</label>
+                <label class="opt-label"><input type="radio" name="e3" value="d"><span class="radio"></span>I go from home after school.</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">4. We walked across the tunnel.</div>
+            <div class="options" id="e4_opts">
+                <label class="opt-label"><input type="radio" name="e4" value="a"><span class="radio"></span>We walked through the tunnel.</label>
+                <label class="opt-label"><input type="radio" name="e4" value="b"><span class="radio"></span>We walked between the tunnel.</label>
+                <label class="opt-label"><input type="radio" name="e4" value="c"><span class="radio"></span>We walked onto the tunnel.</label>
+                <label class="opt-label"><input type="radio" name="e4" value="d"><span class="radio"></span>We walked at the tunnel.</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">5. She arrived to London yesterday.</div>
+            <div class="options" id="e5_opts">
+                <label class="opt-label"><input type="radio" name="e5" value="a"><span class="radio"></span>She arrived in London yesterday.</label>
+                <label class="opt-label"><input type="radio" name="e5" value="b"><span class="radio"></span>She arrived at London yesterday.</label>
+                <label class="opt-label"><input type="radio" name="e5" value="c"><span class="radio"></span>She arrived on London yesterday.</label>
+                <label class="opt-label"><input type="radio" name="e5" value="d"><span class="radio"></span>She arrived into London yesterday.</label>
+            </div>
+        </div>
+
+        <button class="check-btn" onclick="checkChoice({e1:'a',e2:'a',e3:'a',e4:'a',e5:'a'},'fe')">Перевірити</button>
+        <div class="feedback" id="fe"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">8</span>Вправа: перекладіть речення</h2>
+
+        <div class="exercise-item">
+            <div class="question">1. Кіт під столом.</div>
+            <input type="text" class="translate-input" id="t1" placeholder="Ваша відповідь">
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">2. Вона зайшла в кімнату.</div>
+            <input type="text" class="translate-input" id="t2" placeholder="Ваша відповідь">
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">3. Магазин між банком і школою.</div>
+            <input type="text" class="translate-input" id="t3" placeholder="Ваша відповідь">
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">4. Ми йшли вздовж річки.</div>
+            <input type="text" class="translate-input" id="t4" placeholder="Ваша відповідь">
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">5. Вони перейшли через дорогу.</div>
+            <input type="text" class="translate-input" id="t5" placeholder="Ваша відповідь">
+        </div>
+
+        <button class="check-btn" onclick="checkTrans([
+            ['the cat is under the table'],
+            ['she went into the room','she came into the room'],
+            ['the shop is between the bank and the school'],
+            ['we walked along the river'],
+            ['they walked across the road','they crossed the road','they walked across the street']
+        ],'t','ft')">Перевірити</button>
+        <div class="feedback" id="ft"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">9</span>Вправа: in / into / on / onto / to / from</h2>
+        <div class="exercise-text">
+            1. He is <input type="text" class="gap-input" id="p1" placeholder="1"> the kitchen now.<br>
+            2. He went <input type="text" class="gap-input" id="p2" placeholder="2"> the kitchen five minutes ago.<br>
+            3. The keys are <input type="text" class="gap-input" id="p3" placeholder="3"> the table.<br>
+            4. The cat jumped <input type="text" class="gap-input" id="p4" placeholder="4"> the table.<br>
+            5. She came <input type="text" class="gap-input" id="p5" placeholder="5"> school late.
+        </div>
+        <button class="check-btn" onclick="checkGaps('p',5,[['in'],['into'],['on'],['onto'],['from']])">Перевірити</button>
+        <div class="feedback" id="fp"></div>
+    </div>
+
+    <div class="final-summary" id="finalSummary">
+        <h3>🎉 Вітаємо! Ви завершили тему</h3>
+        <p>Ось ваш підсумковий результат:</p>
+        <div class="summary-details">
+            <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/25</div></div>
+            <div class="summary-box"><div class="label">Gaps</div><div class="value" id="scoreG">0/5</div></div>
+            <div class="summary-box"><div class="label">Вибір</div><div class="value" id="scoreC">0/5</div></div>
+            <div class="summary-box"><div class="label">Помилки</div><div class="value" id="scoreE">0/5</div></div>
+            <div class="summary-box"><div class="label">Переклад</div><div class="value" id="scoreT">0/5</div></div>
+            <div class="summary-box"><div class="label">Рух</div><div class="value" id="scoreP">0/5</div></div>
+        </div>
+    </div>
+
+</main>
+
+<div class="sticky-result" id="stickyResult">
+    <span>Набрано:</span>
+    <span class="score" id="stickyScore">0/25</span>
+</div>
+
+<script>
+let scores = { g:0, c:0, e:0, t:0, p:0 };
+let checked = { g:false, c:false, e:false, t:false, p:false };
+
+function updateSticky() {
+    const total = scores.g + scores.c + scores.e + scores.t + scores.p;
+    document.getElementById('stickyScore').textContent = total + '/25';
+    document.getElementById('stickyResult').classList.add('visible');
+
+    if (Object.values(checked).every(v => v)) {
+        document.getElementById('totalScore').textContent = total + '/25';
+        document.getElementById('scoreG').textContent = scores.g + '/5';
+        document.getElementById('scoreC').textContent = scores.c + '/5';
+        document.getElementById('scoreE').textContent = scores.e + '/5';
+        document.getElementById('scoreT').textContent = scores.t + '/5';
+        document.getElementById('scoreP').textContent = scores.p + '/5';
+        document.getElementById('finalSummary').classList.add('active');
+        document.getElementById('stickyResult').style.display = 'none';
+    }
+}
+
+function norm(t) {
+    return t.trim().toLowerCase().replace(/[.,!?:;']/g, '').replace(/\s+/g, ' ');
+}
+
+function checkGaps(prefix, count, answers) {
+    let correct = 0;
+
+    for (let i = 1; i <= count; i++) {
+        const inp = document.getElementById(prefix + i);
+        const val = norm(inp.value);
+        const possible = answers[i - 1].map(a => norm(a));
+
+        if (possible.includes(val)) {
+            inp.classList.add('correct');
+            inp.classList.remove('wrong');
+            correct++;
+        } else {
+            inp.classList.add('wrong');
+            inp.classList.remove('correct');
+        }
+    }
+
+    scores[prefix] = correct;
+    checked[prefix] = true;
+
+    const fb = document.getElementById('f' + prefix);
+    fb.textContent = correct === count ? '✅ Відмінно!' : `❌ Результат: ${correct}/${count}`;
+    fb.className = 'feedback ' + (correct === count ? 'correct' : 'wrong');
+
+    updateSticky();
+}
+
+function checkChoice(answers, fbId) {
+    let correct = 0;
+    const key = fbId.replace('f','');
+
+    for (let k in answers) {
+        const opts = document.getElementById(k + '_opts');
+        const sel = document.querySelector(`input[name="${k}"]:checked`);
+
+        opts.querySelectorAll('.opt-label').forEach(lb => {
+            lb.classList.add('disabled');
+            const inp = lb.querySelector('input');
+
+            if (inp.value === answers[k]) {
+                lb.classList.add('correct');
+            } else if (sel && inp === sel) {
+                lb.classList.add('wrong');
+            }
+        });
+
+        if (sel && sel.value === answers[k]) correct++;
+    }
+
+    scores[key] = correct;
+    checked[key] = true;
+
+    const fb = document.getElementById(fbId);
+    fb.textContent = `Результат: ${correct}/5`;
+    fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+
+    updateSticky();
+}
+
+function checkTrans(answers, prefix, fbId) {
+    let correct = 0;
+    const key = fbId.replace('f','');
+
+    answers.forEach((ansList, i) => {
+        const inp = document.getElementById(prefix + (i + 1));
+        const val = norm(inp.value);
+        const ok = ansList.some(a => norm(a) === val);
+
+        if (ok) {
+            inp.classList.add('correct');
+            inp.classList.remove('wrong');
+            correct++;
+        } else {
+            inp.classList.add('wrong');
+            inp.classList.remove('correct');
+        }
+    });
+
+    scores[key] = correct;
+    checked[key] = true;
+
+    const fb = document.getElementById(fbId);
+    fb.textContent = `Результат: ${correct}/5`;
+    fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+
+    updateSticky();
+}
+</script>
+</body>
+</html>

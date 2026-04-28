@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leisure — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Leisure</h1>
+        <div class="breadcrumb">Лексика → LEISURE & HOBBIES → Leisure</div>
+
+        <!-- VOCABULARY -->
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">leisure</div><div class="vocab-meaning">дозвілля</div></div>
+                <div class="vocab-card"><div class="vocab-word">free time</div><div class="vocab-meaning">вільний час</div></div>
+                <div class="vocab-card"><div class="vocab-word">spare time</div><div class="vocab-meaning">вільний час, дозвілля</div></div>
+                <div class="vocab-card"><div class="vocab-word">pastime</div><div class="vocab-meaning">заняття в вільний час</div></div>
+                <div class="vocab-card"><div class="vocab-word">hobby</div><div class="vocab-meaning">хобі</div></div>
+                <div class="vocab-card"><div class="vocab-word">interest</div><div class="vocab-meaning">інтерес, захоплення</div></div>
+                <div class="vocab-card"><div class="vocab-word">activity</div><div class="vocab-meaning">діяльність, заняття</div></div>
+                <div class="vocab-card"><div class="vocab-word">entertainment</div><div class="vocab-meaning">розвага</div></div>
+                <div class="vocab-card"><div class="vocab-word">recreation</div><div class="vocab-meaning">відпочинок, рекреація</div></div>
+                <div class="vocab-card"><div class="vocab-word">relaxation</div><div class="vocab-meaning">розслаблення, відпочинок</div></div>
+                <div class="vocab-card"><div class="vocab-word">amusement</div><div class="vocab-meaning">розвага, забава</div></div>
+                <div class="vocab-card"><div class="vocab-word">fun</div><div class="vocab-meaning">веселощі, задоволення</div></div>
+                <div class="vocab-card"><div class="vocab-word">pleasure</div><div class="vocab-meaning">задоволення</div></div>
+                <div class="vocab-card"><div class="vocab-word">enjoyment</div><div class="vocab-meaning">насолода, задоволення</div></div>
+                <div class="vocab-card"><div class="vocab-word">outing</div><div class="vocab-meaning">прогулянка, поїздка</div></div>
+                <div class="vocab-card"><div class="vocab-word">trip</div><div class="vocab-meaning">поїздка, подорож</div></div>
+                <div class="vocab-card"><div class="vocab-word">excursion</div><div class="vocab-meaning">екскурсія</div></div>
+                <div class="vocab-card"><div class="vocab-word">picnic</div><div class="vocab-meaning">пікнік</div></div>
+                <div class="vocab-card"><div class="vocab-word">barbecue (BBQ)</div><div class="vocab-meaning">барбекю, пікнік з грилем</div></div>
+                <div class="vocab-card"><div class="vocab-word">camping</div><div class="vocab-meaning">кемпінг, відпочинок у наметі</div></div>
+                <div class="vocab-card"><div class="vocab-word">hiking</div><div class="vocab-meaning">піший туризм, походи</div></div>
+                <div class="vocab-card"><div class="vocab-word">cycling</div><div class="vocab-meaning">їзда на велосипеді</div></div>
+                <div class="vocab-card"><div class="vocab-word">jogging</div><div class="vocab-meaning">біг трусцєю</div></div>
+                <div class="vocab-card"><div class="vocab-word">yoga</div><div class="vocab-meaning">йога</div></div>
+                <div class="vocab-card"><div class="vocab-word">meditation</div><div class="vocab-meaning">медитація</div></div>
+                <div class="vocab-card"><div class="vocab-word">gardening</div><div class="vocab-meaning">садівництво</div></div>
+                <div class="vocab-card"><div class="vocab-word">DIY</div><div class="vocab-meaning">зроби сам</div></div>
+                <div class="vocab-card"><div class="vocab-word">knitting</div><div class="vocab-meaning">в'язання</div></div>
+                <div class="vocab-card"><div class="vocab-word">sewing</div><div class="vocab-meaning">шиття</div></div>
+                <div class="vocab-card"><div class="vocab-word">painting</div><div class="vocab-meaning">живопис, малювання</div></div>
+                <div class="vocab-card"><div class="vocab-word">drawing</div><div class="vocab-meaning">малювання</div></div>
+                <div class="vocab-card"><div class="vocab-word">photography</div><div class="vocab-meaning">фотографія</div></div>
+                <div class="vocab-card"><div class="vocab-word">pottery</div><div class="vocab-meaning">гончарство</div></div>
+                <div class="vocab-card"><div class="vocab-word">collecting</div><div class="vocab-meaning">колекціонування</div></div>
+                <div class="vocab-card"><div class="vocab-word">stamp collecting</div><div class="vocab-meaning">філателія</div></div>
+                <div class="vocab-card"><div class="vocab-word">coin collecting</div><div class="vocab-meaning">нумізматика</div></div>
+                <div class="vocab-card"><div class="vocab-word">board game</div><div class="vocab-meaning">настільна гра</div></div>
+                <div class="vocab-card"><div class="vocab-word">puzzle</div><div class="vocab-meaning">головоломка, пазл</div></div>
+                <div class="vocab-card"><div class="vocab-word">crossword</div><div class="vocab-meaning">кросворд</div></div>
+                <div class="vocab-card"><div class="vocab-word">video game</div><div class="vocab-meaning">відеогра</div></div>
+                <div class="vocab-card"><div class="vocab-word">socialising</div><div class="vocab-meaning">спілкування</div></div>
+                <div class="vocab-card"><div class="vocab-word">hang out</div><div class="vocab-meaning">проводити час, тусуватися</div></div>
+                <div class="vocab-card"><div class="vocab-word">chill out</div><div class="vocab-meaning">розслабитися, відпочити</div></div>
+                <div class="vocab-card"><div class="vocab-word">unwind</div><div class="vocab-meaning">розслабитися, відпочити</div></div>
+                <div class="vocab-card"><div class="vocab-word">take up</div><div class="vocab-meaning">почати (нове хобі)</div></div>
+                <div class="vocab-card"><div class="vocab-word">give up</div><div class="vocab-meaning">кинути, припинити</div></div>
+                <div class="vocab-card"><div class="vocab-word">kick back</div><div class="vocab-meaning">відпочити, розслабитися</div></div>
+                <div class="vocab-card"><div class="vocab-word">kill time</div><div class="vocab-meaning">вбивати час</div></div>
+            </div>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">2</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                After a long week at work, I love to <input type="text" class="gap-input" id="e1_1" placeholder="1"> at the weekend. My favourite <input type="text" class="gap-input" id="e1_2" placeholder="2"> is <input type="text" class="gap-input" id="e1_3" placeholder="3"> because it helps me <input type="text" class="gap-input" id="e1_4" placeholder="4"> and forget about stress. Sometimes my friends and I <input type="text" class="gap-input" id="e1_5" placeholder="5"> in the park for a <input type="text" class="gap-input" id="e1_6" placeholder="6"> , or we go <input type="text" class="gap-input" id="e1_7" placeholder="7"> in the countryside. Last month I decided to <input type="text" class="gap-input" id="e1_8" placeholder="8"> a new <input type="text" class="gap-input" id="e1_9" placeholder="9"> — <input type="text" class="gap-input" id="e1_10" placeholder="10"> . It is a great way to spend my <input type="text" class="gap-input" id="e1_11" placeholder="11"> creatively.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Matching -->
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. unwind</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>намотати</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>розслабитися, відпочити</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>згорнути</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>розвіятися</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. pottery</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>посуд</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>гончарство</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>квітковий горщик</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>порцеляна</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. pastime</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>минуле</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>заняття в вільний час</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>час минулого</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>прогулянка</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. hang out</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>повісити</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>проводити час, тусуватися</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>висіти</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>відпочивати вдома</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. recreation</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>творення</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>відпочинок, рекреація</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>реклама</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>розвага</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. What do you call a meal eaten outdoors, often in a park or countryside?</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>A barbecue</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>A picnic</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>A buffet</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>A banquet</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. If you "take up" a new activity, you...</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>Stop doing it</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>Start doing it as a new hobby</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>Improve your skills in it</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>Teach it to others</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Which activity involves walking long distances in natural environments?</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>Jogging</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>Cycling</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>Hiking</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>Yoga</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What is the hobby of collecting stamps called?</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>Numismatics</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>Philately</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>Philately</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>Philately</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What does "kill time" mean?</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>To waste time doing nothing important</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>To save time</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>To manage time efficiently</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>To run out of time</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Після роботи я люблю розслаблятися, слухаючи музику або читаючи книги.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Мої друзі і я часто збираємося разом на вихідних, щоб пограти в настільні ігри.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Вона вирішила почати займатися йогою, щоб зменшити стрес.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Ми провели чудовий день на природі, влаштувавши пікнік біля озера.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Його улюблене заняття в вільний час — фотографування природи.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Reading -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Mark works as an accountant, so his job is quite stressful and involves long hours at a desk. That is why he values his leisure time so much. Every Saturday morning, he goes jogging in the park to clear his mind and stay fit. In the afternoon, he often meets his friends to play board games or solve crossword puzzles together. Mark has also taken up photography as a new hobby. He bought a professional camera last year and now spends many weekends exploring the countryside, taking pictures of landscapes and wildlife. His favourite pastime in the evening is cooking. He finds it very relaxing to prepare a nice meal while listening to music. Sometimes, when the weather is good, Mark and his family organise a barbecue in their garden. They invite neighbours and enjoy grilled food and conversation until late. Mark believes that having diverse hobbies is essential for a balanced life and helps him unwind after a busy week at work.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. What does Mark do every Saturday morning?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>He plays board games</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>He goes jogging in the park</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>He takes photographs</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>He cooks a big meal</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What new hobby did Mark take up last year?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>Cooking</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>Photography</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>Jogging</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>Board games</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What does Mark find relaxing in the evening?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>Solving crossword puzzles</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>Cooking while listening to music</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>Exploring the countryside</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>Playing board games</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What does Mark do when the weather is good?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>He goes hiking</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>He organises a barbecue in the garden</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>He visits his friends</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>He stays indoors</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Why does Mark think hobbies are important?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>They help him earn extra money</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>They are essential for a balanced life and help him unwind</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>They improve his accounting skills</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>They help him meet new clients</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- EXERCISE 6: Word formation -->
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: утворіть слово від слова в дужках</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. She finds great <input type="text" class="gap-input" id="e6_1" placeholder="1"> in painting landscapes. (enjoy)</div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. The park offers many <input type="text" class="gap-input" id="e6_2" placeholder="2"> activities for families. (recreate)</div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. He is a very <input type="text" class="gap-input" id="e6_3" placeholder="3"> person with many hobbies. (activity)</div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Camping is a popular form of outdoor <input type="text" class="gap-input" id="e6_4" placeholder="4"> . (entertain)</div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. After work, she needs some time to <input type="text" class="gap-input" id="e6_5" placeholder="5"> . (relax)</div>
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/30</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/11</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/30</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6;
+            document.getElementById('stickyScore').textContent = total + '/30';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/30';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/11';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['unwind', 'pastime', 'cycling', 'relax', 'hang out', 'picnic', 'hiking', 'take up', 'hobby', 'pottery', 'spare time'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 11 ? '✅ Відмінно! 11/11' : `❌ Результат: ${correct}/11. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 11 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'b', e2_3: 'b', e2_4: 'b', e2_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'b', e3_2: 'b', e3_3: 'c', e3_4: 'b', e3_5: 'a' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['after work i like to unwind by listening to music or reading books'],
+                ['my friends and i often get together at weekends to play board games'],
+                ['she decided to take up yoga to reduce stress'],
+                ['we had a wonderful day outdoors having a picnic by the lake'],
+                ['his favourite pastime is photography of nature']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'b', e5_3: 'b', e5_4: 'b', e5_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = ['enjoyment', 'recreational', 'active', 'entertainment', 'relax'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e6_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

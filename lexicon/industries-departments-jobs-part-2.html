@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industries, Departments & Jobs. Part 2 — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        .rule-box {
+            background: var(--bg-warm); padding: 16px 20px;
+            border-radius: var(--radius-sm); margin-bottom: 16px;
+            border-left: 4px solid var(--accent);
+        }
+        .rule-box p { margin-bottom: 8px; }
+        .rule-box p:last-child { margin-bottom: 0; }
+        .rule-box .example {
+            color: var(--text-light); font-style: italic;
+            padding-left: 12px; border-left: 2px solid var(--green);
+            margin-top: 6px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Industries, Departments & Jobs. Part 2</h1>
+        <div class="breadcrumb">Лексика → WORK & BUSINESS → Industries, Departments & Jobs. Part 2</div>
+
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">employee</div><div class="vocab-meaning">працівник</div></div>
+                <div class="vocab-card"><div class="vocab-word">employer</div><div class="vocab-meaning">роботодавець</div></div>
+                <div class="vocab-card"><div class="vocab-word">manager</div><div class="vocab-meaning">менеджер, керівник</div></div>
+                <div class="vocab-card"><div class="vocab-word">director</div><div class="vocab-meaning">директор</div></div>
+                <div class="vocab-card"><div class="vocab-word">CEO (Chief Executive Officer)</div><div class="vocab-meaning">генеральний директор</div></div>
+                <div class="vocab-card"><div class="vocab-word">supervisor</div><div class="vocab-meaning">наглядач, керівник</div></div>
+                <div class="vocab-card"><div class="vocab-word">colleague / co-worker</div><div class="vocab-meaning">колега</div></div>
+                <div class="vocab-card"><div class="vocab-word">assistant</div><div class="vocab-meaning">асистент, помічник</div></div>
+                <div class="vocab-card"><div class="vocab-word">secretary</div><div class="vocab-meaning">секретар</div></div>
+                <div class="vocab-card"><div class="vocab-word">receptionist</div><div class="vocab-meaning">адміністратор, реєстратор</div></div>
+                <div class="vocab-card"><div class="vocab-word">accountant</div><div class="vocab-meaning">бухгалтер</div></div>
+                <div class="vocab-card"><div class="vocab-word">lawyer / attorney</div><div class="vocab-meaning">юрист, адвокат</div></div>
+                <div class="vocab-card"><div class="vocab-word">engineer</div><div class="vocab-meaning">інженер</div></div>
+                <div class="vocab-card"><div class="vocab-word">architect</div><div class="vocab-meaning">архітектор</div></div>
+                <div class="vocab-card"><div class="vocab-word">consultant</div><div class="vocab-meaning">консультант</div></div>
+                <div class="vocab-card"><div class="vocab-word">analyst</div><div class="vocab-meaning">аналітик</div></div>
+                <div class="vocab-card"><div class="vocab-word">programmer / developer</div><div class="vocab-meaning">програміст, розробник</div></div>
+                <div class="vocab-card"><div class="vocab-word">designer</div><div class="vocab-meaning">дизайнер</div></div>
+                <div class="vocab-card"><div class="vocab-word">journalist</div><div class="vocab-meaning">журналіст</div></div>
+                <div class="vocab-card"><div class="vocab-word">photographer</div><div class="vocab-meaning">фотограф</div></div>
+                <div class="vocab-card"><div class="vocab-word">chef / cook</div><div class="vocab-meaning">шеф-кухар / кухар</div></div>
+                <div class="vocab-card"><div class="vocab-word">waiter / waitress</div><div class="vocab-meaning">офіціант / офіціантка</div></div>
+                <div class="vocab-card"><div class="vocab-word">nurse</div><div class="vocab-meaning">медсестра / медбрат</div></div>
+                <div class="vocab-card"><div class="vocab-word">pharmacist</div><div class="vocab-meaning">фармацевт</div></div>
+                <div class="vocab-card"><div class="vocab-word">dentist</div><div class="vocab-meaning">стоматолог</div></div>
+                <div class="vocab-card"><div class="vocab-word">plumber</div><div class="vocab-meaning">сантехнік</div></div>
+                <div class="vocab-card"><div class="vocab-word">electrician</div><div class="vocab-meaning">електрик</div></div>
+                <div class="vocab-card"><div class="vocab-word">mechanic</div><div class="vocab-meaning">механік</div></div>
+                <div class="vocab-card"><div class="vocab-word">carpenter</div><div class="vocab-meaning">тесляр, столяр</div></div>
+                <div class="vocab-card"><div class="vocab-word">driver</div><div class="vocab-meaning">водій</div></div>
+                <div class="vocab-card"><div class="vocab-word">pilot</div><div class="vocab-meaning">пілот</div></div>
+                <div class="vocab-card"><div class="vocab-word">scientist</div><div class="vocab-meaning">вчений</div></div>
+                <div class="vocab-card"><div class="vocab-word">researcher</div><div class="vocab-meaning">дослідник</div></div>
+                <div class="vocab-card"><div class="vocab-word">lecturer / professor</div><div class="vocab-meaning">лектор / професор</div></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">2</span>Пояснення теми</h2>
+            <p style="margin-bottom: 16px; font-size: 16px; line-height: 1.7;">
+                Тема <strong>Industries, Departments & Jobs. Part 2</strong> охоплює назви професій та посад. На НМТ часто трапляються завдання на розуміння текстів про роботу, опис професійних обов'язків та вживання слів <em>work as, apply for, be responsible for</em>.
+            </p>
+            
+            <div class="rule-box">
+                <p><strong>Ключові колокації:</strong></p>
+                <p class="example">work as + a/an + job — працювати кимось: <em>She works as a nurse.</em></p>
+                <p class="example">apply for + a job / position — подати заявку на посаду: <em>I applied for a manager position.</em></p>
+                <p class="example">be responsible for + noun / -ing — бути відповідальним за: <em>He is responsible for sales.</em></p>
+                <p class="example">be in charge of — керувати, відповідати за: <em>She is in charge of the team.</em></p>
+                <p class="example">deal with — мати справу з: <em>I deal with customer complaints.</em></p>
+            </div>
+
+            <div class="rule-box">
+                <p><strong>Особливості вживання:</strong></p>
+                <p>• <strong>employee</strong> — працівник (працює на когось): <em>The company has 100 employees.</em></p>
+                <p>• <strong>employer</strong> — роботодавець: <em>My employer offers good benefits.</em></p>
+                <p>• <strong>worker</strong> — робітник (загальне): <em>factory worker, office worker</em></p>
+                <p>• <strong>staff</strong> — персонал (збірний): <em>The staff are very friendly.</em> (завжди множина)</p>
+                <p>• <strong>personnel</strong> — персонал (більш формальне): <em>the personnel department</em></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                My sister <input type="text" class="gap-input" id="e1_1" placeholder="1"> as a <input type="text" class="gap-input" id="e1_2" placeholder="2"> in a large hospital. She is <input type="text" class="gap-input" id="e1_3" placeholder="3"> for looking after patients and giving them medication. Her <input type="text" class="gap-input" id="e1_4" placeholder="4"> is very demanding, but she loves helping people. She <input type="text" class="gap-input" id="e1_5" placeholder="5"> with doctors and other <input type="text" class="gap-input" id="e1_6" placeholder="6"> every day. Last year she <input type="text" class="gap-input" id="e1_7" placeholder="7"> for a promotion and became a senior <input type="text" class="gap-input" id="e1_8" placeholder="8"> . Now she is <input type="text" class="gap-input" id="e1_9" placeholder="9"> of a small team of junior nurses.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. supervisor</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>спостерігач</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>наглядач, керівник</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>директор</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>контролер</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. receptionist</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>рецепціоніст</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>адміністратор, реєстратор</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>секретар</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>приймальник</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. pharmacist</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>лікар</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>фармацевт</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>хімік</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>фармаколог</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. carpenter</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>карпентер</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>тесляр, столяр</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>будівельник</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>плотник</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. consultant</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>консультант</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>радник</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>експерт</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>порадник</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. A person who designs buildings is an...</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>engineer</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>architect</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>builder</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>designer</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Someone who writes articles for newspapers is a...</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>novelist</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>journalist</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>editor</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>reporter</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. The person who flies an aeroplane is called a...</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>driver</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>captain</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>pilot</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>navigator</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. If you want to get a job, you need to...</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>apply to</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>apply for</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>apply at</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>apply with</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. A person who fixes cars is a...</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>electrician</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>plumber</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>mechanic</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>engineer</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Мій брат працює інженером у великій будівельній компанії.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Вона подала заявку на посаду менеджера минулого тижня.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Наш директор відповідає за всі фінансові питання.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Я працюю з колегами з відділу маркетингу щодня.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Новий керівник керує командою з десяти осіб.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Mark has always been interested in technology, so he decided to work as a software developer. He applied for a job at a startup company and got the position. Now he works closely with a team of programmers, designers and analysts. His manager is in charge of the whole project, and Mark is responsible for writing code and fixing bugs. He deals with difficult technical problems every day. Last month, the company hired a new CEO who wants to expand the business. Mark's colleague, Sarah, works as a consultant and gives advice on marketing strategy. The receptionist at the front desk helps visitors and answers phone calls. Everyone in the office works hard, and the employer provides good working conditions for all staff members.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. What does Mark do?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>He is a manager</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>He is a software developer</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>He is a designer</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>He is a consultant</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Who is in charge of the whole project?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>Mark</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>Sarah</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>Mark's manager</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>The CEO</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What is Mark responsible for?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>Marketing strategy</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>Writing code and fixing bugs</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>Answering phone calls</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>Hiring new employees</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What does Sarah do?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>She is a programmer</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>She is a consultant</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>She is a receptionist</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>She is the CEO</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Who provides good working conditions?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>The manager</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>The employees</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>The employer</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>The staff</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">8</span>Вправа: поєднайте професію з описом</h2>
+            <p style="margin-bottom: 16px; font-size: 15px; color: var(--text-light);">Оберіть професію, яка найкраще відповідає опису.</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. This person prepares and cooks food in a restaurant.</div>
+                <div class="options" id="e6_1_opts">
+                    <label class="opt-label"><input type="radio" name="e6_1" value="a"><span class="radio"></span>Waiter</label>
+                    <label class="opt-label"><input type="radio" name="e6_1" value="b"><span class="radio"></span>Chef</label>
+                    <label class="opt-label"><input type="radio" name="e6_1" value="c"><span class="radio"></span>Manager</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. This person fixes problems with water pipes.</div>
+                <div class="options" id="e6_2_opts">
+                    <label class="opt-label"><input type="radio" name="e6_2" value="a"><span class="radio"></span>Electrician</label>
+                    <label class="opt-label"><input type="radio" name="e6_2" value="b"><span class="radio"></span>Mechanic</label>
+                    <label class="opt-label"><input type="radio" name="e6_2" value="c"><span class="radio"></span>Plumber</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. This person teaches students at a university.</div>
+                <div class="options" id="e6_3_opts">
+                    <label class="opt-label"><input type="radio" name="e6_3" value="a"><span class="radio"></span>Scientist</label>
+                    <label class="opt-label"><input type="radio" name="e6_3" value="b"><span class="radio"></span>Lecturer</label>
+                    <label class="opt-label"><input type="radio" name="e6_3" value="c"><span class="radio"></span>Researcher</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. This person takes photos for magazines and events.</div>
+                <div class="options" id="e6_4_opts">
+                    <label class="opt-label"><input type="radio" name="e6_4" value="a"><span class="radio"></span>Journalist</label>
+                    <label class="opt-label"><input type="radio" name="e6_4" value="b"><span class="radio"></span>Designer</label>
+                    <label class="opt-label"><input type="radio" name="e6_4" value="c"><span class="radio"></span>Photographer</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. This person helps patients and works with doctors in a hospital.</div>
+                <div class="options" id="e6_5_opts">
+                    <label class="opt-label"><input type="radio" name="e6_5" value="a"><span class="radio"></span>Dentist</label>
+                    <label class="opt-label"><input type="radio" name="e6_5" value="b"><span class="radio"></span>Pharmacist</label>
+                    <label class="opt-label"><input type="radio" name="e6_5" value="c"><span class="radio"></span>Nurse</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/33</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/9</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+                <div class="summary-box"><div class="label">Професії</div><div class="value" id="scoreEx6">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/33</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6;
+            document.getElementById('stickyScore').textContent = total + '/33';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/33';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/9';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('scoreEx6').textContent = scores.ex6 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['works', 'nurse', 'responsible', 'job', 'deals', 'colleagues', 'applied', 'nurse', 'in charge'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 9 ? '✅ Відмінно! 9/9' : `❌ Результат: ${correct}/9. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 9 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'b', e2_3: 'b', e2_4: 'b', e2_5: 'a' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'b', e3_2: 'b', e3_3: 'c', e3_4: 'b', e3_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['my brother works as an engineer in a large construction company', 'my brother works as an engineer at a large construction company'],
+                ['she applied for a manager position last week', 'she applied for the position of manager last week'],
+                ['our director is responsible for all financial matters', 'our director is in charge of all financial issues'],
+                ['i work with colleagues from the marketing department every day', 'i deal with colleagues from the marketing department daily'],
+                ['the new supervisor is in charge of a team of ten people', 'the new manager is in charge of a team of ten']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '').replace(/'/g, '').replace(/’/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, '').replace(/'/g, '').replace(/’/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'c', e5_3: 'b', e5_4: 'b', e5_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = { e6_1: 'b', e6_2: 'c', e6_3: 'b', e6_4: 'c', e6_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

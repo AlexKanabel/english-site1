@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industries, Departments & Jobs. Part 1 — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        .rule-box {
+            background: var(--bg-warm); padding: 16px 20px;
+            border-radius: var(--radius-sm); margin-bottom: 16px;
+            border-left: 4px solid var(--accent);
+        }
+        .rule-box p { margin-bottom: 8px; }
+        .rule-box p:last-child { margin-bottom: 0; }
+        .rule-box .example {
+            color: var(--text-light); font-style: italic;
+            padding-left: 12px; border-left: 2px solid var(--green);
+            margin-top: 6px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Industries, Departments & Jobs. Part 1</h1>
+        <div class="breadcrumb">Лексика → WORK & BUSINESS → Industries, Departments & Jobs. Part 1</div>
+
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">industry</div><div class="vocab-meaning">галузь, індустрія</div></div>
+                <div class="vocab-card"><div class="vocab-word">agriculture</div><div class="vocab-meaning">сільське господарство</div></div>
+                <div class="vocab-card"><div class="vocab-word">manufacturing</div><div class="vocab-meaning">виробництво</div></div>
+                <div class="vocab-card"><div class="vocab-word">construction</div><div class="vocab-meaning">будівництво</div></div>
+                <div class="vocab-card"><div class="vocab-word">retail</div><div class="vocab-meaning">роздрібна торгівля</div></div>
+                <div class="vocab-card"><div class="vocab-word">wholesale</div><div class="vocab-meaning">оптова торгівля</div></div>
+                <div class="vocab-card"><div class="vocab-word">hospitality</div><div class="vocab-meaning">готельно-ресторанний бізнес</div></div>
+                <div class="vocab-card"><div class="vocab-word">tourism</div><div class="vocab-meaning">туризм</div></div>
+                <div class="vocab-card"><div class="vocab-word">healthcare</div><div class="vocab-meaning">охорона здоров'я</div></div>
+                <div class="vocab-card"><div class="vocab-word">education</div><div class="vocab-meaning">освіта</div></div>
+                <div class="vocab-card"><div class="vocab-word">finance</div><div class="vocab-meaning">фінанси</div></div>
+                <div class="vocab-card"><div class="vocab-word">banking</div><div class="vocab-meaning">банківська справа</div></div>
+                <div class="vocab-card"><div class="vocab-word">IT / technology</div><div class="vocab-meaning">ІТ / технології</div></div>
+                <div class="vocab-card"><div class="vocab-word">media</div><div class="vocab-meaning">медіа, ЗМІ</div></div>
+                <div class="vocab-card"><div class="vocab-word">transport</div><div class="vocab-meaning">транспорт</div></div>
+                <div class="vocab-card"><div class="vocab-word">department</div><div class="vocab-meaning">відділ</div></div>
+                <div class="vocab-card"><div class="vocab-word">human resources (HR)</div><div class="vocab-meaning">відділ кадрів</div></div>
+                <div class="vocab-card"><div class="vocab-word">sales</div><div class="vocab-meaning">відділ продажів</div></div>
+                <div class="vocab-card"><div class="vocab-word">marketing</div><div class="vocab-meaning">маркетинг</div></div>
+                <div class="vocab-card"><div class="vocab-word">accounting</div><div class="vocab-meaning">бухгалтерія</div></div>
+                <div class="vocab-card"><div class="vocab-word">customer service</div><div class="vocab-meaning">служба підтримки клієнтів</div></div>
+                <div class="vocab-card"><div class="vocab-word">research and development (R&D)</div><div class="vocab-meaning">дослідження та розробки</div></div>
+                <div class="vocab-card"><div class="vocab-word">production</div><div class="vocab-meaning">виробництво (відділ)</div></div>
+                <div class="vocab-card"><div class="vocab-word">logistics</div><div class="vocab-meaning">логістика</div></div>
+                <div class="vocab-card"><div class="vocab-word">public relations (PR)</div><div class="vocab-meaning">зв'язки з громадськістю</div></div>
+                <div class="vocab-card"><div class="vocab-word">legal department</div><div class="vocab-meaning">юридичний відділ</div></div>
+                <div class="vocab-card"><div class="vocab-word">maintenance</div><div class="vocab-meaning">технічне обслуговування</div></div>
+                <div class="vocab-card"><div class="vocab-word">quality control</div><div class="vocab-meaning">контроль якості</div></div>
+                <div class="vocab-card"><div class="vocab-word">purchasing</div><div class="vocab-meaning">закупівлі</div></div>
+                <div class="vocab-card"><div class="vocab-word">administration</div><div class="vocab-meaning">адміністрація</div></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">2</span>Пояснення теми</h2>
+            <p style="margin-bottom: 16px; font-size: 16px; line-height: 1.7;">
+                Тема <strong>Industries, Departments & Jobs</strong> (галузі, відділи та професії) охоплює лексику, пов'язану з різними сферами діяльності, структурою компаній та посадами. На НМТ часто трапляються завдання на розуміння текстів про роботу, компанії та професійні обов'язки.
+            </p>
+            
+            <div class="rule-box">
+                <p><strong>Ключові колокації:</strong></p>
+                <p class="example">work in + industry/sector — працювати в галузі: <em>work in IT / healthcare / finance</em></p>
+                <p class="example">work for + company — працювати на компанію: <em>work for Google</em></p>
+                <p class="example">work as + job title — працювати кимось: <em>work as a manager</em></p>
+                <p class="example">be responsible for — бути відповідальним за</p>
+                <p class="example">deal with — мати справу з</p>
+                <p class="example">in charge of — відповідати за, керувати</p>
+            </div>
+
+            <div class="rule-box">
+                <p><strong>Особливості вживання:</strong></p>
+                <p>• <strong>industry</strong> — галузь економіки: <em>the tourism industry, the car industry</em></p>
+                <p>• <strong>department</strong> — відділ у компанії: <em>the sales department, the HR department</em></p>
+                <p>• <strong>work</strong> — не вживається з артиклем у значенні "робота": <em>I have work to do.</em></p>
+                <p>• <strong>job</strong> — конкретна посада: <em>He has a good job.</em></p>
+                <p>• <strong>career</strong> — кар'єра (прогресія): <em>She has had a successful career.</em></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                Our company operates in the <input type="text" class="gap-input" id="e1_1" placeholder="1"> sector and has over 500 employees. The <input type="text" class="gap-input" id="e1_2" placeholder="2"> department is responsible for hiring new staff, while <input type="text" class="gap-input" id="e1_3" placeholder="3"> deals with advertising and promotions. The <input type="text" class="gap-input" id="e1_4" placeholder="4"> team manages company finances, and <input type="text" class="gap-input" id="e1_5" placeholder="5"> handles all customer complaints. Our <input type="text" class="gap-input" id="e1_6" placeholder="6"> department develops new products, and <input type="text" class="gap-input" id="e1_7" placeholder="7"> ensures that everything is delivered on time.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. hospitality</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>гостинність</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>готельно-ресторанний бізнес</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>лікарня</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>госпіталь</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. wholesale</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>роздрібна торгівля</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>оптова торгівля</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>продаж</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>гурт</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. logistics</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>логіка</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>логістика</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>транспорт</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>доставка</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. R&D (research and development)</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>дослідження та розвиток</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>дослідження та розробки</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>наукові дослідження</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>розробка продуктів</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. quality control</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>якісний контроль</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>контроль якості</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>управління якістю</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>перевірка якості</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Which industry involves growing crops and raising animals?</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>Manufacturing</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>Agriculture</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>Retail</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>Construction</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. The department that manages relationships with the public and the media is called...</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>HR</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>PR</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>IT</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>R&D</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. If a company buys materials and goods from suppliers, this is handled by the...</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>sales department</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>purchasing department</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>marketing department</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>legal department</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Which sector includes hotels, restaurants and cafes?</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>Tourism</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>Retail</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>Hospitality</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>Transport</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. The team that repairs equipment and keeps buildings in good condition is...</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>Quality control</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>Logistics</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>Maintenance</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>Production</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Він працює в галузі охорони здоров'я вже десять років.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Відділ маркетингу відповідає за рекламу наших продуктів.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Наша компанія працює в сфері інформаційних технологій.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Відділ кадрів має справу з наймом нових працівників.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Логістика відповідає за доставку товарів клієнтам вчасно.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                GreenTech Solutions is a medium-sized company operating in the IT sector. It was founded five years ago and now employs over 200 people. The company has several departments. The R&D department is the largest — it has 80 software developers and engineers who create new applications. The sales team works closely with the marketing department to promote products worldwide. The customer service department handles all technical support requests and user complaints. The HR department is responsible for recruitment and employee training. The accounting team manages the company's finances, while the legal department ensures all contracts are correct. Recently, GreenTech opened a new logistics centre to improve product delivery. The quality control team tests every product before release to make sure there are no bugs.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. What industry does GreenTech Solutions operate in?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>Healthcare</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>Finance</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>IT</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>Education</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Which is the largest department in the company?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>Sales</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>R&D</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>Marketing</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>HR</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What does the customer service department do?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>Creates new applications</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>Handles technical support and complaints</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>Manages company finances</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>Recruits new employees</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Who is responsible for recruitment?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>The accounting team</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>The legal department</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>The HR department</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>The quality control team</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What is the purpose of the new logistics centre?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>To recruit more staff</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>To improve product delivery</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>To test new products</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>To train employees</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">8</span>Вправа: поєднайте галузь з описом</h2>
+            <p style="margin-bottom: 16px; font-size: 15px; color: var(--text-light);">Оберіть галузь, яка найкраще відповідає опису.</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. Building houses, roads and bridges.</div>
+                <div class="options" id="e6_1_opts">
+                    <label class="opt-label"><input type="radio" name="e6_1" value="a"><span class="radio"></span>Manufacturing</label>
+                    <label class="opt-label"><input type="radio" name="e6_1" value="b"><span class="radio"></span>Construction</label>
+                    <label class="opt-label"><input type="radio" name="e6_1" value="c"><span class="radio"></span>Transport</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Selling goods directly to consumers in shops.</div>
+                <div class="options" id="e6_2_opts">
+                    <label class="opt-label"><input type="radio" name="e6_2" value="a"><span class="radio"></span>Wholesale</label>
+                    <label class="opt-label"><input type="radio" name="e6_2" value="b"><span class="radio"></span>Retail</label>
+                    <label class="opt-label"><input type="radio" name="e6_2" value="c"><span class="radio"></span>Hospitality</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Providing medical care and treatment.</div>
+                <div class="options" id="e6_3_opts">
+                    <label class="opt-label"><input type="radio" name="e6_3" value="a"><span class="radio"></span>Healthcare</label>
+                    <label class="opt-label"><input type="radio" name="e6_3" value="b"><span class="radio"></span>Education</label>
+                    <label class="opt-label"><input type="radio" name="e6_3" value="c"><span class="radio"></span>Finance</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Teaching students in schools and universities.</div>
+                <div class="options" id="e6_4_opts">
+                    <label class="opt-label"><input type="radio" name="e6_4" value="a"><span class="radio"></span>Media</label>
+                    <label class="opt-label"><input type="radio" name="e6_4" value="b"><span class="radio"></span>Education</label>
+                    <label class="opt-label"><input type="radio" name="e6_4" value="c"><span class="radio"></span>Tourism</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Managing money, investments and banking services.</div>
+                <div class="options" id="e6_5_opts">
+                    <label class="opt-label"><input type="radio" name="e6_5" value="a"><span class="radio"></span>Finance</label>
+                    <label class="opt-label"><input type="radio" name="e6_5" value="b"><span class="radio"></span>Accounting</label>
+                    <label class="opt-label"><input type="radio" name="e6_5" value="c"><span class="radio"></span>Legal</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/32</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/7</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+                <div class="summary-box"><div class="label">Галузі</div><div class="value" id="scoreEx6">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/32</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6;
+            document.getElementById('stickyScore').textContent = total + '/32';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/32';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/7';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('scoreEx6').textContent = scores.ex6 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['IT', 'HR', 'marketing', 'accounting', 'customer service', 'R&D', 'logistics'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 7 ? '✅ Відмінно! 7/7' : `❌ Результат: ${correct}/7. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 7 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'b', e2_3: 'b', e2_4: 'b', e2_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'b', e3_2: 'b', e3_3: 'b', e3_4: 'c', e3_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['he has worked in the healthcare industry for ten years', 'he has been working in the healthcare industry for ten years', 'he has worked in healthcare for ten years'],
+                ['the marketing department is responsible for advertising our products', 'the marketing department is in charge of advertising our products'],
+                ['our company operates in the IT sector', 'our company works in the IT sector', 'our company is in the IT industry'],
+                ['the HR department deals with hiring new employees', 'the human resources department deals with recruiting new staff'],
+                ['logistics is responsible for delivering goods to customers on time', 'logistics is in charge of delivering products to clients on time']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '').replace(/'/g, '').replace(/’/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, '').replace(/'/g, '').replace(/’/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'c', e5_2: 'b', e5_3: 'b', e5_4: 'c', e5_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = { e6_1: 'b', e6_2: 'b', e6_3: 'a', e6_4: 'b', e6_5: 'a' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

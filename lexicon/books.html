@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        .rule-box {
+            background: var(--bg-warm); padding: 16px 20px;
+            border-radius: var(--radius-sm); margin-bottom: 16px;
+            border-left: 4px solid var(--accent);
+        }
+        .rule-box p { margin-bottom: 8px; }
+        .rule-box p:last-child { margin-bottom: 0; }
+        .rule-box .example {
+            color: var(--text-light); font-style: italic;
+            padding-left: 12px; border-left: 2px solid var(--green);
+            margin-top: 6px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Books</h1>
+        <div class="breadcrumb">Лексика → LEISURE & HOBBIES → Books</div>
+
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">book</div><div class="vocab-meaning">книга</div></div>
+                <div class="vocab-card"><div class="vocab-word">novel</div><div class="vocab-meaning">роман</div></div>
+                <div class="vocab-card"><div class="vocab-word">fiction</div><div class="vocab-meaning">художня література</div></div>
+                <div class="vocab-card"><div class="vocab-word">non-fiction</div><div class="vocab-meaning">науково-популярна література</div></div>
+                <div class="vocab-card"><div class="vocab-word">short story</div><div class="vocab-meaning">оповідання</div></div>
+                <div class="vocab-card"><div class="vocab-word">poetry</div><div class="vocab-meaning">поезія</div></div>
+                <div class="vocab-card"><div class="vocab-word">poem</div><div class="vocab-meaning">вірш</div></div>
+                <div class="vocab-card"><div class="vocab-word">biography</div><div class="vocab-meaning">біографія</div></div>
+                <div class="vocab-card"><div class="vocab-word">autobiography</div><div class="vocab-meaning">автобіографія</div></div>
+                <div class="vocab-card"><div class="vocab-word">memoir</div><div class="vocab-meaning">мемуари</div></div>
+                <div class="vocab-card"><div class="vocab-word">thriller</div><div class="vocab-meaning">трилер</div></div>
+                <div class="vocab-card"><div class="vocab-word">mystery</div><div class="vocab-meaning">детектив, таємниця</div></div>
+                <div class="vocab-card"><div class="vocab-word">horror</div><div class="vocab-meaning">жахи</div></div>
+                <div class="vocab-card"><div class="vocab-word">fantasy</div><div class="vocab-meaning">фентезі</div></div>
+                <div class="vocab-card"><div class="vocab-word">science fiction (sci-fi)</div><div class="vocab-meaning">наукова фантастика</div></div>
+                <div class="vocab-card"><div class="vocab-word">romance</div><div class="vocab-meaning">любовний роман</div></div>
+                <div class="vocab-card"><div class="vocab-word">classic</div><div class="vocab-meaning">класика</div></div>
+                <div class="vocab-card"><div class="vocab-word">bestseller</div><div class="vocab-meaning">бестселер</div></div>
+                <div class="vocab-card"><div class="vocab-word">author / writer</div><div class="vocab-meaning">автор / письменник</div></div>
+                <div class="vocab-card"><div class="vocab-word">publisher</div><div class="vocab-meaning">видавець</div></div>
+                <div class="vocab-card"><div class="vocab-word">reader</div><div class="vocab-meaning">читач</div></div>
+                <div class="vocab-card"><div class="vocab-word">character</div><div class="vocab-meaning">персонаж</div></div>
+                <div class="vocab-card"><div class="vocab-word">plot</div><div class="vocab-meaning">сюжет</div></div>
+                <div class="vocab-card"><div class="vocab-word">chapter</div><div class="vocab-meaning">розділ, глава</div></div>
+                <div class="vocab-card"><div class="vocab-word">page</div><div class="vocab-meaning">сторінка</div></div>
+                <div class="vocab-card"><div class="vocab-word">cover</div><div class="vocab-meaning">обкладинка</div></div>
+                <div class="vocab-card"><div class="vocab-word">bookmark</div><div class="vocab-meaning">закладка</div></div>
+                <div class="vocab-card"><div class="vocab-word">bookshelf</div><div class="vocab-meaning">книжкова полиця</div></div>
+                <div class="vocab-card"><div class="vocab-word">library</div><div class="vocab-meaning">бібліотека</div></div>
+                <div class="vocab-card"><div class="vocab-word">bookshop / bookstore</div><div class="vocab-meaning">книгарня</div></div>
+                <div class="vocab-card"><div class="vocab-word">e-book</div><div class="vocab-meaning">електронна книга</div></div>
+                <div class="vocab-card"><div class="vocab-word">audiobook</div><div class="vocab-meaning">аудіокнига</div></div>
+                <div class="vocab-card"><div class="vocab-word">hardcover</div><div class="vocab-meaning">тверда обкладинка</div></div>
+                <div class="vocab-card"><div class="vocab-word">paperback</div><div class="vocab-meaning">м'яка обкладинка</div></div>
+                <div class="vocab-card"><div class="vocab-word">review</div><div class="vocab-meaning">рецензія</div></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">2</span>Пояснення теми</h2>
+            <p style="margin-bottom: 16px; font-size: 16px; line-height: 1.7;">
+                Тема <strong>Books</strong> охоплює лексику, пов'язану з літературними жанрами, частинами книги та процесом читання. На НМТ часто трапляються завдання на розуміння текстів про книги, опис улюблених книг та вживання фразових дієслів.
+            </p>
+            
+            <div class="rule-box">
+                <p><strong>Ключові колокації:</strong></p>
+                <p class="example">read a book — читати книгу</p>
+                <p class="example">write a novel — писати роман</p>
+                <p class="example">publish a book — видавати книгу</p>
+                <p class="example">borrow a book from the library — брати книгу в бібліотеці</p>
+                <p class="example">turn the page — перегорнути сторінку</p>
+                <p class="example">can't put something down — не можна відірватися</p>
+                <p class="example">spoil the ending — зіпсувати кінцівку</p>
+            </div>
+
+            <div class="rule-box">
+                <p><strong>Особливості вживання:</strong></p>
+                <p>• <strong>fiction</strong> — художня література (нескінченний): <em>I prefer fiction to non-fiction.</em></p>
+                <p>• <strong>novel</strong> — роман (конкретна книга): <em>It is a historical novel.</em></p>
+                <p>• <strong>author</strong> — автор (загальне): <em>The author of this book is famous.</em></p>
+                <p>• <strong>writer</strong> — письменник (професія): <em>She works as a writer.</em></p>
+                <p>• <strong>review</strong> — рецензія (як іменник), оглядати (як дієслово): <em>write a review / review a book</em></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                My favourite <input type="text" class="gap-input" id="e1_1" placeholder="1"> is a <input type="text" class="gap-input" id="e1_2" placeholder="2"> written by a famous British <input type="text" class="gap-input" id="e1_3" placeholder="3"> . The <input type="text" class="gap-input" id="e1_4" placeholder="4"> is very exciting — it keeps you guessing until the last <input type="text" class="gap-input" id="e1_5" placeholder="5"> . The main <input type="text" class="gap-input" id="e1_6" placeholder="6"> is a detective who solves difficult cases. I bought the <input type="text" class="gap-input" id="e1_7" placeholder="7"> version because I like the feeling of real paper. I always use a <input type="text" class="gap-input" id="e1_8" placeholder="8"> so I don't lose my place. This book is a real <input type="text" class="gap-input" id="e1_9" placeholder="9"> — millions of copies have been sold worldwide.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. memoir</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>меморіал</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>мемуари</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>пам'ять</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>спогади</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. plot</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>ділянка</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>сюжет</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>план</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>змова</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. paperback</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>паперова обкладинка</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>книга в м'якій обкладинці</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>журнал</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>брошура</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. bestseller</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>найкращий продавець</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>бестселер</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>хіт продажів</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>популярна книга</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. non-fiction</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>не фантастика</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>науково-популярна література</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>документальна література</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>реальна література</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. A book that tells the story of a person's life written by themselves is...</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>a biography</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>an autobiography</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>a memoir</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>a novel</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Books about space travel and future technology belong to...</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>fantasy</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>horror</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>science fiction</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>romance</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. When a book is so interesting that you cannot stop reading it, you say you...</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>can't put it down</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>can't pick it up</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>can't turn the page</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>can't read it</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. A book with a stiff, durable cover is called...</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>a paperback</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>a hardcover</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>an e-book</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>an audiobook</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. The person who writes books as a profession is called a...</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>publisher</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>reader</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>writer</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>reviewer</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Я віддаю перевагу читанню художньої літератури перед науково-популярною.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Цей роман настільки захопливий, що я не можу відірватися.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Автор написав захопливий сюжет із непередбачуваною кінцівкою.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Я взяв цю книгу в бібліотеці минулого тижня.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Моя улюблена книжкова полиця переповнена класичною літературою.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Emma has been an avid reader since childhood. Her favourite genre is mystery, and she has read almost every novel by Agatha Christie. Last month she discovered a new thriller that she couldn't put down — she finished all 400 pages in just two days. The plot was full of unexpected twists, and the main character was incredibly clever. Emma usually buys paperbacks because they are cheaper and easier to carry, but for special occasions she treats herself to a hardcover. She also enjoys listening to audiobooks during her commute. Emma writes short reviews on her blog after finishing each book. Recently, she decided to try writing her own short story. She has already written three chapters and hopes to publish it one day. Her dream is to become a professional writer and see her book on the bestseller list.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. What is Emma's favourite genre?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>Romance</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>Mystery</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>Science fiction</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>Horror</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. How long did it take Emma to finish the new thriller?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>A week</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>Two days</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>A month</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>One day</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Why does Emma usually buy paperbacks?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>Because they look better</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>Because they are cheaper and easier to carry</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>Because they last longer</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>Because they are rare</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What does Emma do on her blog?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>She sells books</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>She writes short reviews</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>She interviews authors</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>She publishes her stories</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What is Emma's dream?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>To open a bookshop</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>To become a librarian</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>To become a professional writer and see her book on the bestseller list</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>To read every book in the world</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">8</span>Вправа: поєднайте жанр з описом</h2>
+            <p style="margin-bottom: 16px; font-size: 15px; color: var(--text-light);">Оберіть жанр, який найкраще відповідає опису.</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. Stories about love and relationships.</div>
+                <div class="options" id="e6_1_opts">
+                    <label class="opt-label"><input type="radio" name="e6_1" value="a"><span class="radio"></span>Thriller</label>
+                    <label class="opt-label"><input type="radio" name="e6_1" value="b"><span class="radio"></span>Romance</label>
+                    <label class="opt-label"><input type="radio" name="e6_1" value="c"><span class="radio"></span>Horror</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Stories set in imaginary worlds with magic and mythical creatures.</div>
+                <div class="options" id="e6_2_opts">
+                    <label class="opt-label"><input type="radio" name="e6_2" value="a"><span class="radio"></span>Science fiction</label>
+                    <label class="opt-label"><input type="radio" name="e6_2" value="b"><span class="radio"></span>Fantasy</label>
+                    <label class="opt-label"><input type="radio" name="e6_2" value="c"><span class="radio"></span>Mystery</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Stories designed to frighten and shock the reader.</div>
+                <div class="options" id="e6_3_opts">
+                    <label class="opt-label"><input type="radio" name="e6_3" value="a"><span class="radio"></span>Thriller</label>
+                    <label class="opt-label"><input type="radio" name="e6_3" value="b"><span class="radio"></span>Horror</label>
+                    <label class="opt-label"><input type="radio" name="e6_3" value="c"><span class="radio"></span>Mystery</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Books based on facts, real events and real people.</div>
+                <div class="options" id="e6_4_opts">
+                    <label class="opt-label"><input type="radio" name="e6_4" value="a"><span class="radio"></span>Fiction</label>
+                    <label class="opt-label"><input type="radio" name="e6_4" value="b"><span class="radio"></span>Non-fiction</label>
+                    <label class="opt-label"><input type="radio" name="e6_4" value="c"><span class="radio"></span>Classic</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Stories full of suspense and fast-paced action.</div>
+                <div class="options" id="e6_5_opts">
+                    <label class="opt-label"><input type="radio" name="e6_5" value="a"><span class="radio"></span>Thriller</label>
+                    <label class="opt-label"><input type="radio" name="e6_5" value="b"><span class="radio"></span>Romance</label>
+                    <label class="opt-label"><input type="radio" name="e6_5" value="c"><span class="radio"></span>Poetry</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/33</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/9</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+                <div class="summary-box"><div class="label">Жанри</div><div class="value" id="scoreEx6">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/33</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6;
+            document.getElementById('stickyScore').textContent = total + '/33';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/33';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/9';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('scoreEx6').textContent = scores.ex6 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['book', 'novel', 'author', 'plot', 'page', 'character', 'paperback', 'bookmark', 'bestseller'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 9 ? '✅ Відмінно! 9/9' : `❌ Результат: ${correct}/9. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 9 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'b', e2_3: 'b', e2_4: 'b', e2_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'b', e3_2: 'c', e3_3: 'a', e3_4: 'b', e3_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['i prefer reading fiction to non-fiction', 'i prefer fiction to non-fiction'],
+                ['this novel is so gripping that i cant put it down', 'this novel is so exciting that i cant put it down'],
+                ['the author wrote a gripping plot with an unpredictable ending', 'the author created an exciting plot with an unexpected ending'],
+                ['i borrowed this book from the library last week'],
+                ['my favourite bookshelf is full of classic literature', 'my favourite bookshelf is filled with classic books']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '').replace(/'/g, '').replace(/’/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, '').replace(/'/g, '').replace(/’/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'b', e5_3: 'b', e5_4: 'b', e5_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = { e6_1: 'b', e6_2: 'b', e6_3: 'b', e6_4: 'b', e6_5: 'a' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

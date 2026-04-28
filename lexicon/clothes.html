@@ -1,0 +1,700 @@
+ ```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothes — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        .rule-box {
+            background: var(--bg-warm); padding: 16px 20px;
+            border-radius: var(--radius-sm); margin-bottom: 16px;
+            border-left: 4px solid var(--accent);
+        }
+        .rule-box p { margin-bottom: 8px; }
+        .rule-box p:last-child { margin-bottom: 0; }
+        .rule-box .example {
+            color: var(--text-light); font-style: italic;
+            padding-left: 12px; border-left: 2px solid var(--green);
+            margin-top: 6px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Clothes</h1>
+        <div class="breadcrumb">Лексика → CLOTHES & FASHION → Clothes</div>
+
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">clothes</div><div class="vocab-meaning">одяг (загально)</div></div>
+                <div class="vocab-card"><div class="vocab-word">clothing</div><div class="vocab-meaning">одяг (нескінченний)</div></div>
+                <div class="vocab-card"><div class="vocab-word">garment</div><div class="vocab-meaning">предмет одягу</div></div>
+                <div class="vocab-card"><div class="vocab-word">outfit</div><div class="vocab-meaning">комплект одягу</div></div>
+                <div class="vocab-card"><div class="vocab-word">wardrobe</div><div class="vocab-meaning">гардероб, шафа</div></div>
+                <div class="vocab-card"><div class="vocab-word">shirt</div><div class="vocab-meaning">сорочка</div></div>
+                <div class="vocab-card"><div class="vocab-word">blouse</div><div class="vocab-meaning">блузка</div></div>
+                <div class="vocab-card"><div class="vocab-word">trousers / pants</div><div class="vocab-meaning">штани</div></div>
+                <div class="vocab-card"><div class="vocab-word">jeans</div><div class="vocab-meaning">джинси</div></div>
+                <div class="vocab-card"><div class="vocab-word">skirt</div><div class="vocab-meaning">спідниця</div></div>
+                <div class="vocab-card"><div class="vocab-word">dress</div><div class="vocab-meaning">сукня</div></div>
+                <div class="vocab-card"><div class="vocab-word">suit</div><div class="vocab-meaning">костюм</div></div>
+                <div class="vocab-card"><div class="vocab-word">jacket</div><div class="vocab-meaning">куртка, піджак</div></div>
+                <div class="vocab-card"><div class="vocab-word">coat</div><div class="vocab-meaning">пальто, плащ</div></div>
+                <div class="vocab-card"><div class="vocab-word">sweater / jumper</div><div class="vocab-meaning">светр</div></div>
+                <div class="vocab-card"><div class="vocab-word">hoodie</div><div class="vocab-meaning">худі, толстовка з капюшоном</div></div>
+                <div class="vocab-card"><div class="vocab-word">t-shirt</div><div class="vocab-meaning">футболка</div></div>
+                <div class="vocab-card"><div class="vocab-word">shorts</div><div class="vocab-meaning">шорти</div></div>
+                <div class="vocab-card"><div class="vocab-word">socks</div><div class="vocab-meaning">шкарпетки</div></div>
+                <div class="vocab-card"><div class="vocab-word">tights</div><div class="vocab-meaning">колготки</div></div>
+                <div class="vocab-card"><div class="vocab-word">underwear</div><div class="vocab-meaning">нижня білизна</div></div>
+                <div class="vocab-card"><div class="vocab-word">scarf</div><div class="vocab-meaning">шарф</div></div>
+                <div class="vocab-card"><div class="vocab-word">gloves</div><div class="vocab-meaning">рукавички</div></div>
+                <div class="vocab-card"><div class="vocab-word">hat / cap</div><div class="vocab-meaning">капелюх / кепка</div></div>
+                <div class="vocab-card"><div class="vocab-word">belt</div><div class="vocab-meaning">ремень</div></div>
+                <div class="vocab-card"><div class="vocab-word">tie</div><div class="vocab-meaning">краватка</div></div>
+                <div class="vocab-card"><div class="vocab-word">boots</div><div class="vocab-meaning">чоботи</div></div>
+                <div class="vocab-card"><div class="vocab-word">trainers / sneakers</div><div class="vocab-meaning">кросівки</div></div>
+                <div class="vocab-card"><div class="vocab-word">sandals</div><div class="vocab-meaning">сандалі, босоніжки</div></div>
+                <div class="vocab-card"><div class="vocab-word">high heels</div><div class="vocab-meaning">туфлі на підборах</div></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">2</span>Пояснення теми</h2>
+            <p style="margin-bottom: 16px; font-size: 16px; line-height: 1.7;">
+                Тема <strong>Clothes</strong> (одяг) охоплює лексику, пов'язану з предметами одягу, взуттям та аксесуарами. На НМТ часто зустрічаються завдання на вживання слів у контексті, опис зовнішнього вигляду та розуміння текстів про моду та одяг.
+            </p>
+            
+            <div class="rule-box">
+                <p><strong>Ключові колокації:</strong></p>
+                <p class="example">get dressed / get undressed — одягатися / роздягатися</p>
+                <p class="example">put on / take off — надягати / знімати</p>
+                <p class="example">go with / match — пасувати, поєднуватися</p>
+                <p class="example">dress up — наряджатися</p>
+                <p class="example">dress down — одягатися неформально</p>
+                <p class="example">wear out — зношуватися</p>
+            </div>
+
+            <div class="rule-box">
+                <p><strong>Особливості вживання:</strong></p>
+                <p>• <strong>clothes</strong> — завжди множина, не вживається з артиклем <em>a</em>: <em>I need new clothes.</em> (не <em>a clothes</em>)</p>
+                <p>• <strong>clothing</strong> — незлічуваний іменник: <em>warm clothing, outdoor clothing</em></p>
+                <p>• <strong>jeans, trousers, shorts, tights, scissors, glasses</strong> — завжди множина: <em>My jeans are old.</em></p>
+                <p>• <strong>a pair of</strong> — вживається з речами, що мають дві частини: <em>a pair of trousers, a pair of shoes, a pair of glasses</em></p>
+                <p>• <strong>wear</strong> — стан (що на тобі зараз): <em>She is wearing a red dress.</em></p>
+                <p>• <strong>put on / take off</strong> — дія: <em>Put on your coat. Take off your shoes.</em></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                In winter I always wear warm <input type="text" class="gap-input" id="e1_1" placeholder="1"> , a thick <input type="text" class="gap-input" id="e1_2" placeholder="2"> and leather <input type="text" class="gap-input" id="e1_3" placeholder="3"> . When I go to work, I have to <input type="text" class="gap-input" id="e1_4" placeholder="4"> a white <input type="text" class="gap-input" id="e1_5" placeholder="5"> and a dark <input type="text" class="gap-input" id="e1_6" placeholder="6"> . For special occasions I prefer to <input type="text" class="gap-input" id="e1_7" placeholder="7"> up and wear an elegant <input type="text" class="gap-input" id="e1_8" placeholder="8"> with high <input type="text" class="gap-input" id="e1_9" placeholder="9"> .
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. garment</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>гардероб</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>предмет одягу</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>гармент</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>тканина</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. outfit</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>вихід</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>зовнішність</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>комплект одягу</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>одягальня</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. hoodie</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>капюшон</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>худі, толстовка з капюшоном</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>плащ</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>шарф</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. tights</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>щільні</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>шкарпетки</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>колготки</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>панчохи</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. trainers</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>тренери</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>кросівки</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>чоботи</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>кеди</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Which word is always used in the plural form?</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>shirt</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>dress</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>jeans</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>coat</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. You use this phrase when you want to say that two items of clothing look good together...</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>put on</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>take off</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>go with / match</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>wear out</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What do you call a piece of clothing that women wear for formal events?</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>suit</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>hoodie</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>dress</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>blouse</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Which word means to put on elegant clothes for a special occasion?</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>dress down</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>dress up</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>get undressed</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>wear out</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Which word is an uncountable noun?</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>clothes</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>clothing</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>shoes</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>socks</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Вона наділа червону сукню та чорні туфлі на підборах.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Його джинси зношені, і йому потрібен новий одяг.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. На роботі всі повинні носити краватку та темний костюм.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Цей светр не пасує до твоїх штанів.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Зніми взуття перед тим, як заходити в будинок.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Emma is preparing for a job interview at a law firm. She decides to dress up for the occasion. She puts on a white blouse, a dark grey skirt, and a matching jacket. She chooses a pair of black high heels and a small leather handbag. Her mother suggests wearing a scarf, but Emma thinks it does not go with her outfit. She checks her wardrobe one more time and takes out a simple silver necklace. Her old trainers are definitely not appropriate, so she leaves them at home. She looks at herself in the mirror and feels confident. She knows that first impressions matter, and her formal clothing shows that she is serious about the job.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. What is Emma preparing for?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>A party</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>A job interview</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>A wedding</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>A fashion show</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What does Emma wear on her feet?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>Trainers</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>Boots</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>Black high heels</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>Sandals</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Why does Emma not wear a scarf?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>She does not have one</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>It does not match her outfit</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>It is too cold</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>Her mother does not like it</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What does Emma take from her wardrobe?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>A gold ring</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>A silver necklace</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>A watch</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>A bracelet</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Why does Emma choose formal clothing?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>Because she likes fashion</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>Because it is comfortable</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>To show she is serious about the job</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>Because her mother told her to</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <div class="section">
+            <h2><span class="num">8</span>Вправа: вкажіть категорію одягу</h2>
+            <p style="margin-bottom: 16px; font-size: 15px; color: var(--text-light);">Оберіть, до якої категорії належить кожен предмет одягу: верхній одяг (Outerwear), взуття (Footwear) чи аксесуари (Accessories).</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. scarf</div>
+                <div class="options" id="e6_1_opts">
+                    <label class="opt-label"><input type="radio" name="e6_1" value="a"><span class="radio"></span>Outerwear</label>
+                    <label class="opt-label"><input type="radio" name="e6_1" value="b"><span class="radio"></span>Footwear</label>
+                    <label class="opt-label"><input type="radio" name="e6_1" value="c"><span class="radio"></span>Accessories</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. coat</div>
+                <div class="options" id="e6_2_opts">
+                    <label class="opt-label"><input type="radio" name="e6_2" value="a"><span class="radio"></span>Outerwear</label>
+                    <label class="opt-label"><input type="radio" name="e6_2" value="b"><span class="radio"></span>Footwear</label>
+                    <label class="opt-label"><input type="radio" name="e6_2" value="c"><span class="radio"></span>Accessories</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. boots</div>
+                <div class="options" id="e6_3_opts">
+                    <label class="opt-label"><input type="radio" name="e6_3" value="a"><span class="radio"></span>Outerwear</label>
+                    <label class="opt-label"><input type="radio" name="e6_3" value="b"><span class="radio"></span>Footwear</label>
+                    <label class="opt-label"><input type="radio" name="e6_3" value="c"><span class="radio"></span>Accessories</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. tie</div>
+                <div class="options" id="e6_4_opts">
+                    <label class="opt-label"><input type="radio" name="e6_4" value="a"><span class="radio"></span>Outerwear</label>
+                    <label class="opt-label"><input type="radio" name="e6_4" value="b"><span class="radio"></span>Footwear</label>
+                    <label class="opt-label"><input type="radio" name="e6_4" value="c"><span class="radio"></span>Accessories</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. sandals</div>
+                <div class="options" id="e6_5_opts">
+                    <label class="opt-label"><input type="radio" name="e6_5" value="a"><span class="radio"></span>Outerwear</label>
+                    <label class="opt-label"><input type="radio" name="e6_5" value="b"><span class="radio"></span>Footwear</label>
+                    <label class="opt-label"><input type="radio" name="e6_5" value="c"><span class="radio"></span>Accessories</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/34</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/9</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+                <div class="summary-box"><div class="label">Категорії</div><div class="value" id="scoreEx6">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/34</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6;
+            document.getElementById('stickyScore').textContent = total + '/34';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/34';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/9';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('scoreEx6').textContent = scores.ex6 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['clothes', 'coat', 'boots', 'wear', 'shirt', 'suit', 'dress', 'dress', 'heels'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 9 ? '✅ Відмінно! 9/9' : `❌ Результат: ${correct}/9. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 9 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'c', e2_3: 'b', e2_4: 'c', e2_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'c', e3_2: 'c', e3_3: 'c', e3_4: 'b', e3_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['she put on a red dress and black high heels', 'she wore a red dress and black high heels'],
+                ['his jeans are worn out and he needs new clothes', 'his jeans have worn out and he needs new clothes'],
+                ['everyone must wear a tie and a dark suit at work', 'at work everyone has to wear a tie and a dark suit'],
+                ['this sweater does not go with your trousers', 'this sweater does not match your trousers'],
+                ['take off your shoes before entering the house', 'take off your shoes before you enter the house']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'c', e5_3: 'b', e5_4: 'b', e5_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = { e6_1: 'c', e6_2: 'a', e6_3: 'b', e6_4: 'c', e6_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+    </script>
+</body>
+</html>
+```

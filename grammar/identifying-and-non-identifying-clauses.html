@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Identifying vs Non-identifying Clauses — Deep Theory</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#FDF8F3;--bg2:#F5F0E8;--text:#2D2A26;
+--accent:#3D405B;--green:#81B29A;--red:#C84B31;
+--green-bg:rgba(129,178,154,.12);--red-bg:rgba(200,75,49,.08)
+}
+body{font-family:Segoe UI,sans-serif;background:var(--bg);color:var(--text);padding:80px 20px;line-height:1.7}
+.wrap{max-width:1000px;margin:auto}
+h1{font-size:36px;margin-bottom:20px}
+.sec{background:#fff;padding:30px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.sec h2{color:var(--accent);margin-bottom:16px}
+.example{background:var(--bg2);padding:12px;border-left:4px solid var(--accent);margin:12px 0}
+.gap{width:200px;padding:6px;border:2px solid #ccc;border-radius:8px;text-align:center}
+.correct{border-color:var(--green);background:var(--green-bg)}
+.wrong{border-color:var(--red);background:var(--red-bg)}
+button{margin-top:10px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<h1>Identifying vs Non-identifying Clauses</h1>
+
+<div class="sec">
+<h2>1. ГОЛОВНА ІДЕЯ</h2>
+
+<p>Обидва типи — це <b>relative clauses</b> (означальні речення).</p>
+
+<p>👉 але є ключова різниця:</p>
+
+<ul>
+<li><b>Identifying</b> → визначає, ЯКИЙ саме об'єкт</li>
+<li><b>Non-identifying</b> → просто додає інформацію</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>2. IDENTIFYING (визначальні)</h2>
+
+<p>👉 без них речення втрачає сенс</p>
+
+<div class="example">
+The man who is talking is my teacher.
+</div>
+
+<p>👉 “який саме чоловік?” → той, що говорить</p>
+
+<p>👉 без clause:</p>
+
+<div class="example">
+The man is my teacher (не зрозуміло який)
+</div>
+
+</div>
+
+<div class="sec">
+<h2>3. NON-IDENTIFYING (додаткові)</h2>
+
+<p>👉 інформація НЕ є необхідною</p>
+
+<div class="example">
+My brother, who lives in London, is a doctor.
+</div>
+
+<p>👉 ми вже знаємо, хто це</p>
+
+<p>👉 clause просто додає деталь</p>
+
+</div>
+
+<div class="sec">
+<h2>4. КОМА (це критично)</h2>
+
+<p><b>Identifying → БЕЗ ком</b></p>
+<p><b>Non-identifying → З комами</b></p>
+
+<div class="example">
+The car that I bought is fast. (important info)<br>
+My car, which I bought last year, is fast. (extra info)
+</div>
+
+</div>
+
+<div class="sec">
+<h2>5. THAT vs WHICH</h2>
+
+<p>👉 identifying:</p>
+
+<div class="example">
+The book that I read was good.
+</div>
+
+<p>👉 non-identifying:</p>
+
+<div class="example">
+The book, which I read, was good.
+</div>
+
+<p>❌ THAT не використовується в non-identifying</p>
+
+</div>
+
+<div class="sec">
+<h2>6. МОЖНА ОПУСКАТИ?</h2>
+
+<p>👉 identifying:</p>
+
+<div class="example">
+The book (that) I read was good.
+</div>
+
+<p>👉 non-identifying:</p>
+
+<div class="example">
+НЕ можна опустити which
+</div>
+
+</div>
+
+<div class="sec">
+<h2>7. ЗАЙМЕННИКИ</h2>
+
+<ul>
+<li>who — люди</li>
+<li>which — речі</li>
+<li>that — тільки identifying</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>8. ТИПОВІ ПОМИЛКИ</h2>
+
+<ul>
+<li>❌ commas у identifying</li>
+<li>❌ that у non-identifying</li>
+<li>❌ пропуск which у non-identifying</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>9. ВПРАВА</h2>
+
+1. The man ___ is talking is my teacher <input id="g1" class="gap"><br><br>
+2. My brother, ___ lives in London, is a doctor <input id="g2" class="gap"><br><br>
+3. The book ___ I bought is good <input id="g3" class="gap"><br><br>
+4. My car, ___ I bought last year, is fast <input id="g4" class="gap"><br><br>
+5. The girl ___ I met was nice <input id="g5" class="gap"><br>
+
+<button onclick="check1()">Check</button>
+</div>
+
+<div class="sec">
+<h2>10. ПЕРЕКЛАД</h2>
+
+1. Чоловік, який говорить, мій вчитель <input id="t1" class="gap"><br><br>
+2. Мій брат, який живе в Лондоні, лікар <input id="t2" class="gap"><br><br>
+3. Книга, яку я купив, хороша <input id="t3" class="gap"><br><br>
+4. Моя машина, яку я купив торік, швидка <input id="t4" class="gap"><br><br>
+5. Дівчина, яку я зустрів, була приємною <input id="t5" class="gap"><br><br>
+
+<button onclick="check2()">Check</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=['who','who','that','which','that']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1]) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+
+function check2(){
+let a=[
+'the man who is talking is my teacher',
+'my brother who lives in london is a doctor',
+'the book that i bought is good',
+'my car which i bought last year is fast',
+'the girl that i met was nice'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+</script>
+
+</body>
+</html>

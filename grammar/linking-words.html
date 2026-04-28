@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linking Words — Deep Theory</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#FDF8F3;--bg2:#F5F0E8;--text:#2D2A26;
+--accent:#3D405B;--green:#81B29A;--red:#C84B31;
+--green-bg:rgba(129,178,154,.12);--red-bg:rgba(200,75,49,.08)
+}
+body{font-family:Segoe UI,sans-serif;background:var(--bg);color:var(--text);padding:80px 20px;line-height:1.7}
+.wrap{max-width:1000px;margin:auto}
+h1{font-size:36px;margin-bottom:20px}
+.sec{background:#fff;padding:30px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.sec h2{color:var(--accent);margin-bottom:16px}
+.example{background:var(--bg2);padding:12px;border-left:4px solid var(--accent);margin:12px 0}
+.gap{width:220px;padding:6px;border:2px solid #ccc;border-radius:8px;text-align:center}
+.correct{border-color:var(--green);background:var(--green-bg)}
+.wrong{border-color:var(--red);background:var(--red-bg)}
+button{margin-top:10px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<h1>Linking Words (Зв’язки між думками)</h1>
+
+<div class="sec">
+<h2>1. ГОЛОВНА ІДЕЯ</h2>
+
+<p><b>Linking words</b> — це слова, які показують <b>логіку між частинами речення</b>.</p>
+
+<p>👉 без них текст = набір речень<br>
+👉 з ними = структура мислення</p>
+
+</div>
+
+<div class="sec">
+<h2>2. ДОДАВАННЯ (ADDITION)</h2>
+
+<ul>
+<li>and — і</li>
+<li>also — також</li>
+<li>furthermore — крім того</li>
+<li>moreover — більше того</li>
+</ul>
+
+<div class="example">
+She is smart and hardworking.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>3. ПРОТИСТАВЛЕННЯ (CONTRAST)</h2>
+
+<ul>
+<li>but — але</li>
+<li>however — однак</li>
+<li>although — хоча</li>
+<li>on the other hand — з іншого боку</li>
+</ul>
+
+<div class="example">
+I was tired, but I worked.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>4. ПРИЧИНА (REASON)</h2>
+
+<ul>
+<li>because — тому що</li>
+<li>since — оскільки</li>
+<li>as — бо</li>
+</ul>
+
+<div class="example">
+I stayed home because I was sick.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>5. РЕЗУЛЬТАТ (RESULT)</h2>
+
+<ul>
+<li>so — тому</li>
+<li>therefore — отже</li>
+<li>as a result — в результаті</li>
+</ul>
+
+<div class="example">
+It was raining, so we stayed home.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>6. ПОСЛІДОВНІСТЬ (SEQUENCE)</h2>
+
+<ul>
+<li>first — спочатку</li>
+<li>then — потім</li>
+<li>finally — нарешті</li>
+</ul>
+
+<div class="example">
+First, we eat. Then, we leave.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>7. ПРИКЛАД (EXAMPLE)</h2>
+
+<ul>
+<li>for example — наприклад</li>
+<li>for instance — наприклад</li>
+</ul>
+
+<div class="example">
+Many fruits are healthy, for example apples.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>8. ВАЖЛИВА РІЗНИЦЯ</h2>
+
+<p>👉 <b>conjunctions</b> vs <b>linking adverbs</b></p>
+
+<div class="example">
+I was tired, but I worked. (conjunction)<br>
+I was tired. However, I worked. (linking word)
+</div>
+
+<p>👉 пунктуація змінюється!</p>
+
+</div>
+
+<div class="sec">
+<h2>9. ТИПОВІ ПОМИЛКИ</h2>
+
+<ul>
+<li>❌ because... so → ❌</li>
+<li>❌ however без крапки</li>
+<li>❌ змішування структур</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>10. ВПРАВА</h2>
+
+1. I was tired ___ I worked <input id="g1" class="gap"><br><br>
+2. I stayed home ___ I was sick <input id="g2" class="gap"><br><br>
+3. It was raining ___ we stayed home <input id="g3" class="gap"><br><br>
+4. ___ we ate, then we left <input id="g4" class="gap"><br><br>
+5. Many fruits are healthy ___ apples <input id="g5" class="gap"><br>
+
+<button onclick="check1()">Check</button>
+</div>
+
+<div class="sec">
+<h2>11. ПЕРЕКЛАД</h2>
+
+1. Я був втомлений, але працював <input id="t1" class="gap"><br><br>
+2. Я залишився вдома, бо був хворий <input id="t2" class="gap"><br><br>
+3. Йшов дощ, тому ми залишились вдома <input id="t3" class="gap"><br><br>
+4. Спочатку ми їмо, потім йдемо <input id="t4" class="gap"><br><br>
+5. Наприклад, яблука <input id="t5" class="gap"><br><br>
+
+<button onclick="check2()">Check</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=['but','because','so','first','for example']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1]) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+
+function check2(){
+let a=[
+'i was tired but i worked',
+'i stayed home because i was sick',
+'it was raining so we stayed home',
+'first we eat then we leave',
+'for example apples'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+</script>
+
+</body>
+</html>

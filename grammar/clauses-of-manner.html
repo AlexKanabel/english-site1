@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clauses of Manner — Deep Theory</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#FDF8F3;--bg2:#F5F0E8;--text:#2D2A26;
+--accent:#3D405B;--green:#81B29A;--red:#C84B31;
+--green-bg:rgba(129,178,154,.12);--red-bg:rgba(200,75,49,.08)
+}
+body{font-family:Segoe UI,sans-serif;background:var(--bg);color:var(--text);padding:80px 20px;line-height:1.7}
+.wrap{max-width:950px;margin:auto}
+h1{font-size:36px;margin-bottom:20px}
+.sec{background:#fff;padding:30px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.sec h2{color:var(--accent);margin-bottom:16px}
+.example{background:var(--bg2);padding:12px;border-left:4px solid var(--accent);margin:12px 0}
+.gap{width:190px;padding:6px;border:2px solid #ccc;border-radius:8px;text-align:center}
+.correct{border-color:var(--green);background:var(--green-bg)}
+.wrong{border-color:var(--red);background:var(--red-bg)}
+button{margin-top:10px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<h1>Clauses of Manner (Спосіб дії)</h1>
+
+<div class="sec">
+<h2>1. ГОЛОВНА ІДЕЯ</h2>
+
+<p><b>Clauses of manner</b> відповідають на питання <b>ЯК?</b></p>
+
+<div class="example">
+Do it as I told you.
+</div>
+
+<p>👉 дія: do it<br>
+👉 спосіб: as I told you</p>
+
+</div>
+
+<div class="sec">
+<h2>2. ОСНОВНІ СЛОВА</h2>
+
+<ul>
+<li>as — як</li>
+<li>like — як (але інша структура)</li>
+<li>as if / as though — ніби</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>3. AS (повна структура)</h2>
+
+<p><b>as + subject + verb</b></p>
+
+<div class="example">
+Do as I say.<br>
+He did as I expected.
+</div>
+
+<p>👉 це справжній clause (є підмет + дієслово)</p>
+
+</div>
+
+<div class="sec">
+<h2>4. LIKE (спрощена форма)</h2>
+
+<p><b>like + noun / pronoun</b></p>
+
+<div class="example">
+He runs like a professional.
+</div>
+
+<p>👉 після like НЕ ставимо повне речення</p>
+
+<p>❌ Do like I say<br>
+✅ Do as I say</p>
+
+</div>
+
+<div class="sec">
+<h2>5. AS IF / AS THOUGH</h2>
+
+<p>👉 означають “ніби”, “начебто”</p>
+
+<div class="example">
+He talks as if he knows everything.
+</div>
+
+<p>👉 часто використовується <b>нереальний час</b></p>
+
+<div class="example">
+He acts as if he were the boss.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>6. РЕАЛЬНІ vs НЕРЕАЛЬНІ СИТУАЦІЇ</h2>
+
+<p>👉 якщо це правда:</p>
+
+<div class="example">
+He looks as if he is tired.
+</div>
+
+<p>👉 якщо це не правда (уявно):</p>
+
+<div class="example">
+He looks as if he were tired.
+</div>
+
+<p>👉 were використовується для всіх осіб (формально)</p>
+
+</div>
+
+<div class="sec">
+<h2>7. ТИПОВІ ПОМИЛКИ</h2>
+
+<ul>
+<li>❌ like + clause → ❌</li>
+<li>❌ as + noun → ❌</li>
+<li>❌ Do like I say → ❌</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>8. ВПРАВА</h2>
+
+1. Do ___ I say <input id="g1" class="gap"><br><br>
+2. He runs ___ a professional <input id="g2" class="gap"><br><br>
+3. He talks ___ if he knows everything <input id="g3" class="gap"><br><br>
+4. He acts ___ if he were the boss <input id="g4" class="gap"><br><br>
+5. She did it ___ I expected <input id="g5" class="gap"><br>
+
+<button onclick="check1()">Check</button>
+</div>
+
+<div class="sec">
+<h2>9. ПЕРЕКЛАД</h2>
+
+1. Роби як я кажу <input id="t1" class="gap"><br><br>
+2. Він бігає як професіонал <input id="t2" class="gap"><br><br>
+3. Він говорить ніби знає все <input id="t3" class="gap"><br><br>
+4. Він поводиться ніби він бос <input id="t4" class="gap"><br><br>
+5. Вона зробила це як я очікував <input id="t5" class="gap"><br><br>
+
+<button onclick="check2()">Check</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=['as','like','as','as','as']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1]) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+
+function check2(){
+let a=[
+'do as i say',
+'he runs like a professional',
+'he talks as if he knows everything',
+'he acts as if he were the boss',
+'she did it as i expected'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+</script>
+
+</body>
+</html>

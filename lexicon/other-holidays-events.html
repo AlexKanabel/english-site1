@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Other Holidays & Events — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Other Holidays & Events</h1>
+        <div class="breadcrumb">Лексика → HOLIDAYS → Other Holidays & Events</div>
+
+        <!-- VOCABULARY -->
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">Valentine's Day</div><div class="vocab-meaning">День святого Валентина</div></div>
+                <div class="vocab-card"><div class="vocab-word">Mother's Day</div><div class="vocab-meaning">День матері</div></div>
+                <div class="vocab-card"><div class="vocab-word">Father's Day</div><div class="vocab-meaning">День батька</div></div>
+                <div class="vocab-card"><div class="vocab-word">Independence Day</div><div class="vocab-meaning">День незалежності</div></div>
+                <div class="vocab-card"><div class="vocab-word">Thanksgiving</div><div class="vocab-meaning">День подяки</div></div>
+                <div class="vocab-card"><div class="vocab-word">St. Patrick's Day</div><div class="vocab-meaning">День святого Патріка</div></div>
+                <div class="vocab-card"><div class="vocab-word">April Fools' Day</div><div class="vocab-meaning">День дурнів</div></div>
+                <div class="vocab-card"><div class="vocab-word">Remembrance Day</div><div class="vocab-meaning">День пам'яті</div></div>
+                <div class="vocab-card"><div class="vocab-word">Veterans Day</div><div class="vocab-meaning">День ветеранів</div></div>
+                <div class="vocab-card"><div class="vocab-word">Guy Fawkes Night</div><div class="vocab-meaning">Ніч Гая Фокса</div></div>
+                <div class="vocab-card"><div class="vocab-word">bonfire night</div><div class="vocab-meaning">ніч багать</div></div>
+                <div class="vocab-card"><div class="vocab-word">firework display</div><div class="vocab-meaning">феєрверк-шоу</div></div>
+                <div class="vocab-card"><div class="vocab-word">parade</div><div class="vocab-meaning">парад</div></div>
+                <div class="vocab-card"><div class="vocab-word">procession</div><div class="vocab-meaning">процесія, хода</div></div>
+                <div class="vocab-card"><div class="vocab-word">carnival</div><div class="vocab-meaning">карнавал</div></div>
+                <div class="vocab-card"><div class="vocab-word">festival</div><div class="vocab-meaning">фестиваль</div></div>
+                <div class="vocab-card"><div class="vocab-word">fair</div><div class="vocab-meaning">ярмарок</div></div>
+                <div class="vocab-card"><div class="vocab-word">exhibition</div><div class="vocab-meaning">виставка</div></div>
+                <div class="vocab-card"><div class="vocab-word">concert</div><div class="vocab-meaning">концерт</div></div>
+                <div class="vocab-card"><div class="vocab-word">ceremony</div><div class="vocab-meaning">церемонія</div></div>
+                <div class="vocab-card"><div class="vocab-word">anniversary</div><div class="vocab-meaning">річниця</div></div>
+                <div class="vocab-card"><div class="vocab-word">jubilee</div><div class="vocab-meaning">ювілей</div></div>
+                <div class="vocab-card"><div class="vocab-word">reunion</div><div class="vocab-meaning">зустріч, возз'єднання</div></div>
+                <div class="vocab-card"><div class="vocab-word">wedding</div><div class="vocab-meaning">весілля</div></div>
+                <div class="vocab-card"><div class="vocab-word">bridal shower</div><div class="vocab-meaning">дівич-вечір</div></div>
+                <div class="vocab-card"><div class="vocab-word">bachelor party</div><div class="vocab-meaning">мальчишник</div></div>
+                <div class="vocab-card"><div class="vocab-word">honeymoon</div><div class="vocab-meaning">медовий місяць</div></div>
+                <div class="vocab-card"><div class="vocab-word">birthday</div><div class="vocab-meaning">день народження</div></div>
+                <div class="vocab-card"><div class="vocab-word">birthday cake</div><div class="vocab-meaning">іменинний торт</div></div>
+                <div class="vocab-card"><div class="vocab-word">candles</div><div class="vocab-meaning">свічки</div></div>
+                <div class="vocab-card"><div class="vocab-word">make a wish</div><div class="vocab-meaning">загадати бажання</div></div>
+                <div class="vocab-card"><div class="vocab-word">blow out</div><div class="vocab-meaning">задути</div></div>
+                <div class="vocab-card"><div class="vocab-word">invitation</div><div class="vocab-meaning">запрошення</div></div>
+                <div class="vocab-card"><div class="vocab-word">guest</div><div class="vocab-meaning">гість</div></div>
+                <div class="vocab-card"><div class="vocab-word">host</div><div class="vocab-meaning">господар</div></div>
+                <div class="vocab-card"><div class="vocab-word">toast</div><div class="vocab-meaning">тост</div></div>
+                <div class="vocab-card"><div class="vocab-word">raise a glass</div><div class="vocab-meaning">підняти келих</div></div>
+                <div class="vocab-card"><div class="vocab-word">celebrate</div><div class="vocab-meaning">святкувати</div></div>
+                <div class="vocab-card"><div class="vocab-word">occasion</div><div class="vocab-meaning">нагода, подія</div></div>
+                <div class="vocab-card"><div class="vocab-word">public holiday</div><div class="vocab-meaning">державне свято</div></div>
+                <div class="vocab-card"><div class="vocab-word">bank holiday</div><div class="vocab-meaning">вихідний день</div></div>
+                <div class="vocab-card"><div class="vocab-word">day off</div><div class="vocab-meaning">вихідний</div></div>
+                <div class="vocab-card"><div class="vocab-word">memorial</div><div class="vocab-meaning">меморіал, пам'ятник</div></div>
+                <div class="vocab-card"><div class="vocab-word">commemorate</div><div class="vocab-meaning">вшановувати пам'ять</div></div>
+                <div class="vocab-card"><div class="vocab-word">observe</div><div class="vocab-meaning">дотримуватися, відзначати</div></div>
+            </div>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">2</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                Every year on the 4th of July, Americans <input type="text" class="gap-input" id="e1_1" placeholder="1"> their <input type="text" class="gap-input" id="e1_2" placeholder="2"> with fireworks and <input type="text" class="gap-input" id="e1_3" placeholder="3"> . In November, families gather for <input type="text" class="gap-input" id="e1_4" placeholder="4"> dinner with turkey and pumpkin pie. On <input type="text" class="gap-input" id="e1_5" placeholder="5"> , people in the UK light <input type="text" class="gap-input" id="e1_6" placeholder="6"> and watch spectacular <input type="text" class="gap-input" id="e1_7" placeholder="7"> . Many countries <input type="text" class="gap-input" id="e1_8" placeholder="8"> important historical events with special <input type="text" class="gap-input" id="e1_9" placeholder="9"> and <input type="text" class="gap-input" id="e1_10" placeholder="10"> at war memorials.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Matching -->
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. commemorate</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>комунікувати</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>вшановувати пам'ять</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>коментувати</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>пам'ятати</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. procession</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>процес</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>процесія, хода</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>прогрес</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>продукція</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. jubilee</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>юрист</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>ювілей</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>юнак</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>журнал</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. bridal shower</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>весільний дощ</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>дівич-вечір</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>весільна церемонія</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>весільна сукня</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. bank holiday</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>банківська святкова позика</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>вихідний день</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>банківський святковий відсоток</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>свято банків</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Which holiday is celebrated on the 5th of November in the UK with bonfires and fireworks?</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>Independence Day</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>Guy Fawkes Night</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>St. Patrick's Day</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>Remembrance Day</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What do people traditionally eat at Thanksgiving in the USA?</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>Fish and chips</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>Turkey and pumpkin pie</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>Roast beef</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>Pizza</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. On which day do people often play practical jokes on each other?</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>Valentine's Day</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>April Fools' Day</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>Halloween</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>Christmas</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What is the traditional colour associated with St. Patrick's Day?</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>Red</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>Blue</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>Green</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>Yellow</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What do people do at a birthday party before eating the cake?</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>They sing a song and blow out candles</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>They open presents first</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>They dance</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>They watch a film</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. На День подяки родини збираються разом на святкову вечерю.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Вони підняли келихи за ювілей своєї компанії.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. У День пам'яті люди вшановують пам'ять загиблих у війні.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Вона отримала багато запрошень на свій день народження.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Карнавал у Ріо відомий своїми яскравими парадами та костюмами.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Reading -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Thanksgiving is one of the most important holidays in the United States, celebrated on the fourth Thursday of November. It originated in 1621 when the Pilgrims shared a harvest feast with the Native Americans. Today, families travel long distances to be together and enjoy a traditional dinner with roast turkey, stuffing, cranberry sauce, and pumpkin pie. Before the meal, people often say what they are thankful for. Another important American holiday is Independence Day, celebrated on the 4th of July with parades, barbecues, and spectacular firework displays. In the United Kingdom, Guy Fawkes Night is observed on the 5th of November. It commemorates the failed Gunpowder Plot of 1605, when Guy Fawkes tried to blow up the Houses of Parliament. People light bonfires, burn effigies of Guy Fawkes, and enjoy firework shows. Many countries also have Remembrance Day to honour soldiers who died in wars. People wear red poppies and observe a two-minute silence at memorials.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. When is Thanksgiving celebrated in the USA?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>On the 1st of November</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>On the fourth Thursday of November</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>On the 25th of December</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>On the 4th of July</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What do people traditionally eat at Thanksgiving dinner?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>Fish and chips</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>Roast turkey and pumpkin pie</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>Pizza and pasta</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>Sushi and rice</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What event does Guy Fawkes Night commemorate?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>The signing of the Magna Carta</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>The failed Gunpowder Plot of 1605</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>The Great Fire of London</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>The Battle of Hastings</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What do people do on Remembrance Day?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>They wear red poppies and observe silence</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>They light bonfires and watch fireworks</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>They dress up in costumes</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>They exchange chocolates and cards</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What do people often do before the Thanksgiving meal?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>They exchange gifts</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>They say what they are thankful for</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>They watch a parade on TV</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>They sing carols</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- EXERCISE 6: Word formation -->
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: утворіть слово від слова в дужках</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. The <input type="text" class="gap-input" id="e6_1" placeholder="1"> of their wedding was beautiful. (celebrate)</div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. We received a warm <input type="text" class="gap-input" id="e6_2" placeholder="2"> from the host. (invite)</div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. The city held a grand <input type="text" class="gap-input" id="e6_3" placeholder="3"> to mark the occasion. (parade)</div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. It was a truly <input type="text" class="gap-input" id="e6_4" placeholder="4"> moment for the whole family. (memory)</div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. The <input type="text" class="gap-input" id="e6_5" placeholder="5"> service was held at the memorial. (commemorate)</div>
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/30</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/10</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/30</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6;
+            document.getElementById('stickyScore').textContent = total + '/30';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/30';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/10';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['celebrate', 'independence day', 'parades', 'thanksgiving', 'guy fawkes night', 'bonfires', 'firework displays', 'commemorate', 'ceremonies', 'processions'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 10 ? '✅ Відмінно! 10/10' : `❌ Результат: ${correct}/10. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 10 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'b', e2_3: 'b', e2_4: 'b', e2_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'b', e3_2: 'b', e3_3: 'b', e3_4: 'c', e3_5: 'a' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['on thanksgiving families gather together for a festive dinner'],
+                ['they raised their glasses to the jubilee of their company'],
+                ['on remembrance day people commemorate those who died in the war'],
+                ['she received many invitations to her birthday party'],
+                ['the carnival in rio is famous for its bright parades and costumes']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'b', e5_3: 'b', e5_4: 'a', e5_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = ['celebration', 'invitation', 'parade', 'memorable', 'commemorative'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e6_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

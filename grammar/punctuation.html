@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punctuation — Deep Theory</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#FDF8F3;--bg2:#F5F0E8;--text:#2D2A26;
+--accent:#3D405B;--green:#81B29A;--red:#C84B31;
+--green-bg:rgba(129,178,154,.12);--red-bg:rgba(200,75,49,.08)
+}
+body{font-family:Segoe UI,sans-serif;background:var(--bg);color:var(--text);padding:80px 20px;line-height:1.7}
+.wrap{max-width:1000px;margin:auto}
+h1{font-size:36px;margin-bottom:20px}
+.sec{background:#fff;padding:30px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.sec h2{color:var(--accent);margin-bottom:16px}
+.example{background:var(--bg2);padding:12px;border-left:4px solid var(--accent);margin:12px 0}
+.gap{width:220px;padding:6px;border:2px solid #ccc;border-radius:8px;text-align:center}
+.correct{border-color:var(--green);background:var(--green-bg)}
+.wrong{border-color:var(--red);background:var(--red-bg)}
+button{margin-top:10px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<h1>Punctuation (Пунктуація)</h1>
+
+<div class="sec">
+<h2>1. ГОЛОВНА ІДЕЯ</h2>
+
+<p>Пунктуація в англійській — це не просто “знаки”, а спосіб показати:</p>
+
+<ul>
+<li>👉 структуру речення</li>
+<li>👉 логіку думки</li>
+<li>👉 зв’язки між частинами</li>
+</ul>
+
+<p>👉 неправильна пунктуація = інше значення</p>
+
+</div>
+
+<div class="sec">
+<h2>2. COMMA (,)</h2>
+
+<p><b>Кома використовується для розділення</b></p>
+
+<p>👉 після вступних частин:</p>
+<div class="example">
+When I arrived, he left.
+</div>
+
+<p>👉 у списках:</p>
+<div class="example">
+I bought apples, bananas, and oranges.
+</div>
+
+<p>👉 перед but / and (іноді):</p>
+<div class="example">
+I was tired, but I worked.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>3. FULL STOP (.)</h2>
+
+<p>👉 закінчує думку</p>
+
+<div class="example">
+I am tired.
+</div>
+
+<p>👉 кожне речення = окрема ідея</p>
+
+</div>
+
+<div class="sec">
+<h2>4. QUESTION MARK (?)</h2>
+
+<p>👉 використовується в питаннях</p>
+
+<div class="example">
+Where are you?
+</div>
+
+<p>👉 не використовується в indirect questions</p>
+
+<div class="example">
+I don’t know where he is.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>5. EXCLAMATION MARK (!)</h2>
+
+<p>👉 емоція</p>
+
+<div class="example">
+What a beautiful day!
+</div>
+
+</div>
+
+<div class="sec">
+<h2>6. APOSTROPHE (’)</h2>
+
+<p>👉 показує:</p>
+
+<ul>
+<li>володіння</li>
+<li>скорочення</li>
+</ul>
+
+<div class="example">
+John’s book<br>
+don’t = do not
+</div>
+
+<p>❌ its vs it’s (дуже важливо)</p>
+
+<div class="example">
+its = його (предмета)<br>
+it’s = it is
+</div>
+
+</div>
+
+<div class="sec">
+<h2>7. COLON (:) і SEMICOLON (;)</h2>
+
+<p><b>Colon</b> — пояснення або список</p>
+
+<div class="example">
+I have one goal: to succeed.
+</div>
+
+<p><b>Semicolon</b> — зв’язує 2 речення</p>
+
+<div class="example">
+I was tired; I kept working.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>8. DASH (—)</h2>
+
+<p>👉 додає пояснення або паузу</p>
+
+<div class="example">
+He is late — again.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>9. ТИПОВІ ПОМИЛКИ</h2>
+
+<ul>
+<li>❌ no comma після when</li>
+<li>❌ it’s / its плутанина</li>
+<li>❌ comma splice (замість крапки)</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>10. ВПРАВА</h2>
+
+1. When I arrived ___ he left <input id="g1" class="gap"><br><br>
+2. I was tired ___ but I worked <input id="g2" class="gap"><br><br>
+3. I dont know where he is ___ <input id="g3" class="gap"><br><br>
+4. Its a good day ___ <input id="g4" class="gap"><br><br>
+5. I have one goal ___ to succeed <input id="g5" class="gap"><br>
+
+<button onclick="check1()">Check</button>
+</div>
+
+<div class="sec">
+<h2>11. ПЕРЕКЛАД</h2>
+
+1. Коли я прийшов, він пішов <input id="t1" class="gap"><br><br>
+2. Я був втомлений, але працював <input id="t2" class="gap"><br><br>
+3. Я не знаю, де він <input id="t3" class="gap"><br><br>
+4. Це хороший день! <input id="t4" class="gap"><br><br>
+5. У мене одна мета: досягти успіху <input id="t5" class="gap"><br><br>
+
+<button onclick="check2()">Check</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=[',',',','','\'',' :']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1].trim()) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+
+function check2(){
+let a=[
+'when i arrived he left',
+'i was tired but i worked',
+'i dont know where he is',
+'its a good day',
+'i have one goal to succeed'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+</script>
+
+</body>
+</html>

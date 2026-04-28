@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Other and Its Forms — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg: #FDF8F3; --bg-warm: #F5F0E8; --text: #2D2A26; --text-light: #6B6560; --accent: #3D405B; --green: #81B29A; --green-bg: rgba(129,178,154,0.12); --red: #C84B31; --red-bg: rgba(200,75,49,0.08); --card: #FFFFFF; --shadow: rgba(45,42,38,0.06); --radius: 16px; --radius-sm: 10px; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 100px; }
+        .header { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: rgba(253,248,243,0.95); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+        .logo { font-size: 20px; font-weight: 700; }
+        .logo span { color: #E07A5F; }
+        .main { padding-top: 100px; max-width: 800px; margin: auto; padding: 0 20px; }
+        h1 { font-size: 34px; margin-bottom: 10px; }
+        .section { background: var(--card); border-radius: var(--radius); padding: 28px; margin-bottom: 20px; box-shadow: 0 4px 24px var(--shadow); }
+        .section h2 { margin-bottom: 15px; color: var(--accent); }
+        .example { background: var(--bg-warm); padding: 12px; border-left: 4px solid var(--accent); margin: 10px 0; }
+        .gap-input { width: 150px; padding: 6px; border: 2px solid #ccc; border-radius: 8px; text-align: center; }
+        .correct { border-color: var(--green); background: var(--green-bg); }
+        .wrong { border-color: var(--red); background: var(--red-bg); }
+        .check-btn { margin-top: 10px; padding: 10px 24px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">English<span>NMT</span></div>
+</div>
+
+<div class="main">
+<h1>Other and Its Forms</h1>
+
+<div class="section">
+<h2>1. Пояснення теми</h2>
+<p><b>Other</b> означає "інший / інші". У англійській є кілька форм:</p>
+
+<p><b>other</b> — інший</p>
+<p><b>another</b> — ще один (однина)</p>
+<p><b>others</b> — інші (без іменника)</p>
+<p><b>the other</b> — конкретний інший</p>
+<p><b>the others</b> — решта</p>
+
+<div class="example">
+I have two books. One is red, the <b>other</b> is blue.
+</div>
+
+<div class="example">
+Some students are here, the <b>others</b> are late.
+</div>
+</div>
+
+<div class="section">
+<h2>2. Правила</h2>
+
+<p><b>1. Another = an + other (однина)</b></p>
+<div class="example">I want <b>another</b> cup of tea.</div>
+
+<p><b>2. Other + noun</b></p>
+<div class="example">I have <b>other</b> plans.</div>
+
+<p><b>3. Others — без іменника</b></p>
+<div class="example">Some like tea, others like coffee.</div>
+
+<p><b>4. The other (з 2-х)</b></p>
+<div class="example">One is big, the <b>other</b> is small.</div>
+
+<p><b>5. The others (решта)</b></p>
+<div class="example">Some are ready, the <b>others</b> are not.</div>
+</div>
+
+<div class="section">
+<h2>3. Типові помилки</h2>
+<ul>
+<li>❌ other without noun → треба others</li>
+<li>❌ another books → тільки однина</li>
+<li>❌ others students → треба other students</li>
+<li>❌ the others + noun → без noun</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>4. Вправа (встав слово)</h2>
+
+1. I need ___ pen (another) <input id="g1" class="gap-input"><br><br>
+2. Some students are here, ___ are absent (others) <input id="g2" class="gap-input"><br><br>
+3. I have two apples. One is red, ___ is green (the other) <input id="g3" class="gap-input"><br><br>
+4. Do you have ___ ideas? (other) <input id="g4" class="gap-input"><br><br>
+5. Some books are new, ___ are old (the others) <input id="g5" class="gap-input"><br>
+
+<button class="check-btn" onclick="check1()">Перевірити</button>
+</div>
+
+<div class="section">
+<h2>5. Вибір</h2>
+
+1. I want ___ cup of coffee<br>
+<input type="radio" name="q1" value="a"> another<br>
+<input type="radio" name="q1" value="b"> other<br><br>
+
+2. Some people like tea, ___ prefer coffee<br>
+<input type="radio" name="q2" value="a"> other<br>
+<input type="radio" name="q2" value="b"> others<br><br>
+
+3. This is one shoe, where is ___?<br>
+<input type="radio" name="q3" value="a"> the other<br>
+<input type="radio" name="q3" value="b"> another<br><br>
+
+4. I have ___ plans<br>
+<input type="radio" name="q4" value="a"> others<br>
+<input type="radio" name="q4" value="b"> other<br><br>
+
+5. Some are busy, ___ are free<br>
+<input type="radio" name="q5" value="a"> the others<br>
+<input type="radio" name="q5" value="b"> other<br><br>
+
+<button class="check-btn" onclick="check2()">Перевірити</button>
+</div>
+
+<div class="section">
+<h2>6. Виправ помилки</h2>
+
+1. another books → <input id="e1" class="gap-input"><br><br>
+2. others students → <input id="e2" class="gap-input"><br><br>
+3. other are here → <input id="e3" class="gap-input"><br><br>
+4. the others students → <input id="e4" class="gap-input"><br><br>
+5. I need other pen → <input id="e5" class="gap-input"><br>
+
+<button class="check-btn" onclick="check3()">Перевірити</button>
+</div>
+
+<div class="section">
+<h2>7. Переклад</h2>
+
+1. Мені потрібна ще одна книга <input id="t1" class="gap-input"><br><br>
+2. Деякі студенти тут, інші відсутні <input id="t2" class="gap-input"><br><br>
+3. Один великий, інший маленький <input id="t3" class="gap-input"><br><br>
+4. У мене є інші ідеї <input id="t4" class="gap-input"><br><br>
+5. Решта готові <input id="t5" class="gap-input"><br><br>
+
+<button class="check-btn" onclick="check4()">Перевірити</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=['another','others','the other','other','the others']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1]) el.className='gap-input correct'
+else el.className='gap-input wrong'
+}
+}
+
+function check2(){
+let a=['a','b','a','b','a']
+for(let i=1;i<=5;i++){
+let sel=document.querySelector('input[name=q'+i+']:checked')
+if(!sel) continue
+if(sel.value===a[i-1]) sel.parentElement.style.color='green'
+else sel.parentElement.style.color='red'
+}
+}
+
+function check3(){
+let a=[
+'another book',
+'other students',
+'others are here',
+'the others',
+'i need another pen'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('e'+i)
+if(a.includes(norm(el.value))) el.className='gap-input correct'
+else el.className='gap-input wrong'
+}
+}
+
+function check4(){
+let a=[
+'i need another book',
+'some students are here others are absent',
+'one is big the other is small',
+'i have other ideas',
+'the others are ready'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap-input correct'
+else el.className='gap-input wrong'
+}
+}
+</script>
+
+</body>
+</html>

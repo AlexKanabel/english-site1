@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Like vs As — English NMT Prep</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --bg:#FDF8F3;--bg2:#F5F0E8;--text:#2D2A26;
+            --accent:#3D405B;--green:#81B29A;--red:#C84B31;
+            --green-bg:rgba(129,178,154,.12);--red-bg:rgba(200,75,49,.08)
+        }
+        body{font-family:Segoe UI,sans-serif;background:var(--bg);color:var(--text);padding:80px 20px}
+        .wrap{max-width:800px;margin:auto}
+        h1{font-size:34px;margin-bottom:20px}
+        .sec{background:#fff;padding:26px;border-radius:14px;margin-bottom:18px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+        .sec h2{color:var(--accent);margin-bottom:14px}
+        .example{background:var(--bg2);padding:10px;border-left:4px solid var(--accent);margin:10px 0}
+        .gap{width:140px;padding:6px;border:2px solid #ccc;border-radius:8px;text-align:center}
+        .correct{border-color:var(--green);background:var(--green-bg)}
+        .wrong{border-color:var(--red);background:var(--red-bg)}
+        button{margin-top:10px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer}
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+<h1>Like vs As — Deep Understanding</h1>
+
+<div class="sec">
+<h2>1. Базова різниця</h2>
+
+<p><b>LIKE = як, схоже на (порівняння)</b></p>
+<div class="example">
+He is like his father.<br>
+(Він схожий на батька)
+</div>
+
+<p><b>AS = як (у ролі, функції)</b></p>
+<div class="example">
+He works as a teacher.<br>
+(Він працює як вчитель)
+</div>
+
+<p>👉 LIKE = similarity<br>
+👉 AS = function / role</p>
+</div>
+
+<div class="sec">
+<h2>2. Глибинна логіка (ключ до НМТ)</h2>
+
+<p><b>LIKE = “схоже, але не те саме”</b></p>
+<div class="example">
+She sings like a professional.<br>
+(вона НЕ професіонал)
+</div>
+
+<p><b>AS = “це і є це”</b></p>
+<div class="example">
+She works as a professional singer.<br>
+(це її реальна роль)
+</div>
+
+</div>
+
+<div class="sec">
+<h2>3. LIKE vs AS у реченні</h2>
+
+<p><b>LIKE + noun / pronoun</b></p>
+<div class="example">
+He looks like me.
+</div>
+
+<p><b>AS + subject + verb</b></p>
+<div class="example">
+Do as I say.
+</div>
+
+<p>❌ He looks as me<br>
+✅ He looks like me</p>
+
+</div>
+
+<div class="sec">
+<h2>4. Дуже важливі конструкції</h2>
+
+<p><b>As if / As though</b></p>
+<div class="example">
+He talks as if he knows everything.
+</div>
+
+<p><b>As usual / As always</b></p>
+<div class="example">
+As always, he was late.
+</div>
+
+<p><b>Just like</b> (розмовна мова)</p>
+<div class="example">
+He talks just like his dad.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>5. Типові помилки</h2>
+<ul>
+<li>❌ Do like I say → ✅ Do as I say</li>
+<li>❌ Work like a teacher (як професія) → ✅ Work as a teacher</li>
+<li>❌ He looks as me → ✅ like</li>
+</ul>
+</div>
+
+<div class="sec">
+<h2>6. Вправа (встав like / as)</h2>
+
+1. He works ___ a doctor <input id="g1" class="gap"><br><br>
+2. She sings ___ a star <input id="g2" class="gap"><br><br>
+3. Do ___ I say <input id="g3" class="gap"><br><br>
+4. He looks ___ his brother <input id="g4" class="gap"><br><br>
+5. She acts ___ if she is tired <input id="g5" class="gap"><br>
+
+<button onclick="check1()">Check</button>
+</div>
+
+<div class="sec">
+<h2>7. Вибір</h2>
+
+1. He works ___ a teacher (реально)<br>
+<input type="radio" name="q1" value="a"> like<br>
+<input type="radio" name="q1" value="b"> as<br><br>
+
+2. He speaks ___ a native (схоже)<br>
+<input type="radio" name="q2" value="a"> like<br>
+<input type="radio" name="q2" value="b"> as<br><br>
+
+3. Do ___ I told you<br>
+<input type="radio" name="q3" value="a"> like<br>
+<input type="radio" name="q3" value="b"> as<br><br>
+
+4. She works ___ an engineer<br>
+<input type="radio" name="q4" value="a"> as<br>
+<input type="radio" name="q4" value="b"> like<br><br>
+
+5. He behaves ___ a child<br>
+<input type="radio" name="q5" value="a"> like<br>
+<input type="radio" name="q5" value="b"> as<br><br>
+
+<button onclick="check2()">Check</button>
+</div>
+
+<div class="sec">
+<h2>8. Переклад</h2>
+
+1. Він працює як лікар <input id="t1" class="gap"><br><br>
+2. Вона співає як зірка <input id="t2" class="gap"><br><br>
+3. Роби як я кажу <input id="t3" class="gap"><br><br>
+4. Він виглядає як брат <input id="t4" class="gap"><br><br>
+5. Він поводиться як дитина <input id="t5" class="gap"><br><br>
+
+<button onclick="check3()">Check</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=['as','like','as','like','as']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1]) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+
+function check2(){
+let a=['b','a','b','a','a']
+for(let i=1;i<=5;i++){
+let sel=document.querySelector('input[name=q'+i+']:checked')
+if(!sel) continue
+if(sel.value===a[i-1]) sel.parentElement.style.color='green'
+else sel.parentElement.style.color='red'
+}
+}
+
+function check3(){
+let a=[
+'he works as a doctor',
+'she sings like a star',
+'do as i say',
+'he looks like his brother',
+'he behaves like a child'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+</script>
+
+</body>
+</html>

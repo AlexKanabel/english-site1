@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Types of Houses — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .theory-block { margin-bottom: 24px; }
+        .theory-block:last-child { margin-bottom: 0; }
+        .theory-block h3 {
+            font-size: 18px; font-weight: 700; margin-bottom: 10px;
+            color: var(--text);
+        }
+        .theory-block p, .theory-block li {
+            font-size: 16px; line-height: 1.7; color: var(--text);
+            margin-bottom: 8px;
+        }
+        .theory-block ul { padding-left: 22px; margin-bottom: 12px; }
+
+        .example-box {
+            background: var(--bg-warm); border-left: 4px solid var(--accent);
+            padding: 12px 16px; border-radius: 0 10px 10px 0;
+            margin: 10px 0; font-size: 15px;
+        }
+        .example-box .en { color: var(--text); font-weight: 600; }
+        .example-box .ua { color: var(--text-light); font-size: 14px; margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Types of Houses</h1>
+        <div class="breadcrumb">Лексика → HOME → Types of Houses</div>
+
+        <!-- VOCABULARY -->
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">house</div><div class="vocab-meaning">будинок, дім</div></div>
+                <div class="vocab-card"><div class="vocab-word">flat / apartment</div><div class="vocab-meaning">квартира</div></div>
+                <div class="vocab-card"><div class="vocab-word">detached house</div><div class="vocab-meaning">окремий будинок</div></div>
+                <div class="vocab-card"><div class="vocab-word">semi-detached house</div><div class="vocab-meaning">будинок на дві сім'ї</div></div>
+                <div class="vocab-card"><div class="vocab-word">terraced house</div><div class="vocab-meaning">будинок у ряді</div></div>
+                <div class="vocab-card"><div class="vocab-word">bungalow</div><div class="vocab-meaning">бунгало (одноповерховий будинок)</div></div>
+                <div class="vocab-card"><div class="vocab-word">cottage</div><div class="vocab-meaning">котедж, сільський будинок</div></div>
+                <div class="vocab-card"><div class="vocab-word">mansion</div><div class="vocab-meaning">особняк, маєток</div></div>
+                <div class="vocab-card"><div class="vocab-word">villa</div><div class="vocab-meaning">вілла</div></div>
+                <div class="vocab-card"><div class="vocab-word">castle</div><div class="vocab-meaning">замок</div></div>
+                <div class="vocab-card"><div class="vocab-word">palace</div><div class="vocab-meaning">палац</div></div>
+                <div class="vocab-card"><div class="vocab-word">skyscraper</div><div class="vocab-meaning">хмарочос</div></div>
+                <div class="vocab-card"><div class="vocab-word">tower block</div><div class="vocab-meaning">багатоповерхівка</div></div>
+                <div class="vocab-card"><div class="vocab-word">block of flats</div><div class="vocab-meaning">багатоквартирний будинок</div></div>
+                <div class="vocab-card"><div class="vocab-word">studio flat</div><div class="vocab-meaning">студія (однокімнатна квартира)</div></div>
+                <div class="vocab-card"><div class="vocab-word">penthouse</div><div class="vocab-meaning">пентхаус</div></div>
+                <div class="vocab-card"><div class="vocab-word">duplex</div><div class="vocab-meaning">двоповерхова квартира</div></div>
+                <div class="vocab-card"><div class="vocab-word">loft</div><div class="vocab-meaning">лофт</div></div>
+                <div class="vocab-card"><div class="vocab-word">cabin</div><div class="vocab-meaning">хатина, будиночок</div></div>
+                <div class="vocab-card"><div class="vocab-word">log cabin</div><div class="vocab-meaning">зруб, дерев'яна хатина</div></div>
+                <div class="vocab-card"><div class="vocab-word">farmhouse</div><div class="vocab-meaning">фермерський будинок</div></div>
+                <div class="vocab-card"><div class="vocab-word">mobile home</div><div class="vocab-meaning">мобільний будинок, трейлер</div></div>
+                <div class="vocab-card"><div class="vocab-word">caravan</div><div class="vocab-meaning">автодім, фургон</div></div>
+                <div class="vocab-card"><div class="vocab-word">houseboat</div><div class="vocab-meaning">плавучий будинок</div></div>
+                <div class="vocab-card"><div class="vocab-word">igloo</div><div class="vocab-meaning">іглу</div></div>
+                <div class="vocab-card"><div class="vocab-word">teepee</div><div class="vocab-meaning">тіпі</div></div>
+                <div class="vocab-card"><div class="vocab-word">yurt</div><div class="vocab-meaning">юрта</div></div>
+                <div class="vocab-card"><div class="vocab-word">shelter</div><div class="vocab-meaning">притулок, укриття</div></div>
+                <div class="vocab-card"><div class="vocab-word">hut</div><div class="vocab-meaning">хижина, барак</div></div>
+                <div class="vocab-card"><div class="vocab-word">shack</div><div class="vocab-meaning">халупа, лачуга</div></div>
+                <div class="vocab-card"><div class="vocab-word">tent</div><div class="vocab-meaning">намет</div></div>
+            </div>
+        </div>
+
+        <!-- THEORY: Explanation -->
+        <div class="section">
+            <h2><span class="num">2</span>Пояснення теми</h2>
+            <p>У цьому розділі ми розглянемо різні типи житла в англійській мові. Англійська розрізняє багато видів будинків і квартир, і знання цих слів необхідне для розуміння текстів, описів місць проживання та успішного складання НМТ.</p>
+            <p>Типи житла поділяються на кілька категорій: <strong>приватні будинки</strong> (detached, semi-detached, terraced), <strong>квартири</strong> (flats/apartments), <strong>особливі типи житла</strong> (bungalow, cottage, mansion) та <strong>тимчасове/мобільне житло</strong> (tent, caravan, mobile home).</p>
+            <p>Важливо розуміти різницю між британською та американською англійською: <em>flat</em> (BrE) = <em>apartment</em> (AmE), <em>terraced house</em> (BrE) = <em>row house</em> (AmE), <em>block of flats</em> (BrE) = <em>apartment building</em> (AmE).</p>
+        </div>
+
+        <!-- THEORY: Rules & Usage -->
+        <div class="section">
+            <h2><span class="num">3</span>Основні категорії та приклади</h2>
+
+            <div class="theory-block">
+                <h3>3.1 Приватні будинки (Houses)</h3>
+                <ul>
+                    <li><strong>Detached house</strong> — окремий будинок, що не приєднаний до інших, зі своїм садом з усіх боків.</li>
+                    <li><strong>Semi-detached house</strong> — будинок, який має одну спільну стіну з сусіднім будинком (популярний у Великій Британії).</li>
+                    <li><strong>Terraced house</strong> — будинок у ряді однакових будинків, кожен з яких має спільні стіни з сусідами з обох боків.</li>
+                    <li><strong>Bungalow</strong> — одноповерховий будинок без сходів, популярний серед людей похилого віку.</li>
+                    <li><strong>Cottage</strong> — невеликий затишний сільський будинок, часто старовинний, з кам'яними стінами та солом'яною або черепичною дахом.</li>
+                    <li><strong>Mansion</strong> — великий розкішний будинок, особняк з багатьма кімнатами та великою територією.</li>
+                    <li><strong>Villa</strong> — великий будинок, зазвичай у теплому кліматі (Середземномор'я), з садом і терасою.</li>
+                </ul>
+                <div class="example-box">
+                    <div class="en">They live in a <u>detached house</u> with a big garden.</div>
+                    <div class="ua">Вони живуть у окремому будинку з великим садом.</div>
+                </div>
+                <div class="example-box">
+                    <div class="en">My grandparents moved to a <u>bungalow</u> because they couldn't climb stairs anymore.</div>
+                    <div class="ua">Мої дідусь і бабуся переїхали в бунгало, бо вже не могли підійматися сходами.</div>
+                </div>
+            </div>
+
+            <div class="theory-block">
+                <h3>3.2 Квартири (Flats / Apartments)</h3>
+                <ul>
+                    <li><strong>Flat / Apartment</strong> — житло в багатоквартирному будинку на одному поверсі.</li>
+                    <li><strong>Studio flat</strong> — однокімнатна квартира, де вітальня, спальня та кухня об'єднані в одне приміщення.</li>
+                    <li><strong>Penthouse</strong> — розкішна квартира на верхньому поверсі хмарочоса з панорамним видом.</li>
+                    <li><strong>Duplex</strong> — двоповерхова квартира в багатоквартирному будинку.</li>
+                    <li><strong>Loft</strong> — квартира, переобладнана з колишнього промислового приміщення (горища, складу), з високими стелями та відкритим плануванням.</li>
+                    <li><strong>Block of flats / Tower block</strong> — багатоповерхівка, багатоквартирний будинок.</li>
+                </ul>
+                <div class="example-box">
+                    <div class="en">She rents a <u>studio flat</u> in the city centre.</div>
+                    <div class="ua">Вона орендує студію в центрі міста.</div>
+                </div>
+                <div class="example-box">
+                    <div class="en">The <u>penthouse</u> has a private rooftop terrace.</div>
+                    <div class="ua">У пентхаусі є приватна тераса на даху.</div>
+                </div>
+            </div>
+
+            <div class="theory-block">
+                <h3>3.3 Традиційне та тимчасове житло</h3>
+                <ul>
+                    <li><strong>Cabin / Log cabin</strong> — простий дерев'яний будиночок, часто у лісі або горах.</li>
+                    <li><strong>Farmhouse</strong> — будинок на фермі, де живе фермерська сім'я.</li>
+                    <li><strong>Castle</strong> — велике укріплене будівля з вежами, колишня резиденція королів чи лордів.</li>
+                    <li><strong>Palace</strong> — палац, розкішна резиденція монарха або високопоставленої особи.</li>
+                    <li><strong>Igloo</strong> — купольний будинок зі снігу та льоду, традиційне житло ескімосів.</li>
+                    <li><strong>Teepee</strong> — конічний намет зі шкур, традиційне житло деяких індіанських племен.</li>
+                    <li><strong>Yurt</strong> — круглий переносний намет, традиційне житло кочівників Центральної Азії.</li>
+                    <li><strong>Mobile home / Caravan</strong> — пересувний будинок, трейлер, який можна транспортувати.</li>
+                    <li><strong>Houseboat</strong> — плавучий будинок, човен, пристосований для постійного проживання.</li>
+                    <li><strong>Tent</strong> — намет, тимчасове житло з тканини.</li>
+                    <li><strong>Hut / Shack</strong> — проста тимчасова споруда, халупа.</li>
+                </ul>
+                <div class="example-box">
+                    <div class="en">During our camping trip, we slept in a <u>tent</u>.</div>
+                    <div class="ua">Під час нашого походу ми спали в наметі.</div>
+                </div>
+                <div class="example-box">
+                    <div class="en">Some elderly people prefer to live in a <u>mobile home</u> in warmer climates during winter.</div>
+                    <div class="ua">Деякі люди похилого віку віддають перевагу життю в мобільному будинку в тепліших кліматах взимку.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- THEORY: Peculiarities -->
+        <div class="section">
+            <h2><span class="num">4</span>Особливості та типові помилки</h2>
+            <ul>
+                <li><strong>Flat vs Apartment:</strong> <em>flat</em> — британський варіант, <em>apartment</em> — американський. В обох випадках це квартира.</li>
+                <li><strong>House vs Home:</strong> <em>house</em> — будівля, фізична споруда; <em>home</em> — місце, де живеш, де тебе чекають, може бути квартирою, будинком тощо. <em>Home is where the heart is.</em></li>
+                <li><strong>Terraced house</strong> (BrE) = <strong>Row house</strong> (AmE). У США такі будинки часто називають <em>townhouse</em>.</li>
+                <li><strong>Block of flats</strong> (BrE) = <strong>Apartment building / High-rise</strong> (AmE).</li>
+                <li><strong>Bungalow</strong> завжди одноповерховий. Не плутайте з <em>villa</em>, яка може мати кілька поверхів.</li>
+                <li><strong>Cottage</strong> зазвичай асоціюється з сільською місцевістю та затишком, тоді як <em>cabin</em> — більш грубе, просте житло.</li>
+                <li><strong>Castle</strong> — укріплена споруда для оборони; <strong>palace</strong> — розкішна резиденція без оборонних функцій.</li>
+                <li><strong>Skyscraper</strong> — дуже висока будівля (зазвичай понад 100 метрів); <strong>tower block</strong> — просто багатоповерхівка, не обов'язково хмарочос.</li>
+            </ul>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                My aunt lives in a cosy <input type="text" class="gap-input" id="e1_1" placeholder="1"> in the countryside. It has a thatched roof and a small garden. In the city, many people live in a <input type="text" class="gap-input" id="e1_2" placeholder="2"> because houses are too expensive. Rich businessmen often buy a <input type="text" class="gap-input" id="e1_3" placeholder="3"> on the top floor of a skyscraper. My friend prefers <input type="text" class="gap-input" id="e1_4" placeholder="4"> holidays — he travels around in his caravan. In the Arctic, people used to build <input type="text" class="gap-input" id="e1_5" placeholder="5"> from blocks of ice.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Matching -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. bungalow</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>багатоповерхівка</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>бунгало (одноповерховий будинок)</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>будинок на колесах</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>замок</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. penthouse</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>підвал</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>пентхаус</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>парадні сходи</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>горище</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. semi-detached house</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>окремий будинок</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>будинок на дві сім'ї</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>будинок у ряді</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>хатина</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. mansion</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>палац</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>хмарочос</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>особняк, маєток</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>вілла</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. loft</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>лофт (квартира в колишньому промисловому приміщенні)</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>горище</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>підвал</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>балкон</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. A house that shares one wall with a neighbour is called...</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>detached</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>semi-detached</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>terraced</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>bungalow</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Which type of housing has NO stairs?</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>Duplex</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>Bungalow</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>Mansion</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>Tower block</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. A very tall modern building with many floors is a...</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>castle</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>palace</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>skyscraper</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>cottage</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. In British English, people usually say "flat", while Americans say...</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>house</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>apartment</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>condo</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>suite</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. A traditional round tent used by nomads in Central Asia is called a...</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>teepee</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>igloo</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>yurt</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>tent</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">8</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Мої батьки живуть у будинку на дві сім'ї (semi-detached).</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Вона орендує студію в центрі міста.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. У Лондоні багато будинків у ряді (terraced houses).</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Ми провели вихідні в дерев'яній хатині (log cabin) в горах.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Їхній особняк (mansion) має десять спалень і власний басейн.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Reading comprehension -->
+        <div class="section">
+            <h2><span class="num">9</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                The Brown family recently moved from a small flat in London to a detached house in the countryside. Their new home is a traditional cottage with a thatched roof, built over 200 years ago. It has two floors, three bedrooms, and a large garden where their children can play. The previous owners, an elderly couple, had lived there for forty years. Next door, there is a semi-detached house where the neighbours, the Wilsons, live. On the other side of the road, there is a row of terraced houses. The Browns are happy with their decision because they now have more space and fresh air, although the commute to work takes longer.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. Where did the Brown family live before?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>In a cottage</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>In a small flat</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>In a semi-detached house</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>In a terraced house</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What type of house is their new home?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>A modern bungalow</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>A traditional cottage</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>A tower block flat</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>A mansion</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. How old is the house?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>About 20 years old</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>About 40 years old</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>Over 200 years old</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>Less than 100 years old</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Who lives next door?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>The previous owners</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>The Wilsons</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>The Browns' children</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>An elderly couple</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What is the disadvantage of their new home?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>It is too small</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>The garden is too large</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>The commute to work takes longer</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>The neighbours are noisy</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- EXERCISE 6: Extra - Word formation / Context -->
+        <div class="section">
+            <h2><span class="num">10</span>Вправа: доповніть речення відповідним словом</h2>
+            <div class="exercise-text">
+                1. A <input type="text" class="gap-input" id="e6_1" placeholder="1"> is a person who lives in a particular place.<br><br>
+                2. The opposite of "urban" is <input type="text" class="gap-input" id="e6_2" placeholder="2"> .<br><br>
+                3. If you own a house, you are a <input type="text" class="gap-input" id="e6_3" placeholder="3"> .<br><br>
+                4. A person who pays money to live in someone else's house is a <input type="text" class="gap-input" id="e6_4" placeholder="4"> .<br><br>
+                5. The area around a house, usually with grass and plants, is called a <input type="text" class="gap-input" id="e6_5" placeholder="5"> .
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <!-- EXERCISE 7: Extra - Translation advanced -->
+        <div class="section">
+            <h2><span class="num">11</span>Вправа: перекладіть речення (складніше)</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Вони мріяли про власний будинок з садом, а не про квартиру.</div>
+                <input type="text" class="translate-input" id="e7_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Пентхаус на останньому поверсі коштує неймовірно дорого.</div>
+                <input type="text" class="translate-input" id="e7_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Багато молодих людей не можуть дозволити собі купити власне житло.</div>
+                <input type="text" class="translate-input" id="e7_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. У центрі міста переважно зводять висотні будівлі (tower blocks).</div>
+                <input type="text" class="translate-input" id="e7_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Їхній новий лофт має високі стелі та великі вікна.</div>
+                <input type="text" class="translate-input" id="e7_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx7()">Перевірити</button>
+            <div class="feedback" id="f7"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/35</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+                <div class="summary-box"><div class="label">Доповнення речень</div><div class="value" id="scoreEx6">0/5</div></div>
+                <div class="summary-box"><div class="label">Складний переклад</div><div class="value" id="scoreEx7">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/35</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0, ex7: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false, ex7: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6 + scores.ex7;
+            document.getElementById('stickyScore').textContent = total + '/35';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/35';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/5';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('scoreEx6').textContent = scores.ex6 + '/5';
+                document.getElementById('scoreEx7').textContent = scores.ex7 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['cottage', 'flat', 'penthouse', 'caravan', 'igloos'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'b', e2_3: 'b', e2_4: 'c', e2_5: 'a' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'b', e3_2: 'b', e3_3: 'c', e3_4: 'b', e3_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['my parents live in a semi-detached house'],
+                ['she rents a studio flat in the city centre', 'she rents a studio apartment in the city centre'],
+                ['there are many terraced houses in london'],
+                ['we spent the weekend in a log cabin in the mountains'],
+                ['their mansion has ten bedrooms and its own swimming pool', 'their mansion has ten bedrooms and a private swimming pool']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'b', e5_3: 'c', e5_4: 'b', e5_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = ['resident', 'rural', 'homeowner', 'tenant', 'garden'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e6_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx7() {
+            const answers = [
+                ['they dreamed of their own house with a garden not a flat', 'they dreamed of their own house with a garden not an apartment'],
+                ['the penthouse on the top floor costs incredibly much', 'the penthouse on the last floor is incredibly expensive'],
+                ['many young people cannot afford to buy their own home', 'many young people cannot afford to buy their own housing'],
+                ['mostly tower blocks are built in the city centre', 'in the city centre they mostly build tower blocks'],
+                ['their new loft has high ceilings and large windows']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e7_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex7 = correct; checked.ex7 = true;
+            const fb = document.getElementById('f7');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

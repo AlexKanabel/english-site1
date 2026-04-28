@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clauses of Result and Reason — Deep Theory</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#FDF8F3;--bg2:#F5F0E8;--text:#2D2A26;
+--accent:#3D405B;--green:#81B29A;--red:#C84B31;
+--green-bg:rgba(129,178,154,.12);--red-bg:rgba(200,75,49,.08)
+}
+body{font-family:Segoe UI,sans-serif;background:var(--bg);color:var(--text);padding:80px 20px;line-height:1.7}
+.wrap{max-width:950px;margin:auto}
+h1{font-size:36px;margin-bottom:20px}
+.sec{background:#fff;padding:30px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.sec h2{color:var(--accent);margin-bottom:16px}
+.example{background:var(--bg2);padding:12px;border-left:4px solid var(--accent);margin:12px 0}
+.gap{width:180px;padding:6px;border:2px solid #ccc;border-radius:8px;text-align:center}
+.correct{border-color:var(--green);background:var(--green-bg)}
+.wrong{border-color:var(--red);background:var(--red-bg)}
+button{margin-top:10px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<h1>Clauses of Result and Reason</h1>
+
+<div class="sec">
+<h2>1. ГОЛОВНА ІДЕЯ</h2>
+
+<p>У будь-якому складному реченні часто є дві частини:</p>
+
+<ul>
+<li><b>Reason (причина)</b> — ЧОМУ це сталося</li>
+<li><b>Result (наслідок)</b> — ЩО сталося в результаті</li>
+</ul>
+
+<div class="example">
+I stayed at home because I was tired.
+</div>
+
+<p>👉 причина: I was tired<br>
+👉 результат: I stayed at home</p>
+
+</div>
+
+<div class="sec">
+<h2>2. CLAUSES OF REASON (ПРИЧИНА)</h2>
+
+<p>👉 відповідають на питання <b>чому?</b></p>
+
+<p><b>Основні слова:</b></p>
+
+<ul>
+<li>because — тому що</li>
+<li>since — оскільки</li>
+<li>as — бо (менш формально)</li>
+</ul>
+
+<div class="example">
+I didn’t go because I was sick.
+</div>
+
+<p>👉 <b>because</b> — найпряміше пояснення</p>
+
+<p><b>since / as</b> — більше як “це очевидно”</p>
+
+<div class="example">
+Since it was late, we went home.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>3. CLAUSES OF RESULT (НАСЛІДОК)</h2>
+
+<p>👉 відповідають на питання <b>що сталося в результаті?</b></p>
+
+<p><b>Основні конструкції:</b></p>
+
+<ul>
+<li>so — тому</li>
+<li>so...that — настільки... що</li>
+<li>such...that — такий... що</li>
+</ul>
+
+<div class="example">
+I was tired, so I went home.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>4. SO vs BECAUSE (дуже важливо)</h2>
+
+<p>👉 це одна і та ж ситуація, але з різним напрямком</p>
+
+<div class="example">
+I went home because I was tired. (причина → результат)<br>
+I was tired, so I went home. (причина → результат, інша структура)
+</div>
+
+<p>👉 вони НЕ взаємозамінні в середині одного речення</p>
+
+</div>
+
+<div class="sec">
+<h2>5. SO...THAT</h2>
+
+<p><b>so + adjective + that</b></p>
+
+<div class="example">
+He was so tired that he fell asleep.
+</div>
+
+<p>👉 інтенсивність → результат</p>
+
+</div>
+
+<div class="sec">
+<h2>6. SUCH...THAT</h2>
+
+<p><b>such + noun + that</b></p>
+
+<div class="example">
+It was such a good film that I watched it twice.
+</div>
+
+<p>👉 різниця:</p>
+
+<ul>
+<li>so → прикметник</li>
+<li>such → іменник</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>7. ТИПОВІ ПОМИЛКИ</h2>
+
+<ul>
+<li>❌ because... so → ❌</li>
+<li>❌ so tired that → ок, але не “such tired”</li>
+<li>❌ such good → потрібно “such a good”</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>8. ВПРАВА</h2>
+
+1. I stayed home ___ I was sick <input id="g1" class="gap"><br><br>
+2. I was sick, ___ I stayed home <input id="g2" class="gap"><br><br>
+3. He was ___ tired that he slept <input id="g3" class="gap"><br><br>
+4. It was ___ a good day that we went out <input id="g4" class="gap"><br><br>
+5. ___ it was late, we left <input id="g5" class="gap"><br>
+
+<button onclick="check1()">Check</button>
+</div>
+
+<div class="sec">
+<h2>9. ПЕРЕКЛАД</h2>
+
+1. Я залишився вдома, бо був хворий <input id="t1" class="gap"><br><br>
+2. Я був хворий, тому залишився вдома <input id="t2" class="gap"><br><br>
+3. Він був настільки втомлений, що заснув <input id="t3" class="gap"><br><br>
+4. Це був такий гарний день, що ми вийшли <input id="t4" class="gap"><br><br>
+5. Оскільки було пізно, ми пішли <input id="t5" class="gap"><br><br>
+
+<button onclick="check2()">Check</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=['because','so','so','such','since']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1]) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+
+function check2(){
+let a=[
+'i stayed home because i was sick',
+'i was sick so i stayed home',
+'he was so tired that he slept',
+'it was such a good day that we went out',
+'since it was late we left'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behaviour — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Behaviour</h1>
+        <div class="breadcrumb">Лексика → PEOPLE & RELATIONSHIPS → Behaviour</div>
+
+        <!-- VOCABULARY -->
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">behaviour</div><div class="vocab-meaning">поведінка</div></div>
+                <div class="vocab-card"><div class="vocab-word">manner</div><div class="vocab-meaning">манера</div></div>
+                <div class="vocab-card"><div class="vocab-word">attitude</div><div class="vocab-meaning">ставлення</div></div>
+                <div class="vocab-card"><div class="vocab-word">habit</div><div class="vocab-meaning">звичка</div></div>
+                <div class="vocab-card"><div class="vocab-word">custom</div><div class="vocab-meaning">звичай, традиція</div></div>
+                <div class="vocab-card"><div class="vocab-word">manners</div><div class="vocab-meaning">манери, вихованість</div></div>
+                <div class="vocab-card"><div class="vocab-word">polite</div><div class="vocab-meaning">ввічливий</div></div>
+                <div class="vocab-card"><div class="vocab-word">impolite</div><div class="vocab-meaning">неввічливий</div></div>
+                <div class="vocab-card"><div class="vocab-word">rude</div><div class="vocab-meaning">грубий</div></div>
+                <div class="vocab-card"><div class="vocab-word">respectful</div><div class="vocab-meaning">шанобливий, поважний</div></div>
+                <div class="vocab-card"><div class="vocab-word">disrespectful</div><div class="vocab-meaning">нешанобливий</div></div>
+                <div class="vocab-card"><div class="vocab-word">well-behaved</div><div class="vocab-meaning">чемний, слухняний</div></div>
+                <div class="vocab-card"><div class="vocab-word">naughty</div><div class="vocab-meaning">неслухняний, шкідливий</div></div>
+                <div class="vocab-card"><div class="vocab-word">cheeky</div><div class="vocab-meaning">зухвалий, нахабний</div></div>
+                <div class="vocab-card"><div class="vocab-word">aggressive</div><div class="vocab-meaning">агресивний</div></div>
+                <div class="vocab-card"><div class="vocab-word">calm</div><div class="vocab-meaning">спокійний</div></div>
+                <div class="vocab-card"><div class="vocab-word">anxious</div><div class="vocab-meaning">тривожний</div></div>
+                <div class="vocab-card"><div class="vocab-word">confident</div><div class="vocab-meaning">впевнений у собі</div></div>
+                <div class="vocab-card"><div class="vocab-word">embarrassed</div><div class="vocab-meaning">збентежений</div></div>
+                <div class="vocab-card"><div class="vocab-word">proud</div><div class="vocab-meaning">гордий</div></div>
+                <div class="vocab-card"><div class="vocab-word">jealous</div><div class="vocab-meaning">ревнивий, заздрісний</div></div>
+                <div class="vocab-card"><div class="vocab-word">grateful</div><div class="vocab-meaning">вдячний</div></div>
+                <div class="vocab-card"><div class="vocab-word">apologise</div><div class="vocab-meaning">вибачатися</div></div>
+                <div class="vocab-card"><div class="vocab-word">forgive</div><div class="vocab-meaning">пробачати</div></div>
+                <div class="vocab-card"><div class="vocab-word">blame</div><div class="vocab-meaning">звинувачувати</div></div>
+                <div class="vocab-card"><div class="vocab-word">compliment</div><div class="vocab-meaning">комплімент</div></div>
+                <div class="vocab-card"><div class="vocab-word">criticise</div><div class="vocab-meaning">критикувати</div></div>
+                <div class="vocab-card"><div class="vocab-word">gossip</div><div class="vocab-meaning">плітки, пліткувати</div></div>
+                <div class="vocab-card"><div class="vocab-word">bully</div><div class="vocab-meaning">цькувати, задирати</div></div>
+                <div class="vocab-card"><div class="vocab-word">to behave</div><div class="vocab-meaning">поводитися</div></div>
+            </div>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">2</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                At school, teachers always remind us to be <input type="text" class="gap-input" id="e1_1" placeholder="1"> to each other. Unfortunately, some students are <input type="text" class="gap-input" id="e1_2" placeholder="2"> and often <input type="text" class="gap-input" id="e1_3" placeholder="3"> others for no reason. Good <input type="text" class="gap-input" id="e1_4" placeholder="4"> are very important in society. If you make a mistake, you should always <input type="text" class="gap-input" id="e1_5" placeholder="5"> .
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Matching -->
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. well-behaved</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>неслухняний</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>чемний, слухняний</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>агресивний</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>збентежений</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. grateful</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>вдячний</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>заздрісний</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>гордий</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>тривожний</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. gossip</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>плітки, пліткувати</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>критикувати</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>вибачатися</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>комплімент</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. disrespectful</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>шанобливий</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>неввічливий</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>нешанобливий</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>грубий</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. cheeky</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>зухвалий, нахабний</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>сором'язливий</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>спокійний</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>вдячний</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. If you say "thank you" when someone helps you, you are showing that you are...</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>jealous</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>grateful</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>embarrassed</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>anxious</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. A child who always listens to their parents is...</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>naughty</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>well-behaved</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>cheeky</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>aggressive</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. When you feel bad about something you did wrong, you should...</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>criticise others</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>apologise</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>gossip about it</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>blame someone else</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. A person who often hurts weaker students at school is a...</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>bully</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>compliment</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>manner</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>custom</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. If you treat older people with respect, your behaviour is...</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>disrespectful</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>impolite</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>respectful</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>rude</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Його поведінка на уроці була неввічливою.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Вона ніколи не пліткує про своїх колег.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Діти повинні вчитися бути вдячними.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Він вибачився за свою грубу поведінку.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. У нашій культурі прийнято поважати старших.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Reading -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Last week, our class had a discussion about good and bad behaviour at school. Our teacher, Mrs. Brown, said that well-behaved students always listen carefully and never interrupt others. She also mentioned that it is important to apologise when you make a mistake. One student, Tom, admitted that he sometimes bullies younger children. Mrs. Brown told him that this behaviour is unacceptable and asked him to think about how his actions affect others. Tom felt embarrassed and promised to change. By the end of the lesson, everyone agreed that being respectful and kind is the best way to behave.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. What did Mrs. Brown say about well-behaved students?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>They always interrupt others</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>They listen carefully and never interrupt</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>They never ask questions</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>They always criticise others</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What did Tom admit?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>That he is always kind</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>That he sometimes bullies younger children</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>That he never makes mistakes</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>That he is grateful to everyone</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. How did Tom feel after the conversation?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>Proud</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>Angry</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>Embarrassed</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>Confident</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What did Mrs. Brown ask Tom to do?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>To think about how his actions affect others</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>To leave the class</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>To criticise other students</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>To gossip about his classmates</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What did everyone agree on by the end of the lesson?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>That bullying is acceptable</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>That being respectful and kind is the best way to behave</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>That it is okay to be rude sometimes</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>That apologising is unnecessary</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/25</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/25</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5;
+            document.getElementById('stickyScore').textContent = total + '/25';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/25';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/5';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['polite', 'rude', 'bully', 'manners', 'apologise'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'a', e2_3: 'a', e2_4: 'c', e2_5: 'a' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'b', e3_2: 'b', e3_3: 'b', e3_4: 'a', e3_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['his behaviour in class was impolite', 'his behaviour at the lesson was impolite'],
+                ['she never gossips about her colleagues', 'she never gossips about her coworkers'],
+                ['children should learn to be grateful'],
+                ['he apologised for his rude behaviour', 'he apologized for his rude behaviour'],
+                ['in our culture it is customary to respect the elderly', 'in our culture it is a custom to respect older people']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'b', e5_3: 'c', e5_4: 'a', e5_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

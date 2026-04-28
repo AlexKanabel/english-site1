@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adjective — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #3D405B;
+            --accent-hover: #2F3247;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: sticky; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: #E07A5F; }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 36px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .theory-block { margin-bottom: 24px; }
+        .theory-block:last-child { margin-bottom: 0; }
+        .theory-block h3 {
+            font-size: 18px; font-weight: 700; margin-bottom: 10px;
+            color: var(--text);
+        }
+        .theory-block p, .theory-block li {
+            font-size: 16px; line-height: 1.7; color: var(--text);
+            margin-bottom: 8px;
+        }
+        .theory-block ul { padding-left: 22px; margin-bottom: 12px; }
+
+        .example-box {
+            background: var(--bg-warm); border-left: 4px solid var(--accent);
+            padding: 12px 16px; border-radius: 0 10px 10px 0;
+            margin: 10px 0; font-size: 15px;
+        }
+        .example-box .en { color: var(--text); font-weight: 600; }
+        .example-box .ua { color: var(--text-light); font-size: 14px; margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 160px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(61,64,91,0.04); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #5E60A3);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; height: 56px; }
+            .main { padding-top: 24px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .back-btn { padding: 10px 18px; min-height: 40px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn" target="_self">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Adjective</h1>
+        <div class="breadcrumb">Граматика → ADJECTIVE → Adjective</div>
+
+        <!-- THEORY: Explanation -->
+        <div class="section">
+            <h2><span class="num">1</span>Пояснення теми</h2>
+            <p><strong>Adjective</strong> (прикметник) — це частина мови, яка описує іменник або займенник, вказуючи на його <em>якість, кількість, порядок або приналежність</em>. Прикметники відповідають на питання <em>what kind? which one? how many?</em></p>
+            <p>У НМТ прикметники перевіряються в завданнях Use of English (вибір правильної форми, порядок прикметників, ступені порівняння), Reading (розуміння описів) та Writing (багатство лексики).</p>
+        </div>
+
+        <!-- THEORY: Rules -->
+        <div class="section">
+            <h2><span class="num">2</span>Правила та приклади використання</h2>
+
+            <div class="theory-block">
+                <h3>2.1 Розміщення прикметників (Attributive vs Predicative)</h3>
+                <p><strong>Attributive position (означальна):</strong> прикметник стоїть перед іменником.</p>
+                <p><strong>Predicative position (присудкова):</strong> прикметник стоїть після зв'язки (be, seem, look, become, feel, smell, sound, taste, appear, get, turn, grow, remain, stay).</p>
+                <div class="example-box">
+                    <div class="en">She bought an <u>expensive</u> dress. (attributive)</div>
+                    <div class="ua">Вона купила дорогу сукню.</div>
+                </div>
+                <div class="example-box">
+                    <div class="en">The dress <u>is expensive</u>. (predicative)</div>
+                    <div class="ua">Сукня дорога.</div>
+                </div>
+                <p><strong>Важливо:</strong> Деякі прикметники вживаються тільки в одній позиції:</p>
+                <ul>
+                    <li><strong>Тільки attributive:</strong> main, chief, principal, former, latter, elder, eldest, inner, outer, upper, lower, mere, sheer, utter</li>
+                    <li><strong>Тільки predicative:</strong> afraid, alive, asleep, awake, aware, ashamed, alike, alone, content, glad, ill, sorry, sure, upset, well</li>
+                </ul>
+                <div class="example-box">
+                    <div class="en">The <u>main</u> reason is clear. ✅ / The reason is <u>main</u>. ❌</div>
+                    <div class="ua">Головна причина зрозуміла.</div>
+                </div>
+                <div class="example-box">
+                    <div class="en">The baby is <u>asleep</u>. ✅ / The <u>asleep</u> baby. ❌ → The <u>sleeping</u> baby. ✅</div>
+                    <div class="ua">Дитина спить. / Спляча дитина.</div>
+                </div>
+            </div>
+
+            <div class="theory-block">
+                <h3>2.2 Порядок прикметників (Order of Adjectives)</h3>
+                <p>Коли перед іменником стоїть кілька прикметників, вони розташовуються в певному порядку:</p>
+                <table style="width:100%; margin: 12px 0; border-collapse: collapse; font-size: 15px;">
+                    <tr style="background: var(--bg-warm);">
+                        <th style="padding: 8px; text-align: left; border-bottom: 2px solid var(--accent);">Порядок</th>
+                        <th style="padding: 8px; text-align: left; border-bottom: 2px solid var(--accent);">Тип</th>
+                        <th style="padding: 8px; text-align: left; border-bottom: 2px solid var(--accent);">Приклади</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">1</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">Думка, оцінка</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">beautiful, ugly, lovely, terrible</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">2</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">Розмір</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">big, small, tiny, huge, long</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">3</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">Вік</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">old, young, new, ancient</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">4</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">Форма</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">round, square, flat, oval</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">5</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">Колір</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">red, blue, dark, pale</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">6</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">Походження</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">American, French, northern</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">7</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">Матеріал</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid rgba(45,42,38,0.08);">wooden, metal, cotton, silk</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 8px;">8</td>
+                        <td style="padding: 6px 8px;">Призначення</td>
+                        <td style="padding: 6px 8px;">swimming, sleeping, racing</td>
+                    </tr>
+                </table>
+                <div class="example-box">
+                    <div class="en">A <u>beautiful old Italian</u> car. (opinion + age + origin)</div>
+                    <div class="ua">Красива стара італійська машина.</div>
+                </div>
+                <div class="example-box">
+                    <div class="en">A <u>lovely little round red</u> bowl. (opinion + size + shape + colour)</div>
+                    <div class="ua">Мила маленька кругла червона миска.</div>
+                </div>
+            </div>
+
+            <div class="theory-block">
+                <h3>2.3 Присвійні та вказівні прикметники</h3>
+                <p><strong>Присвійні:</strong> my, your, his, her, its, our, their</p>
+                <p><strong>Вказівні:</strong> this, that, these, those</p>
+                <p><strong>Важливо:</strong> Присвійні та вказівні прикметники завжди стоять <em>перед</em> іншими прикметниками. Не вживайте артикль з присвійними прикметниками.</p>
+                <div class="example-box">
+                    <div class="en"><u>My</u> new car. ✅ / <u>The my</u> new car. ❌</div>
+                    <div class="ua">Моя нова машина.</div>
+                </div>
+                <div class="example-box">
+                    <div class="en"><u>Those</u> beautiful flowers. ✅</div>
+                    <div class="ua">Ті красиві квіти.</div>
+                </div>
+            </div>
+
+            <div class="theory-block">
+                <h3>2.4 Adjective vs Adverb після дієслів стану</h3>
+                <p>Після дієслів, що описують <em>стан</em> (be, seem, look, feel, smell, taste, sound, appear, become, get, turn, grow, remain, stay), використовують <strong>прикметник</strong>, а не прислівник — бо описують підмет, не дію.</p>
+                <div class="example-box">
+                    <div class="en">She looks <u>beautiful</u>. (не beautifully — вона гарна, не діє гарно)</div>
+                    <div class="ua">Вона виглядає чудово.</div>
+                </div>
+                <div class="example-box">
+                    <div class="en">The soup tastes <u>delicious</u>. (не deliciously)</div>
+                    <div class="ua">Суп смачний на смак.</div>
+                </div>
+                <div class="example-box">
+                    <div class="en">He acted <u>quickly</u>. (прислівник — описує дію) vs He is <u>quick</u>. (прикметник — описує стан)</div>
+                    <div class="ua">Він діяв швидко. vs Він швидкий.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- THEORY: Peculiarities -->
+        <div class="section">
+            <h2><span class="num">3</span>Особливості та типові помилки</h2>
+            <ul>
+                <li><strong>Only attributive:</strong> main, chief, principal, former, latter, elder, eldest, inner, outer, upper, lower, mere, sheer, utter. Не кажіть <em>The reason is main ❌</em>, лише <em>The main reason ✅</em>.</li>
+                <li><strong>Only predicative:</strong> afraid, alive, asleep, awake, aware, ashamed, alike, alone, content, glad, ill, sorry, sure, upset, well. Для attributive position використовуйте інші слова: <em>afraid → frightened; asleep → sleeping; alive → live/living; alone → lone/only</em>.</li>
+                <li><strong>Adjective + infinitive:</strong> Багато прикметників вимагають інфінітив після себе: <em>glad to see, sorry to hear, eager to learn, willing to help, afraid to ask, surprised to find</em>.</li>
+                <li><strong>Adjective + preposition:</strong> Фіксовані колокації: <em>good <u>at</u>, interested <u>in</u>, afraid <u>of</u>, proud <u>of</u>, similar <u>to</u>, different <u>from</u>, famous <u>for</u>, responsible <u>for</u></em>.</li>
+                <li><strong>Present/Past Participles як прикметники:</strong> <em>boring</em> (нудний, про річ) vs <em>bored</em> (знуджений, про людину); <em>exciting</em> vs <em>excited</em>; <em>frightening</em> vs <em>frightened</em>.</li>
+                <li><strong>Прикметники без іменників:</strong> <em>the rich, the poor, the elderly, the disabled, the unemployed</em> — позначають групи людей.</li>
+                <li><strong>Compound adjectives:</strong> <em>a ten-year-old boy, a well-known actor, a badly-paid job, a last-minute decision</em>. Після числа йде іменник в однині!</li>
+                <li><strong>Enough:</strong> Стоїть <em>після</em> прикметника: <em>good <u>enough</u>, old <u>enough</u></em>. Але <em><u>enough</u> money</em> (перед іменником).</li>
+            </ul>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                She bought a <input type="text" class="gap-input" id="e1_1" placeholder="1"> (beautiful / Italian / old) car. The baby is <input type="text" class="gap-input" id="e1_2" placeholder="2"> (sleep). I am <input type="text" class="gap-input" id="e1_3" placeholder="3"> (good / at / mathematics). The <input type="text" class="gap-input" id="e1_4" placeholder="4"> (rich) should help the poor. He gave me a <input type="text" class="gap-input" id="e1_5" placeholder="5"> (ten-years-old / ten-year-old) advice.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: оберіть правильну форму</h2>
+
+            <div class="exercise-item">
+                <div class="question">1. The reason _____ is clear to everyone.</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>main</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>is main</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>is mainly</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>mainly</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. She looks _____ in that dress.</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>beautifully</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>beautiful</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>beauty</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>more beautiful</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. A _____ bowl sat on the table.</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>round red lovely little</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>lovely little round red</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>little lovely red round</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>red round little lovely</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. I was _____ to hear the news.</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>surprising</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>surprised</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>surprise</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>surprisingly</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. He is not old _____ to drive.</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>enough old</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>old enough</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>too old</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>so old</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice context -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: оберіть правильну відповідь у контексті</h2>
+
+            <div class="exercise-item">
+                <div class="question">1. The _____ baby slept peacefully.</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>asleep</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>sleeping</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>sleepy</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>sleep</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. I am _____ in learning foreign languages.</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>interesting</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>interested</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>interest</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>interests</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. _____ should be protected by the government.</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>The poors</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>The poor</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>Poor people</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>Both b and c</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. She felt _____ after watching the horror film.</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>frightening</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>frightened</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>frighten</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>fright</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. _____ new car broke down yesterday.</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>Their</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>The they</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>Their's</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>Them</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: перекладіть речення</h2>
+
+            <div class="exercise-item">
+                <div class="question">1. Вона виглядає чудово сьогодні.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Це дуже цікава книга.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Я пишаюся своїми досягненнями.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Він занадто молодий, щоб їздити на машині.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Бідні потребують нашої допомоги.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Error correction -->
+        <div class="section">
+            <h2><span class="num">8</span>Вправа: виправте помилки або оберіть правильний варіант</h2>
+
+            <div class="exercise-item">
+                <div class="question">1. The asleep baby was lying in the crib.</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>The asleep baby</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>The sleeping baby</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>The baby asleep</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>Both b and c</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. She speaks English very good.</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>very good</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>very well</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>very goodly</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>good very</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. He is a seven-years-old boy.</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>seven-years-old</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>seven-year-old</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>seven years old</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>Both b and c</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. I am very interesting in history.</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>very interesting</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>very interested</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>very interest</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>very interestingly</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. The reason is main why we failed.</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>The reason is main</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>The main reason is</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>The reason mainly is</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>Mainly the reason is</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- EXERCISE 6: Order of Adjectives -->
+        <div class="section">
+            <h2><span class="num">9</span>Вправа: порядок прикметників</h2>
+            <p style="margin-bottom: 16px; color: var(--text-light);">Розташуйте прикметники в правильному порядку.</p>
+
+            <div class="exercise-item">
+                <div class="question">1. car / a / Italian / sports / red / fast</div>
+                <div class="exercise-text" style="margin-top: 8px;">
+                    <input type="text" class="gap-input" id="e6_1" placeholder="Ваша відповідь" style="width: 280px;">
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. wooden / old / table / a / round / beautiful</div>
+                <div class="exercise-text" style="margin-top: 8px;">
+                    <input type="text" class="gap-input" id="e6_2" placeholder="Ваша відповідь" style="width: 280px;">
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. silk / evening / blue / a / long / dress</div>
+                <div class="exercise-text" style="margin-top: 8px;">
+                    <input type="text" class="gap-input" id="e6_3" placeholder="Ваша відповідь" style="width: 280px;">
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. mountain / small / Scottish / village / ancient / a</div>
+                <div class="exercise-text" style="margin-top: 8px;">
+                    <input type="text" class="gap-input" id="e6_4" placeholder="Ваша відповідь" style="width: 280px;">
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. metal / box / black / a / small / square</div>
+                <div class="exercise-text" style="margin-top: 8px;">
+                    <input type="text" class="gap-input" id="e6_5" placeholder="Ваша відповідь" style="width: 280px;">
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/30</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір форми</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Контекст</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Виправлення</div><div class="value" id="scoreEx5">0/5</div></div>
+                <div class="summary-box"><div class="label">Порядок</div><div class="value" id="scoreEx6">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/30</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6;
+            document.getElementById('stickyScore').textContent = total + '/30';
+            document.getElementById('stickyResult').classList.add('visible');
+
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/30';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/5';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('scoreEx6').textContent = scores.ex6 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['beautiful old italian', 'sleeping', 'good at mathematics', 'rich', 'ten-year-old'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;']/g, '');
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'a', e2_2: 'b', e2_3: 'b', e2_4: 'b', e2_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'b', e3_2: 'b', e3_3: 'd', e3_4: 'b', e3_5: 'a' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['she looks wonderful today', 'she looks great today', 'she looks amazing today', 'she looks fantastic today'],
+                ['this is a very interesting book', 'it is a very interesting book', 'this is very interesting book'],
+                ['i am proud of my achievements', 'im proud of my achievements'],
+                ['he is too young to drive', 'he is not old enough to drive'],
+                ['the poor need our help', 'poor people need our help', 'the poor people need our help']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;']/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;']/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'd', e5_2: 'b', e5_3: 'd', e5_4: 'b', e5_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = [
+                ['a fast red italian sports car'],
+                ['a beautiful old round wooden table'],
+                ['a long blue silk evening dress'],
+                ['a beautiful small ancient scottish mountain village'],
+                ['a small square black metal box']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e6_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;']/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;']/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте порядок прикметників.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

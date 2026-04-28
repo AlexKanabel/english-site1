@@ -1,0 +1,670 @@
+ Ось повний файл `travelling.html`. Скопіюй і збережи.
+
+```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travelling — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Travelling</h1>
+        <div class="breadcrumb">Лексика → TRAVELLING → Travelling</div>
+
+        <!-- VOCABULARY -->
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">travel</div><div class="vocab-meaning">подорожувати</div></div>
+                <div class="vocab-card"><div class="vocab-word">trip</div><div class="vocab-meaning">поїздка, подорож</div></div>
+                <div class="vocab-card"><div class="vocab-word">journey</div><div class="vocab-meaning">подорож (зазвичай довга)</div></div>
+                <div class="vocab-card"><div class="vocab-word">voyage</div><div class="vocab-meaning">морська подорож</div></div>
+                <div class="vocab-card"><div class="vocab-word">excursion</div><div class="vocab-meaning">екскурсія</div></div>
+                <div class="vocab-card"><div class="vocab-word">tour</div><div class="vocab-meaning">тур, огляд</div></div>
+                <div class="vocab-card"><div class="vocab-word">cruise</div><div class="vocab-meaning">круїз</div></div>
+                <div class="vocab-card"><div class="vocab-word">hike</div><div class="vocab-meaning">похід, трекінг</div></div>
+                <div class="vocab-card"><div class="vocab-word">backpacking</div><div class="vocab-meaning">подорож з рюкзаком</div></div>
+                <div class="vocab-card"><div class="vocab-word">destination</div><div class="vocab-meaning">пункт призначення</div></div>
+                <div class="vocab-card"><div class="vocab-word">route</div><div class="vocab-meaning">маршрут</div></div>
+                <div class="vocab-card"><div class="vocab-word">itinerary</div><div class="vocab-meaning">маршрут, план подорожі</div></div>
+                <div class="vocab-card"><div class="vocab-word">departure</div><div class="vocab-meaning">відправлення</div></div>
+                <div class="vocab-card"><div class="vocab-word">arrival</div><div class="vocab-meaning">прибуття</div></div>
+                <div class="vocab-card"><div class="vocab-word">delay</div><div class="vocab-meaning">затримка</div></div>
+                <div class="vocab-card"><div class="vocab-word">cancellation</div><div class="vocab-meaning">скасування</div></div>
+                <div class="vocab-card"><div class="vocab-word">connection</div><div class="vocab-meaning">пересадка, сполучення</div></div>
+                <div class="vocab-card"><div class="vocab-word">layover</div><div class="vocab-meaning">тривала пересадка</div></div>
+                <div class="vocab-card"><div class="vocab-word">passenger</div><div class="vocab-meaning">пасажир</div></div>
+                <div class="vocab-card"><div class="vocab-word">traveller</div><div class="vocab-meaning">мандрівник</div></div>
+                <div class="vocab-card"><div class="vocab-word">tourist</div><div class="vocab-meaning">турист</div></div>
+                <div class="vocab-card"><div class="vocab-word">tour guide</div><div class="vocab-meaning">екскурсовод</div></div>
+                <div class="vocab-card"><div class="vocab-word">travel agent</div><div class="vocab-meaning">турагент</div></div>
+                <div class="vocab-card"><div class="vocab-word">booking</div><div class="vocab-meaning">бронювання</div></div>
+                <div class="vocab-card"><div class="vocab-word">reservation</div><div class="vocab-meaning">резервація</div></div>
+                <div class="vocab-card"><div class="vocab-word">ticket</div><div class="vocab-meaning">квиток</div></div>
+                <div class="vocab-card"><div class="vocab-word">boarding pass</div><div class="vocab-meaning">посадковий талон</div></div>
+                <div class="vocab-card"><div class="vocab-word">passport</div><div class="vocab-meaning">паспорт</div></div>
+                <div class="vocab-card"><div class="vocab-word">visa</div><div class="vocab-meaning">віза</div></div>
+                <div class="vocab-card"><div class="vocab-word">customs</div><div class="vocab-meaning">митниця</div></div>
+                <div class="vocab-card"><div class="vocab-word">immigration</div><div class="vocab-meaning">імміграційна служба</div></div>
+                <div class="vocab-card"><div class="vocab-word">security check</div><div class="vocab-meaning">перевірка безпеки</div></div>
+                <div class="vocab-card"><div class="vocab-word">baggage / luggage</div><div class="vocab-meaning">багаж</div></div>
+                <div class="vocab-card"><div class="vocab-word">carry-on</div><div class="vocab-meaning">ручна поклажа</div></div>
+                <div class="vocab-card"><div class="vocab-word">suitcase</div><div class="vocab-meaning">валіза</div></div>
+                <div class="vocab-card"><div class="vocab-word">backpack</div><div class="vocab-meaning">рюкзак</div></div>
+                <div class="vocab-card"><div class="vocab-word">check-in</div><div class="vocab-meaning">реєстрація</div></div>
+                <div class="vocab-card"><div class="vocab-word">check-out</div><div class="vocab-meaning">виїзд (з готелю)</div></div>
+                <div class="vocab-card"><div class="vocab-word">reception</div><div class="vocab-meaning">реєстратура</div></div>
+                <div class="vocab-card"><div class="vocab-word">receptionist</div><div class="vocab-meaning">адміністратор</div></div>
+                <div class="vocab-card"><div class="vocab-word">accommodation</div><div class="vocab-meaning">проживання</div></div>
+                <div class="vocab-card"><div class="vocab-word">hotel</div><div class="vocab-meaning">готель</div></div>
+                <div class="vocab-card"><div class="vocab-word">hostel</div><div class="vocab-meaning">хостел</div></div>
+                <div class="vocab-card"><div class="vocab-word">motel</div><div class="vocab-meaning">мотель</div></div>
+                <div class="vocab-card"><div class="vocab-word">guesthouse</div><div class="vocab-meaning">гостьовий будинок</div></div>
+                <div class="vocab-card"><div class="vocab-word">resort</div><div class="vocab-meaning">курорт</div></div>
+                <div class="vocab-card"><div class="vocab-word">campsite</div><div class="vocab-meaning">кемпінг</div></div>
+                <div class="vocab-card"><div class="vocab-word">tent</div><div class="vocab-meaning">намет</div></div>
+                <div class="vocab-card"><div class="vocab-word">cabin</div><div class="vocab-meaning">будиночок, каюта</div></div>
+                <div class="vocab-card"><div class="vocab-word">suite</div><div class="vocab-meaning">люкс</div></div>
+                <div class="vocab-card"><div class="vocab-word">single room</div><div class="vocab-meaning">одномісний номер</div></div>
+                <div class="vocab-card"><div class="vocab-word">double room</div><div class="vocab-meaning">двомісний номер</div></div>
+                <div class="vocab-card"><div class="vocab-word">key card</div><div class="vocab-meaning">ключ-картка</div></div>
+                <div class="vocab-card"><div class="vocab-word">all-inclusive</div><div class="vocab-meaning">все включено</div></div>
+                <div class="vocab-card"><div class="vocab-word">half board</div><div class="vocab-meaning">напівпансіон</div></div>
+                <div class="vocab-card"><div class="vocab-word">full board</div><div class="vocab-meaning">повний пансіон</div></div>
+                <div class="vocab-card"><div class="vocab-word">buffet</div><div class="vocab-meaning">шведський стіл</div></div>
+                <div class="vocab-card"><div class="vocab-word">airport</div><div class="vocab-meaning">аеропорт</div></div>
+                <div class="vocab-card"><div class="vocab-word">terminal</div><div class="vocab-meaning">термінал</div></div>
+                <div class="vocab-card"><div class="vocab-word">gate</div><div class="vocab-meaning">вихід на посадку</div></div>
+                <div class="vocab-card"><div class="vocab-word">runway</div><div class="vocab-meaning">злітно-посадкова смуга</div></div>
+                <div class="vocab-card"><div class="vocab-word">takeoff</div><div class="vocab-meaning">зліт</div></div>
+                <div class="vocab-card"><div class="vocab-word">landing</div><div class="vocab-meaning">посадка</div></div>
+                <div class="vocab-card"><div class="vocab-word">turbulence</div><div class="vocab-meaning">турбулентність</div></div>
+                <div class="vocab-card"><div class="vocab-word">seat belt</div><div class="vocab-meaning">пасок безпеки</div></div>
+                <div class="vocab-card"><div class="vocab-word">aisle seat</div><div class="vocab-meaning">місце біля проходу</div></div>
+                <div class="vocab-card"><div class="vocab-word">window seat</div><div class="vocab-meaning">місце біля вікна</div></div>
+                <div class="vocab-card"><div class="vocab-word">train station</div><div class="vocab-meaning">вокзал</div></div>
+                <div class="vocab-card"><div class="vocab-word">platform</div><div class="vocab-meaning">платформа</div></div>
+                <div class="vocab-card"><div class="vocab-word">carriage</div><div class="vocab-meaning">вагон</div></div>
+                <div class="vocab-card"><div class="vocab-word">compartment</div><div class="vocab-meaning">купе</div></div>
+                <div class="vocab-card"><div class="vocab-word">bus station</div><div class="vocab-meaning">автовокзал</div></div>
+                <div class="vocab-card"><div class="vocab-word">coach</div><div class="vocab-meaning">автобус (міжміський)</div></div>
+                <div class="vocab-card"><div class="vocab-word">ferry</div><div class="vocab-meaning">пором</div></div>
+                <div class="vocab-card"><div class="vocab-word">harbour</div><div class="vocab-meaning">порт, гавань</div></div>
+                <div class="vocab-card"><div class="vocab-word">vehicle</div><div class="vocab-meaning">транспортний засіб</div></div>
+                <div class="vocab-card"><div class="vocab-word">hire / rent</div><div class="vocab-meaning">орендувати</div></div>
+                <div class="vocab-card"><div class="vocab-word">car rental</div><div class="vocab-meaning">прокат автомобілів</div></div>
+                <div class="vocab-card"><div class="vocab-word">map</div><div class="vocab-meaning">карта</div></div>
+                <div class="vocab-card"><div class="vocab-word">navigator / GPS</div><div class="vocab-meaning">навігатор</div></div>
+                <div class="vocab-card"><div class="vocab-word">souvenir</div><div class="vocab-meaning">сувенір</div></div>
+                <div class="vocab-card"><div class="vocab-word">guidebook</div><div class="vocab-meaning">путівник</div></div>
+                <div class="vocab-card"><div class="vocab-word">brochure</div><div class="vocab-meaning">брошура</div></div>
+                <div class="vocab-card"><div class="vocab-word">landmark</div><div class="vocab-meaning">визначна пам'ятка</div></div>
+                <div class="vocab-card"><div class="vocab-word">attraction</div><div class="vocab-meaning">атракція, пам'ятка</div></div>
+                <div class="vocab-card"><div class="vocab-word">sightseeing</div><div class="vocab-meaning">огляд визначних місць</div></div>
+                <div class="vocab-card"><div class="vocab-word">excursion</div><div class="vocab-meaning">екскурсія</div></div>
+                <div class="vocab-card"><div class="vocab-word">adventure</div><div class="vocab-meaning">пригода</div></div>
+                <div class="vocab-card"><div class="vocab-word">explore</div><div class="vocab-meaning">досліджувати</div></div>
+                <div class="vocab-card"><div class="vocab-word">wander</div><div class="vocab-meaning">блукати</div></div>
+                <div class="vocab-card"><div class="vocab-word">get lost</div><div class="vocab-meaning">заблукати</div></div>
+                <div class="vocab-card"><div class="vocab-word">currency</div><div class="vocab-meaning">валюта</div></div>
+                <div class="vocab-card"><div class="vocab-word">exchange rate</div><div class="vocab-meaning">обмінний курс</div></div>
+                <div class="vocab-card"><div class="vocab-word">insurance</div><div class="vocab-meaning">страховка</div></div>
+                <div class="vocab-card"><div class="vocab-word">jet lag</div><div class="vocab-meaning">втома від перельоту</div></div>
+                <div class="vocab-card"><div class="vocab-word">homesick</div><div class="vocab-meaning">той, що сумує за домом</div></div>
+                <div class="vocab-card"><div class="vocab-word">memorable</div><div class="vocab-meaning">незабутній</div></div>
+                <div class="vocab-card"><div class="vocab-word">breathtaking</div><div class="vocab-meaning">захоплюючий дух</div></div>
+                <div class="vocab-card"><div class="vocab-word">picturesque</div><div class="vocab-meaning">мальовничий</div></div>
+                <div class="vocab-card"><div class="vocab-word">crowded</div><div class="vocab-meaning">переповнений</div></div>
+                <div class="vocab-card"><div class="vocab-word">remote</div><div class="vocab-meaning">віддалений</div></div>
+                <div class="vocab-card"><div class="vocab-word">exotic</div><div class="vocab-meaning">екзотичний</div></div>
+            </div>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">2</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                We arrived at the <input type="text" class="gap-input" id="e1_1" placeholder="1"> three hours before our <input type="text" class="gap-input" id="e1_2" placeholder="2"> . After the <input type="text" class="gap-input" id="e1_3" placeholder="3"> and security check, we waited at the <input type="text" class="gap-input" id="e1_4" placeholder="4"> . Unfortunately, our flight had a two-hour <input type="text" class="gap-input" id="e1_5" placeholder="5"> because of bad weather.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Matching -->
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. itinerary</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>паспорт</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>маршрут, план подорожі</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>квиток</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>багаж</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. layover</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>відправлення</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>тривала пересадка</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>прибуття</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>скасування</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. jet lag</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>страх перед літаком</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>втома від перельоту</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>затримка рейсу</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>посадка на літак</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. all-inclusive</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>все включено</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>тільки сніданок</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>без харчування</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>напівпансіон</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. picturesque</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>небезпечний</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>віддалений</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>мальовничий</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>переповнений</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. A document that allows you to enter a foreign country is a...</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>passport</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>ticket</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>visa</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>boarding pass</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. When you change from one flight to another at an airport, it is called a...</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>delay</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>connection</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>cancellation</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>departure</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. A cheap place to stay, usually with shared rooms, is called a...</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>hotel</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>resort</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>hostel</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>motel</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. The feeling of sadness because you miss your home is called being...</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>jet-lagged</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>homesick</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>tired</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>lost</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Travelling with only a backpack, usually on a low budget, is called...</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>cruising</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>hiking</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>backpacking</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>touring</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Ми забронювали двомісний номер у готелі з видом на море.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Наш рейс затримали через сильний туман.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Туристи відправилися на екскурсію до стародавнього замку.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Після довгого перельоту я відчував сильну втому.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Це мальовниче село приваблює тисячі мандрівників щороку.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Reading -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Last summer, my family and I decided to go backpacking through Europe. We started our journey in Paris, where we stayed in a small hostel near the city centre. The accommodation was basic but clean, and we met many interesting travellers from all over the world. From Paris, we took a train to Amsterdam, enjoying the picturesque countryside along the way. In Amsterdam, we rented bicycles and explored the city like locals. Unfortunately, I got lost on the second day and had to use my phone's GPS to find my way back to the hostel. After three days, we flew to Rome with a short layover in Munich. The jet lag was terrible, but the breathtaking views of ancient landmarks made up for it. We didn't book any hotels in advance for the last week — we just wandered from town to town, which made the trip even more memorable and adventurous.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. Where did they stay in Paris?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>In a luxury hotel</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>In a small hostel</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>In a resort</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>In a guesthouse</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. How did they travel from Paris to Amsterdam?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>By plane</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>By bus</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>By train</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>By car</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What happened to the narrator in Amsterdam?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>They missed their flight</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>They got lost</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>They lost their passport</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>They got sick</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Where did they have a layover on the way to Rome?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>Paris</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>Amsterdam</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>Munich</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>Berlin</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. How did they organise the last week of the trip?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>They booked hotels in advance</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>They followed a strict itinerary</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>They wandered from town to town</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>They stayed in one place</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/25</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/25</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5;
+            document.getElementById('stickyScore').textContent = total + '/25';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/25';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/5';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['airport', 'departure', 'check-in', 'gate', 'delay'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'b', e2_3: 'b', e2_4: 'a', e2_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'c', e3_2: 'b', e3_3: 'c', e3_4: 'b', e3_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['we booked a double room in a hotel with a sea view', 'we have booked a double room in a hotel with a sea view'],
+                ['our flight was delayed due to thick fog', 'our flight was delayed because of thick fog'],
+                ['the tourists went on an excursion to the ancient castle', 'tourists went on an excursion to the ancient castle'],
+                ['after a long flight i felt severe jet lag', 'after a long flight i experienced severe jet lag'],
+                ['this picturesque village attracts thousands of travellers every year', 'this picturesque village attracts thousands of tourists every year']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'c', e5_3: 'b', e5_4: 'c', e5_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+    </script>
+</body>
+</html>
+```

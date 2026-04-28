@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capital Letter Rules — Deep Theory</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#FDF8F3;--bg2:#F5F0E8;--text:#2D2A26;
+--accent:#3D405B;--green:#81B29A;--red:#C84B31;
+--green-bg:rgba(129,178,154,.12);--red-bg:rgba(200,75,49,.08)
+}
+body{font-family:Segoe UI,sans-serif;background:var(--bg);color:var(--text);padding:80px 20px;line-height:1.7}
+.wrap{max-width:1000px;margin:auto}
+h1{font-size:36px;margin-bottom:20px}
+.sec{background:#fff;padding:30px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.sec h2{color:var(--accent);margin-bottom:16px}
+.example{background:var(--bg2);padding:12px;border-left:4px solid var(--accent);margin:12px 0}
+.gap{width:240px;padding:6px;border:2px solid #ccc;border-radius:8px;text-align:center}
+.correct{border-color:var(--green);background:var(--green-bg)}
+.wrong{border-color:var(--red);background:var(--red-bg)}
+button{margin-top:10px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<h1>Capital Letter Rules (Великі літери)</h1>
+
+<div class="sec">
+<h2>1. ГОЛОВНА ІДЕЯ</h2>
+
+<p>Великі літери в англійській — це не просто “початок речення”.</p>
+
+<p>👉 це система, яка показує:</p>
+
+<ul>
+<li>що є <b>унікальним</b></li>
+<li>що є <b>власною назвою</b></li>
+<li>що є <b>окремою ідеєю</b></li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>2. ПОЧАТОК РЕЧЕННЯ</h2>
+
+<p>👉 завжди велика літера</p>
+
+<div class="example">
+She is happy.<br>
+This is my house.
+</div>
+
+</div>
+
+<div class="sec">
+<h2>3. I (особливе правило)</h2>
+
+<p>👉 займенник “I” завжди великий</p>
+
+<div class="example">
+I am tired.<br>
+She and I are friends.
+</div>
+
+<p>❌ i → ❌</p>
+
+</div>
+
+<div class="sec">
+<h2>4. ІМЕНА ТА НАЗВИ</h2>
+
+<p>👉 люди, міста, країни</p>
+
+<div class="example">
+John, London, Ukraine
+</div>
+
+<p>👉 організації, бренди</p>
+
+<div class="example">
+Google, Microsoft
+</div>
+
+</div>
+
+<div class="sec">
+<h2>5. ДНІ ТА МІСЯЦІ</h2>
+
+<div class="example">
+Monday, Friday<br>
+January, August
+</div>
+
+<p>❌ monday → ❌</p>
+
+</div>
+
+<div class="sec">
+<h2>6. МОВИ ТА НАЦІОНАЛЬНОСТІ</h2>
+
+<div class="example">
+English, Ukrainian, American
+</div>
+
+</div>
+
+<div class="sec">
+<h2>7. НАЗВИ ТВОРІВ</h2>
+
+<p>👉 книги, фільми</p>
+
+<div class="example">
+Harry Potter<br>
+The Lord of the Rings
+</div>
+
+<p>👉 великі всі важливі слова</p>
+
+</div>
+
+<div class="sec">
+<h2>8. ТИТУЛИ</h2>
+
+<div class="example">
+President Biden<br>
+Doctor Smith
+</div>
+
+<p>👉 але:</p>
+
+<div class="example">
+the president (загально)
+</div>
+
+</div>
+
+<div class="sec">
+<h2>9. НЕ ПОТРІБНО ВЕЛИКИХ ЛІТЕР</h2>
+
+<ul>
+<li>загальні слова: dog, city</li>
+<li>предмети: table, phone</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>10. ТИПОВІ ПОМИЛКИ</h2>
+
+<ul>
+<li>❌ i → ❌</li>
+<li>❌ monday → ❌</li>
+<li>❌ english → ❌</li>
+<li>❌ over-capitalization</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>11. ВПРАВА</h2>
+
+1. ___ am happy <input id="g1" class="gap"><br><br>
+2. I live in ___ <input id="g2" class="gap"><br><br>
+3. ___ is my friend John <input id="g3" class="gap"><br><br>
+4. We speak ___ <input id="g4" class="gap"><br><br>
+5. ___ is a good day (Monday) <input id="g5" class="gap"><br>
+
+<button onclick="check1()">Check</button>
+</div>
+
+<div class="sec">
+<h2>12. ПЕРЕКЛАД</h2>
+
+1. Я щасливий <input id="t1" class="gap"><br><br>
+2. Я живу в Україні <input id="t2" class="gap"><br><br>
+3. Це мій друг Джон <input id="t3" class="gap"><br><br>
+4. Ми говоримо англійською <input id="t4" class="gap"><br><br>
+5. Понеділок — хороший день <input id="t5" class="gap"><br><br>
+
+<button onclick="check2()">Check</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=['i','ukraine','this','english','monday']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1]) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+
+function check2(){
+let a=[
+'i am happy',
+'i live in ukraine',
+'this is my friend john',
+'we speak english',
+'monday is a good day'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+</script>
+
+</body>
+</html>

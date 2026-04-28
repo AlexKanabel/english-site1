@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg: #FDF8F3; --bg-warm: #F5F0E8; --text: #2D2A26; --text-light: #6B6560; --accent: #3D405B; --green: #81B29A; --green-bg: rgba(129,178,154,0.12); --red: #C84B31; --red-bg: rgba(200,75,49,0.08); --card: #FFFFFF; --shadow: rgba(45,42,38,0.06); --radius: 16px; --radius-sm: 10px; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 100px; }
+        .header { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: rgba(253,248,243,0.95); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+        .logo { font-size: 20px; font-weight: 700; }
+        .logo span { color: #E07A5F; }
+        .main { padding-top: 100px; max-width: 800px; margin: auto; padding: 0 20px; }
+        h1 { font-size: 34px; margin-bottom: 10px; }
+        .section { background: var(--card); border-radius: var(--radius); padding: 28px; margin-bottom: 20px; box-shadow: 0 4px 24px var(--shadow); }
+        .section h2 { margin-bottom: 15px; color: var(--accent); }
+        .example { background: var(--bg-warm); padding: 12px; border-left: 4px solid var(--accent); margin: 10px 0; }
+        .gap-input { width: 150px; padding: 6px; border: 2px solid #ccc; border-radius: 8px; text-align: center; }
+        .correct { border-color: var(--green); background: var(--green-bg); }
+        .wrong { border-color: var(--red); background: var(--red-bg); }
+        .check-btn { margin-top: 10px; padding: 10px 24px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">English<span>NMT</span></div>
+</div>
+
+<div class="main">
+<h1>Number (Singular & Plural)</h1>
+
+<div class="section">
+<h2>1. Пояснення теми</h2>
+<p><b>Number</b> — це граматична категорія, яка показує кількість: <b>однина (singular)</b> або <b>множина (plural)</b>.</p>
+
+<div class="example">
+one book — two books
+</div>
+</div>
+
+<div class="section">
+<h2>2. Правила утворення множини</h2>
+
+<p><b>1. +s</b></p>
+<div class="example">book → books</div>
+
+<p><b>2. +es</b> (s, sh, ch, x, o)</p>
+<div class="example">box → boxes</div>
+
+<p><b>3. y → ies</b></p>
+<div class="example">city → cities</div>
+
+<p><b>4. f → ves</b></p>
+<div class="example">leaf → leaves</div>
+
+<p><b>5. irregular</b></p>
+<div class="example">
+man → men<br>
+child → children<br>
+mouse → mice
+</div>
+
+<p><b>6. незлічувані</b></p>
+<div class="example">
+water, money, information (без множини)
+</div>
+</div>
+
+<div class="section">
+<h2>3. Типові помилки</h2>
+<ul>
+<li>❌ informations → ✅ information</li>
+<li>❌ childs → ✅ children</li>
+<li>❌ mouses → ✅ mice</li>
+<li>❌ two water → ✅ two bottles of water</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>4. Вправа (множина)</h2>
+
+1. book → <input id="g1" class="gap-input"><br><br>
+2. box → <input id="g2" class="gap-input"><br><br>
+3. city → <input id="g3" class="gap-input"><br><br>
+4. leaf → <input id="g4" class="gap-input"><br><br>
+5. child → <input id="g5" class="gap-input"><br>
+
+<button class="check-btn" onclick="check1()">Перевірити</button>
+</div>
+
+<div class="section">
+<h2>5. Вибір</h2>
+
+1. two ___<br>
+<input type="radio" name="q1" value="a"> child<br>
+<input type="radio" name="q1" value="b"> children<br><br>
+
+2. many ___<br>
+<input type="radio" name="q2" value="a"> book<br>
+<input type="radio" name="q2" value="b"> books<br><br>
+
+3. a lot of ___<br>
+<input type="radio" name="q3" value="a"> information<br>
+<input type="radio" name="q3" value="b"> informations<br><br>
+
+4. three ___<br>
+<input type="radio" name="q4" value="a"> mouse<br>
+<input type="radio" name="q4" value="b"> mice<br><br>
+
+5. two ___ of water<br>
+<input type="radio" name="q5" value="a"> bottle<br>
+<input type="radio" name="q5" value="b"> bottles<br><br>
+
+<button class="check-btn" onclick="check2()">Перевірити</button>
+</div>
+
+<div class="section">
+<h2>6. Виправ помилки</h2>
+
+1. two childs → <input id="e1" class="gap-input"><br><br>
+2. many book → <input id="e2" class="gap-input"><br><br>
+3. informations → <input id="e3" class="gap-input"><br><br>
+4. three mouses → <input id="e4" class="gap-input"><br><br>
+5. two water → <input id="e5" class="gap-input"><br>
+
+<button class="check-btn" onclick="check3()">Перевірити</button>
+</div>
+
+<div class="section">
+<h2>7. Переклад</h2>
+
+1. дві книги <input id="t1" class="gap-input"><br><br>
+2. багато інформації <input id="t2" class="gap-input"><br><br>
+3. три миші <input id="t3" class="gap-input"><br><br>
+4. дві пляшки води <input id="t4" class="gap-input"><br><br>
+5. багато дітей <input id="t5" class="gap-input"><br><br>
+
+<button class="check-btn" onclick="check4()">Перевірити</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=['books','boxes','cities','leaves','children']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1]) el.className='gap-input correct'
+else el.className='gap-input wrong'
+}
+}
+
+function check2(){
+let a=['b','b','a','b','b']
+for(let i=1;i<=5;i++){
+let sel=document.querySelector('input[name=q'+i+']:checked')
+if(!sel) continue
+if(sel.value===a[i-1]) sel.parentElement.style.color='green'
+else sel.parentElement.style.color='red'
+}
+}
+
+function check3(){
+let a=[
+'two children',
+'many books',
+'information',
+'three mice',
+'two bottles of water'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('e'+i)
+if(a.includes(norm(el.value))) el.className='gap-input correct'
+else el.className='gap-input wrong'
+}
+}
+
+function check4(){
+let a=[
+'two books',
+'a lot of information',
+'three mice',
+'two bottles of water',
+'many children'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap-input correct'
+else el.className='gap-input wrong'
+}
+}
+</script>
+
+</body>
+</html>

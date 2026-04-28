@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .rule-box {
+            background: var(--bg-warm); padding: 18px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 16px;
+            border-left: 4px solid var(--accent);
+        }
+        .rule-box h4 {
+            font-size: 16px; font-weight: 700; margin-bottom: 8px;
+            color: var(--text);
+        }
+        .rule-box p {
+            font-size: 15px; color: var(--text-light); line-height: 1.7;
+        }
+        .rule-box ul {
+            margin-top: 8px; padding-left: 20px;
+        }
+        .rule-box li {
+            font-size: 15px; color: var(--text-light); margin-bottom: 6px;
+        }
+        .rule-box .example {
+            font-style: italic; color: var(--accent);
+            margin-top: 8px; font-size: 15px;
+        }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Sport</h1>
+        <div class="breadcrumb">Лексика → LEISURE & HOBBIES → Sport</div>
+
+        <!-- VOCABULARY -->
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">sport</div><div class="vocab-meaning">спорт</div></div>
+                <div class="vocab-card"><div class="vocab-word">athletics</div><div class="vocab-meaning">легка атлетика</div></div>
+                <div class="vocab-card"><div class="vocab-word">gymnastics</div><div class="vocab-meaning">гімнастика</div></div>
+                <div class="vocab-card"><div class="vocab-word">swimming</div><div class="vocab-meaning">плавання</div></div>
+                <div class="vocab-card"><div class="vocab-word">diving</div><div class="vocab-meaning">стрибки у воду</div></div>
+                <div class="vocab-card"><div class="vocab-word">rowing</div><div class="vocab-meaning">веслування</div></div>
+                <div class="vocab-card"><div class="vocab-word">sailing</div><div class="vocab-meaning">вітрильний спорт</div></div>
+                <div class="vocab-card"><div class="vocab-word">surfing</div><div class="vocab-meaning">серфінг</div></div>
+                <div class="vocab-card"><div class="vocab-word">skating</div><div class="vocab-meaning">катання на ковзанах</div></div>
+                <div class="vocab-card"><div class="vocab-word">skiing</div><div class="vocab-meaning">катання на лижах</div></div>
+                <div class="vocab-card"><div class="vocab-word">snowboarding</div><div class="vocab-meaning">сноубординг</div></div>
+                <div class="vocab-card"><div class="vocab-word">ice hockey</div><div class="vocab-meaning">хокей</div></div>
+                <div class="vocab-card"><div class="vocab-word">figure skating</div><div class="vocab-meaning">фігурне катання</div></div>
+                <div class="vocab-card"><div class="vocab-word">cycling</div><div class="vocab-meaning">велоспорт</div></div>
+                <div class="vocab-card"><div class="vocab-word">skateboarding</div><div class="vocab-meaning">скейтбординг</div></div>
+                <div class="vocab-card"><div class="vocab-word">horse riding</div><div class="vocab-meaning">кінний спорт</div></div>
+                <div class="vocab-card"><div class="vocab-word">fencing</div><div class="vocab-meaning">фехтування</div></div>
+                <div class="vocab-card"><div class="vocab-word">archery</div><div class="vocab-meaning">стрільба з лука</div></div>
+                <div class="vocab-card"><div class="vocab-word">shooting</div><div class="vocab-meaning">стрільба</div></div>
+                <div class="vocab-card"><div class="vocab-word">weightlifting</div><div class="vocab-meaning">важка атлетика</div></div>
+                <div class="vocab-card"><div class="vocab-word">wrestling</div><div class="vocab-meaning">боротьба</div></div>
+                <div class="vocab-card"><div class="vocab-word">boxing</div><div class="vocab-meaning">бокс</div></div>
+                <div class="vocab-card"><div class="vocab-word">martial arts</div><div class="vocab-meaning">бойові мистецтва</div></div>
+                <div class="vocab-card"><div class="vocab-word">judo</div><div class="vocab-meaning">дзюдо</div></div>
+                <div class="vocab-card"><div class="vocab-word">karate</div><div class="vocab-meaning">карате</div></div>
+                <div class="vocab-card"><div class="vocab-word">taekwondo</div><div class="vocab-meaning">тхеквондо</div></div>
+                <div class="vocab-card"><div class="vocab-word">football / soccer</div><div class="vocab-meaning">футбол</div></div>
+                <div class="vocab-card"><div class="vocab-word">basketball</div><div class="vocab-meaning">баскетбол</div></div>
+                <div class="vocab-card"><div class="vocab-word">volleyball</div><div class="vocab-meaning">волейбол</div></div>
+                <div class="vocab-card"><div class="vocab-word">tennis</div><div class="vocab-meaning">теніс</div></div>
+                <div class="vocab-card"><div class="vocab-word">badminton</div><div class="vocab-meaning">бадмінтон</div></div>
+                <div class="vocab-card"><div class="vocab-word">table tennis</div><div class="vocab-meaning">настільний теніс</div></div>
+                <div class="vocab-card"><div class="vocab-word">golf</div><div class="vocab-meaning">гольф</div></div>
+                <div class="vocab-card"><div class="vocab-word">cricket</div><div class="vocab-meaning">крикет</div></div>
+                <div class="vocab-card"><div class="vocab-word">rugby</div><div class="vocab-meaning">регбі</div></div>
+                <div class="vocab-card"><div class="vocab-word">baseball</div><div class="vocab-meaning">бейсбол</div></div>
+                <div class="vocab-card"><div class="vocab-word">hockey</div><div class="vocab-meaning">хокей на траві</div></div>
+                <div class="vocab-card"><div class="vocab-word">handball</div><div class="vocab-meaning">гандбол</div></div>
+                <div class="vocab-card"><div class="vocab-word">water polo</div><div class="vocab-meaning">водне поло</div></div>
+                <div class="vocab-card"><div class="vocab-word">athlete</div><div class="vocab-meaning">спортсмен, атлет</div></div>
+                <div class="vocab-card"><div class="vocab-word">player</div><div class="vocab-meaning">гравець</div></div>
+                <div class="vocab-card"><div class="vocab-word">team</div><div class="vocab-meaning">команда</div></div>
+                <div class="vocab-card"><div class="vocab-word">captain</div><div class="vocab-meaning">капітан</div></div>
+                <div class="vocab-card"><div class="vocab-word">coach</div><div class="vocab-meaning">тренер</div></div>
+                <div class="vocab-card"><div class="vocab-word">referee</div><div class="vocab-meaning">арбітр, суддя</div></div>
+                <div class="vocab-card"><div class="vocab-word">umpire</div><div class="vocab-meaning">суддя (у тенісі, крикеті)</div></div>
+                <div class="vocab-card"><div class="vocab-word">spectator</div><div class="vocab-meaning">глядач</div></div>
+                <div class="vocab-card"><div class="vocab-word">fan</div><div class="vocab-meaning">фанат, уболівальник</div></div>
+                <div class="vocab-card"><div class="vocab-word">champion</div><div class="vocab-meaning">чемпіон</div></div>
+                <div class="vocab-card"><div class="vocab-word">opponent</div><div class="vocab-meaning">суперник</div></div>
+                <div class="vocab-card"><div class="vocab-word">competition</div><div class="vocab-meaning">змагання</div></div>
+                <div class="vocab-card"><div class="vocab-word">tournament</div><div class="vocab-meaning">турнір</div></div>
+                <div class="vocab-card"><div class="vocab-word">match / game</div><div class="vocab-meaning">матч, гра</div></div>
+                <div class="vocab-card"><div class="vocab-word">race</div><div class="vocab-meaning">перегони, забіг</div></div>
+                <div class="vocab-card"><div class="vocab-word">record</div><div class="vocab-meaning">рекорд</div></div>
+                <div class="vocab-card"><div class="vocab-word">medal</div><div class="vocab-meaning">медаль</div></div>
+                <div class="vocab-card"><div class="vocab-word">trophy</div><div class="vocab-meaning">трофей, кубок</div></div>
+                <div class="vocab-card"><div class="vocab-word">pitch</div><div class="vocab-meaning">поле (футбол, регбі)</div></div>
+                <div class="vocab-card"><div class="vocab-word">court</div><div class="vocab-meaning">корт (теніс, баскетбол)</div></div>
+                <div class="vocab-card"><div class="vocab-word">track</div><div class="vocab-meaning">бігова доріжка</div></div>
+                <div class="vocab-card"><div class="vocab-word">ring</div><div class="vocab-meaning">ринг</div></div>
+                <div class="vocab-card"><div class="vocab-word">pool</div><div class="vocab-meaning">басейн</div></div>
+                <div class="vocab-card"><div class="vocab-word">gym</div><div class="vocab-meaning">спортзал</div></div>
+                <div class="vocab-card"><div class="vocab-word">stadium</div><div class="vocab-meaning">стадіон</div></div>
+                <div class="vocab-card"><div class="vocab-word">score</div><div class="vocab-meaning">рахунок, забити</div></div>
+                <div class="vocab-card"><div class="vocab-word">draw</div><div class="vocab-meaning">нічия</div></div>
+                <div class="vocab-card"><div class="vocab-word">defeat</div><div class="vocab-meaning">поразка</div></div>
+                <div class="vocab-card"><div class="vocab-word">victory</div><div class="vocab-meaning">перемога</div></div>
+                <div class="vocab-card"><div class="vocab-word">train</div><div class="vocab-meaning">тренуватися</div></div>
+                <div class="vocab-card"><div class="vocab-word">work out</div><div class="vocab-meaning">займатися спортом</div></div>
+                <div class="vocab-card"><div class="vocab-word">warm up</div><div class="vocab-meaning">розминатися</div></div>
+                <div class="vocab-card"><div class="vocab-word">cool down</div><div class="vocab-meaning">заспокоїтися, відновитися</div></div>
+                <div class="vocab-card"><div class="vocab-word">stretch</div><div class="vocab-meaning">розтягуватися</div></div>
+                <div class="vocab-card"><div class="vocab-word">injury</div><div class="vocab-meaning">травма</div></div>
+                <div class="vocab-card"><div class="vocab-word">get fit</div><div class="vocab-meaning">підтягнути форму</div></div>
+                <div class="vocab-card"><div class="vocab-word">keep fit</div><div class="vocab-meaning">підтримувати форму</div></div>
+            </div>
+        </div>
+
+        <!-- RULES -->
+        <div class="section">
+            <h2><span class="num">2</span>Пояснення та правила використання</h2>
+            
+            <div class="rule-box">
+                <h4>🔹 Різниця між play, do та go з видами спорту</h4>
+                <ul>
+                    <li><strong>play</strong> — командні ігри з м'ячем (play football, basketball, tennis, chess)</li>
+                    <li><strong>do</strong> — індивідуальні види спорту, гімнастика, бойові мистецтва (do athletics, gymnastics, judo, yoga)</li>
+                    <li><strong>go</strong> — види спорту, що закінчуються на -ing (go swimming, skiing, cycling, skating)</li>
+                </ul>
+                <p class="example">Приклад: I play tennis every weekend, but I go swimming in summer. — Я граю в теніс кожні вихідні, але влітку займаюся плаванням.</p>
+            </div>
+
+            <div class="rule-box">
+                <h4>🔹 Спортивні терміни: поля та майданчики</h4>
+                <ul>
+                    <li><strong>pitch</strong> — поле для футболу, регбі, хокею на траві</li>
+                    <li><strong>court</strong> — корт для тенісу, баскетболу, волейболу, бадмінтону</li>
+                    <li><strong>course</strong> — поле для гольфу</li>
+                    <li><strong>track</strong> — бігова доріжка</li>
+                    <li><strong>ring</strong> — ринг для боксу, боротьби</li>
+                    <li><strong>pool</strong> — басейн для плавання, водного поло</li>
+                    <li><strong>rink</strong> — ковзанка для хокею, фігурного катання</li>
+                    <li><strong>slope</strong> — схил для лиж, сноуборду</li>
+                </ul>
+                <p class="example">Приклад: The football match will be held on the main pitch at 3 p.m. — Футбольний матч відбудеться на головному полі о 15:00.</p>
+            </div>
+
+            <div class="rule-box">
+                <h4>🔹 Рахунок та результати</h4>
+                <ul>
+                    <li><strong>win / lose a match</strong> — виграти / програти матч</li>
+                    <li><strong>beat an opponent / team</strong> — перемогти суперника / команду</li>
+                    <li><strong>defeat a team</strong> — розгромити команду</li>
+                    <li><strong>the score is 2-1</strong> — рахунок 2:1</li>
+                    <li><strong>draw 2-2</strong> — зіграти внічию 2:2</li>
+                    <li><strong>break a record</strong> — побити рекорд</li>
+                    <li><strong>set a record</strong> — встановити рекорд</li>
+                    <li><strong>hold the record</strong> — тримати рекорд</li>
+                </ul>
+                <p class="example">Приклад: Our team beat the champions 3-0 in a stunning victory. — Наша команда перемогла чемпіонів з рахунком 3:0 у приголомшливій перемозі.</p>
+            </div>
+
+            <div class="rule-box">
+                <h4>🔹 Тренування та фізична форма</h4>
+                <ul>
+                    <li><strong>train for</strong> — тренуватися до (train for the marathon)</li>
+                    <li><strong>work out at the gym</strong> — займатися в спортзалі</li>
+                    <li><strong>warm up before exercise</strong> — розминатися перед тренуванням</li>
+                    <li><strong>cool down after exercise</strong> — відновлюватися після тренування</li>
+                    <li><strong>get injured / suffer an injury</strong> — отримати травму</li>
+                    <li><strong>recover from an injury</strong> — відновитися після травми</li>
+                </ul>
+                <p class="example">Приклад: It is important to warm up properly to avoid injuries. — Важливо добре розім'ятися, щоб уникнути травм.</p>
+            </div>
+
+            <div class="rule-box">
+                <h4>🔹 Види спорту: особливості вживання</h4>
+                <ul>
+                    <li><strong>do sport(s)</strong> — займатися спортом (British English); <strong>play sports</strong> — американський варіант</li>
+                    <li><strong>go in for sport</strong> — займатися спортом (формальніше)</li>
+                    <li><strong>take up a sport</strong> — почати займатися якимось видом спорту</li>
+                    <li><strong>give up a sport</strong> — кинути спорт</li>
+                    <li><strong>be keen on</strong> — захоплюватися (I'm keen on swimming)</li>
+                    <li><strong>be good at</strong> — бути сильним у (She's good at tennis)</li>
+                </ul>
+                <p class="example">Приклад: He took up boxing last year and now trains four times a week. — Він почав займатися боксом минулого року і тепер тренується чотири рази на тиждень.</p>
+            </div>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                Last weekend, our football <input type="text" class="gap-input" id="e1_1" placeholder="1"> played against our biggest <input type="text" class="gap-input" id="e1_2" placeholder="2"> . The <input type="text" class="gap-input" id="e1_3" placeholder="3"> was 2-2 until the last minute, when our captain managed to <input type="text" class="gap-input" id="e1_4" placeholder="4"> the winning goal. The final <input type="text" class="gap-input" id="e1_5" placeholder="5"> was 3-2, and the fans celebrated wildly.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Matching -->
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. referee</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>тренер</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>глядач</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>арбітр</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>капітан</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. umpire</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>суддя (теніс, крикет)</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>гравець</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>фанат</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>чемпіон</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. trophy</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>медаль</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>трофей, кубок</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>рекорд</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>нагорода</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. opponent</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>команда</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>суперник</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>товариш по команді</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>тренер</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. draw</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>перемога</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>поразка</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>нічия</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>матч</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Which verb do we use with "skiing"?</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>Play</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>Do</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>Go</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>Make</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Where do you play tennis?</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>A pitch</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>A court</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>A track</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>A ring</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. If a match ends with no winner, it is a...</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>Victory</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>Defeat</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>Draw</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>Record</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. The person who directs training and decides tactics for a team is the...</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>Captain</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>Referee</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>Coach</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>Spectator</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What should you do before intense exercise to prevent injuries?</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>Cool down</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>Warm up</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>Work out</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>Stretch after</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Він почав займатися плаванням минулого року.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Наша команда перемогла суперників з рахунком 4:1.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Важливо розминатися перед тренуванням.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Вона тренується шість разів на тиждень, готуючись до марафону.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Він отримав травму під час гри і не зможе грати місяць.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Reading -->
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Maria has always been passionate about sports. At school, she played netball and hockey, but at university she decided to take up rowing. She joined the university boat club and began training on the river every morning at 6 a.m. Her coach, a former Olympic athlete, pushed her hard, and within a year Maria was competing in national tournaments. Last month, she and her team participated in a major regatta on the Thames. They were leading until the final 500 metres, when their opponents suddenly accelerated. Despite their best efforts, Maria's team finished second. Although disappointed, Maria knows that silver is still a great achievement, and she is already training harder for next year's competition.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. What sport did Maria play at school?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>Rowing and hockey</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>Netball and hockey</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>Netball and rowing</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>Only rowing</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What sport did Maria take up at university?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>Netball</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>Hockey</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>Rowing</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>Swimming</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Who was Maria's coach?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>A university professor</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>A former Olympic athlete</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>A professional rower</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>A national champion</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What happened in the final 500 metres of the race?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>Maria's team accelerated and won</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>Their opponents accelerated and overtook them</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>Maria fell into the water</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>The race was cancelled</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. How did Maria feel about the result?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>She was completely devastated</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>She was disappointed but recognised it as a great achievement</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>She didn't care about the result</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>She decided to quit rowing</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- EXERCISE 6: Fill in the gaps -->
+        <div class="section">
+            <h2><span class="num">8</span>Вправа: доповніть речення</h2>
+            <div class="exercise-text">
+                1. I usually <input type="text" class="gap-input" id="e6_1" placeholder="1"> basketball with my friends on Saturdays.<br><br>
+                2. She decided to <input type="text" class="gap-input" id="e6_2" placeholder="2"> up yoga to improve her flexibility.<br><br>
+                3. The athlete managed to <input type="text" class="gap-input" id="e6_3" placeholder="3"> the world record in the 100 metres.<br><br>
+                4. After the match, the players need to <input type="text" class="gap-input" id="e6_4" placeholder="4"> down and stretch.<br><br>
+                5. He <input type="text" class="gap-input" id="e6_5" placeholder="5"> his knee during training and will miss the next game.
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <!-- EXERCISE 7: Match the sport to the equipment -->
+        <div class="section">
+            <h2><span class="num">9</span>Вправа: поєднайте спорт із приміщенням/майданчиком</h2>
+            <p style="font-size: 14px; color: var(--text-light); margin-bottom: 16px;">Оберіть місце, де зазвичай проводять змагання з кожного виду спорту.</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. Boxing</div>
+                <div class="options" id="e7_1_opts">
+                    <label class="opt-label"><input type="radio" name="e7_1" value="a"><span class="radio"></span>A court</label>
+                    <label class="opt-label"><input type="radio" name="e7_1" value="b"><span class="radio"></span>A ring</label>
+                    <label class="opt-label"><input type="radio" name="e7_1" value="c"><span class="radio"></span>A pitch</label>
+                    <label class="opt-label"><input type="radio" name="e7_1" value="d"><span class="radio"></span>A pool</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Swimming</div>
+                <div class="options" id="e7_2_opts">
+                    <label class="opt-label"><input type="radio" name="e7_2" value="a"><span class="radio"></span>A track</label>
+                    <label class="opt-label"><input type="radio" name="e7_2" value="b"><span class="radio"></span>A rink</label>
+                    <label class="opt-label"><input type="radio" name="e7_2" value="c"><span class="radio"></span>A pool</label>
+                    <label class="opt-label"><input type="radio" name="e7_2" value="d"><span class="radio"></span>A course</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Golf</div>
+                <div class="options" id="e7_3_opts">
+                    <label class="opt-label"><input type="radio" name="e7_3" value="a"><span class="radio"></span>A course</label>
+                    <label class="opt-label"><input type="radio" name="e7_3" value="b"><span class="radio"></span>A court</label>
+                    <label class="opt-label"><input type="radio" name="e7_3" value="c"><span class="radio"></span>A pitch</label>
+                    <label class="opt-label"><input type="radio" name="e7_3" value="d"><span class="radio"></span>A stadium</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Ice hockey</div>
+                <div class="options" id="e7_4_opts">
+                    <label class="opt-label"><input type="radio" name="e7_4" value="a"><span class="radio"></span>A rink</label>
+                    <label class="opt-label"><input type="radio" name="e7_4" value="b"><span class="radio"></span>A ring</label>
+                    <label class="opt-label"><input type="radio" name="e7_4" value="c"><span class="radio"></span>A track</label>
+                    <label class="opt-label"><input type="radio" name="e7_4" value="d"><span class="radio"></span>A pool</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Athletics (running)</div>
+                <div class="options" id="e7_5_opts">
+                    <label class="opt-label"><input type="radio" name="e7_5" value="a"><span class="radio"></span>A court</label>
+                    <label class="opt-label"><input type="radio" name="e7_5" value="b"><span class="radio"></span>A track</label>
+                    <label class="opt-label"><input type="radio" name="e7_5" value="c"><span class="radio"></span>A pitch</label>
+                    <label class="opt-label"><input type="radio" name="e7_5" value="d"><span class="radio"></span>A ring</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx7()">Перевірити</button>
+            <div class="feedback" id="f7"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/35</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+                <div class="summary-box"><div class="label">Доповніть речення</div><div class="value" id="scoreEx6">0/5</div></div>
+                <div class="summary-box"><div class="label">Поєднайте спорт</div><div class="value" id="scoreEx7">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/35</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0, ex7: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false, ex7: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6 + scores.ex7;
+            document.getElementById('stickyScore').textContent = total + '/35';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/35';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/5';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('scoreEx6').textContent = scores.ex6 + '/5';
+                document.getElementById('scoreEx7').textContent = scores.ex7 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['team', 'opponents', 'score', 'score', 'score'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'c', e2_2: 'a', e2_3: 'b', e2_4: 'b', e2_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'c', e3_2: 'b', e3_3: 'c', e3_4: 'c', e3_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['he took up swimming last year', 'he started swimming last year'],
+                ['our team beat the opponents 4-1', 'our team defeated the opponents 4-1'],
+                ['it is important to warm up before training', 'it is important to warm up before a workout'],
+                ['she trains six times a week preparing for the marathon', 'she is training six times a week preparing for the marathon'],
+                ['he injured his knee during the game and will miss the next match', 'he got injured during the game and will miss the next match']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'c', e5_3: 'b', e5_4: 'b', e5_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = ['play', 'take', 'break', 'cool', 'injured'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e6_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx7() {
+            const answers = { e7_1: 'b', e7_2: 'c', e7_3: 'a', e7_4: 'a', e7_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex7 = correct; checked.ex7 = true;
+            const fb = document.getElementById('f7');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Must. Have to — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg: #FDF8F3; --bg-warm: #F5F0E8; --text: #2D2A26; --text-light: #6B6560; --accent: #3D405B; --accent-hover: #2F3247; --green: #81B29A; --green-bg: rgba(129,178,154,0.12); --red: #C84B31; --red-bg: rgba(200,75,49,0.08); --card: #FFFFFF; --shadow: rgba(45,42,38,0.06); --radius: 16px; --radius-sm: 10px; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; padding-bottom: 100px; }
+        .header { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: rgba(253,248,243,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(45,42,38,0.06); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; z-index: 100; }
+        .logo { font-size: 20px; font-weight: 700; }
+        .logo span { color: #E07A5F; }
+        .back-btn { padding: 8px 20px; background: var(--card); border: 1.5px solid rgba(45,42,38,0.1); border-radius: 50px; text-decoration: none; font-size: 14px; font-weight: 600; color: var(--text); }
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+        .section { background: var(--card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 20px; box-shadow: 0 4px 24px var(--shadow); }
+        .section h2 { font-size: 20px; font-weight: 700; margin-bottom: 20px; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+        .section h2 .num { width: 32px; height: 32px; background: var(--accent); color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .theory-block { margin-bottom: 24px; }
+        .theory-block h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .theory-block p, .theory-block li { font-size: 16px; line-height: 1.7; margin-bottom: 8px; }
+        .theory-block ul { padding-left: 22px; margin-bottom: 12px; }
+        .example-box { background: var(--bg-warm); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 10px 0; font-size: 15px; }
+        .example-box .en { font-weight: 600; }
+        .example-box .ua { color: var(--text-light); font-size: 14px; margin-top: 4px; }
+        .exercise-item { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(45,42,38,0.06); }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .exercise-text { background: var(--bg-warm); padding: 20px 22px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 16px; line-height: 1.8; }
+        .gap-input { display: inline-block; width: 130px; padding: 6px 10px; border: 2px solid rgba(45,42,38,0.15); border-radius: 8px; font-size: 15px; text-align: center; outline: none; margin: 0 4px; }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--bg); border-radius: var(--radius-sm); cursor: pointer; border: 2px solid transparent; }
+        .opt-label input { display: none; }
+        .opt-label .radio { width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2); border-radius: 50%; position: relative; flex-shrink: 0; }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after { content: ''; position: absolute; top: 3px; left: 3px; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+        .check-btn { padding: 10px 24px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: 600; margin-top: 10px; }
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+        .translate-input { width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15); border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px; }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+        .sticky-result { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--card); padding: 16px 32px; border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18); font-size: 16px; font-weight: 700; z-index: 50; display: flex; align-items: center; gap: 12px; transition: transform 0.4s; border: 2px solid var(--accent); }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+        .final-summary { background: linear-gradient(135deg, var(--accent), #5E60A3); color: white; padding: 28px 32px; border-radius: var(--radius); margin-top: 32px; display: none; }
+        .final-summary.active { display: block; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .summary-details { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+        .summary-box { background: rgba(255,255,255,0.2); padding: 14px; border-radius: var(--radius-sm); text-align: center; }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+        @media (max-width: 640px) { .header { padding: 0 20px; } h1 { font-size: 26px; } .section { padding: 22px 20px; } }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">English<span>NMT</span></div>
+    <a href="../index.html" class="back-btn">← На головну</a>
+</header>
+
+<main class="main">
+    <h1>Must. Have to</h1>
+    <div class="breadcrumb">Граматика → MODALITY → Must. Have to</div>
+
+    <div class="section">
+        <h2><span class="num">1</span>Пояснення теми</h2>
+        <p><strong>Must</strong> та <strong>have to</strong> виражають необхідність або обов’язок. Українською вони часто перекладаються як <strong>мусити</strong>, <strong>повинен</strong>, <strong>треба</strong>.</p>
+        <p>Основна різниця: <strong>must</strong> часто показує внутрішній обов’язок, особисте рішення або сильне переконання мовця, а <strong>have to</strong> частіше показує зовнішню необхідність: правило, закон, обставини або вимогу іншої людини.</p>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">2</span>Правила та приклади використання</h2>
+
+        <div class="theory-block">
+            <h3>2.1 Must — сильний обов’язок або особисте рішення</h3>
+            <p><strong>Утворення:</strong> must + bare infinitive (дієслово без to)</p>
+            <p><strong>Вживання:</strong></p>
+            <ul>
+                <li>Сильна необхідність: <em>You must finish this work today.</em></li>
+                <li>Особисте рішення мовця: <em>I must call my mother.</em></li>
+                <li>Правила та інструкції: <em>Visitors must wear a badge.</em></li>
+                <li>Логічний висновок: <em>He must be tired.</em></li>
+            </ul>
+            <div class="example-box">
+                <div class="en">I <u>must</u> study harder.</div>
+                <div class="ua">Я мушу старанніше вчитися.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">You <u>must</u> be quiet in the library.</div>
+                <div class="ua">У бібліотеці треба поводитися тихо.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.2 Have to — зовнішня необхідність</h3>
+            <p><strong>Утворення:</strong> have to / has to + verb</p>
+            <p><strong>Вживання:</strong></p>
+            <ul>
+                <li>Правило або закон: <em>You have to wear a seat belt.</em></li>
+                <li>Вимога через обставини: <em>I have to get up early tomorrow.</em></li>
+                <li>Обов’язок, встановлений не самим мовцем: <em>She has to work on Saturdays.</em></li>
+            </ul>
+            <div class="example-box">
+                <div class="en">I <u>have to</u> leave now because my bus is coming.</div>
+                <div class="ua">Мені треба йти, бо мій автобус під’їжджає.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">He <u>has to</u> wear a uniform at school.</div>
+                <div class="ua">Йому треба носити форму в школі.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.3 Mustn't — заборона</h3>
+            <p><strong>Mustn't</strong> означає, що дію робити не можна. Це не “не треба”, а саме <strong>заборонено</strong>.</p>
+            <div class="example-box">
+                <div class="en">You <u>mustn't</u> smoke here.</div>
+                <div class="ua">Тут не можна палити.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">Students <u>mustn't</u> use phones during the exam.</div>
+                <div class="ua">Студентам заборонено користуватися телефонами під час іспиту.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.4 Don't have to — відсутність необхідності</h3>
+            <p><strong>Don't have to</strong> означає, що немає потреби щось робити. Дію можна зробити, але це не обов’язково.</p>
+            <div class="example-box">
+                <div class="en">You <u>don't have to</u> come early.</div>
+                <div class="ua">Тобі не треба приходити рано. Але можеш, якщо хочеш.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">She <u>doesn't have to</u> work tomorrow.</div>
+                <div class="ua">Їй не треба працювати завтра.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.5 Must для логічного висновку</h3>
+            <p><strong>Must</strong> також може означати сильну впевненість мовця: “мабуть”, “напевно”, “очевидно”.</p>
+            <div class="example-box">
+                <div class="en">He has been working all day. He <u>must</u> be tired.</div>
+                <div class="ua">Він працював увесь день. Він, мабуть, втомлений.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">She knows all the answers. She <u>must</u> be very smart.</div>
+                <div class="ua">Вона знає всі відповіді. Вона, мабуть, дуже розумна.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">3</span>Особливості та типові помилки</h2>
+        <ul>
+            <li>Після <strong>must</strong> дієслово вживається без <strong>to</strong>: ❌ <em>You must to go</em> → ✅ <em>You must go</em>.</li>
+            <li><strong>Must</strong> не змінюється за особами: ❌ <em>She musts</em> → ✅ <em>She must</em>.</li>
+            <li><strong>Have to</strong> змінюється за особами: ✅ <em>I have to</em>, ✅ <em>She has to</em>.</li>
+            <li><strong>Mustn't</strong> = заборонено. <strong>Don't have to</strong> = не обов’язково.</li>
+            <li>Для минулого обов’язку використовуємо <strong>had to</strong>, а не <strong>musted</strong>: ✅ <em>I had to work yesterday</em>.</li>
+            <li>Для майбутнього використовуємо <strong>will have to</strong>: ✅ <em>I will have to leave early</em>.</li>
+            <li>У питаннях частіше вживається <strong>have to</strong>: <em>Do you have to go?</em></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">4</span>Вправа: впишіть must / have to / has to</h2>
+        <div class="exercise-text">
+            1. I <input type="text" class="gap-input" id="g1" placeholder="1"> finish this project today.<br>
+            2. She <input type="text" class="gap-input" id="g2" placeholder="2"> wear a uniform at school.<br>
+            3. We <input type="text" class="gap-input" id="g3" placeholder="3"> be quiet in the museum.<br>
+            4. He <input type="text" class="gap-input" id="g4" placeholder="4"> get up early every Monday.<br>
+            5. You <input type="text" class="gap-input" id="g5" placeholder="5"> follow the rules.
+        </div>
+        <button class="check-btn" onclick="checkGaps('g',5,[['must','have to'],['has to'],['must','have to'],['has to'],['must','have to']])">Перевірити</button>
+        <div class="feedback" id="fg"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">5</span>Вправа: оберіть правильний варіант</h2>
+
+        <div class="exercise-item">
+            <div class="question">1. You _____ to be quiet during the exam.</div>
+            <div class="options" id="c1_opts">
+                <label class="opt-label"><input type="radio" name="c1" value="a"><span class="radio"></span>must</label>
+                <label class="opt-label"><input type="radio" name="c1" value="b"><span class="radio"></span>have</label>
+                <label class="opt-label"><input type="radio" name="c1" value="c"><span class="radio"></span>must to</label>
+                <label class="opt-label"><input type="radio" name="c1" value="d"><span class="radio"></span>has</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">2. She _____ finish the report by Friday.</div>
+            <div class="options" id="c2_opts">
+                <label class="opt-label"><input type="radio" name="c2" value="a"><span class="radio"></span>have to</label>
+                <label class="opt-label"><input type="radio" name="c2" value="b"><span class="radio"></span>has to</label>
+                <label class="opt-label"><input type="radio" name="c2" value="c"><span class="radio"></span>musts</label>
+                <label class="opt-label"><input type="radio" name="c2" value="d"><span class="radio"></span>have</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">3. You _____ smoke here. It is forbidden.</div>
+            <div class="options" id="c3_opts">
+                <label class="opt-label"><input type="radio" name="c3" value="a"><span class="radio"></span>don't have to</label>
+                <label class="opt-label"><input type="radio" name="c3" value="b"><span class="radio"></span>mustn't</label>
+                <label class="opt-label"><input type="radio" name="c3" value="c"><span class="radio"></span>haven't to</label>
+                <label class="opt-label"><input type="radio" name="c3" value="d"><span class="radio"></span>mustn't to</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">4. You _____ bring food. We have already ordered pizza.</div>
+            <div class="options" id="c4_opts">
+                <label class="opt-label"><input type="radio" name="c4" value="a"><span class="radio"></span>mustn't</label>
+                <label class="opt-label"><input type="radio" name="c4" value="b"><span class="radio"></span>don't have to</label>
+                <label class="opt-label"><input type="radio" name="c4" value="c"><span class="radio"></span>must to</label>
+                <label class="opt-label"><input type="radio" name="c4" value="d"><span class="radio"></span>doesn't have to</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">5. He looks exhausted. He _____ be tired.</div>
+            <div class="options" id="c5_opts">
+                <label class="opt-label"><input type="radio" name="c5" value="a"><span class="radio"></span>must</label>
+                <label class="opt-label"><input type="radio" name="c5" value="b"><span class="radio"></span>has to</label>
+                <label class="opt-label"><input type="radio" name="c5" value="c"><span class="radio"></span>must to</label>
+                <label class="opt-label"><input type="radio" name="c5" value="d"><span class="radio"></span>have to</label>
+            </div>
+        </div>
+
+        <button class="check-btn" onclick="checkChoice({c1:'b',c2:'b',c3:'b',c4:'b',c5:'a'},'fc')">Перевірити</button>
+        <div class="feedback" id="fc"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">6</span>Вправа: виправте помилки</h2>
+
+        <div class="exercise-item">
+            <div class="question">1. You must to listen carefully.</div>
+            <div class="options" id="e1_opts">
+                <label class="opt-label"><input type="radio" name="e1" value="a"><span class="radio"></span>must listen</label>
+                <label class="opt-label"><input type="radio" name="e1" value="b"><span class="radio"></span>must to listen</label>
+                <label class="opt-label"><input type="radio" name="e1" value="c"><span class="radio"></span>must listening</label>
+                <label class="opt-label"><input type="radio" name="e1" value="d"><span class="radio"></span>must listened</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">2. She musts finish her homework.</div>
+            <div class="options" id="e2_opts">
+                <label class="opt-label"><input type="radio" name="e2" value="a"><span class="radio"></span>musts finish</label>
+                <label class="opt-label"><input type="radio" name="e2" value="b"><span class="radio"></span>must finish</label>
+                <label class="opt-label"><input type="radio" name="e2" value="c"><span class="radio"></span>must finishes</label>
+                <label class="opt-label"><input type="radio" name="e2" value="d"><span class="radio"></span>must to finish</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">3. He have to work late today.</div>
+            <div class="options" id="e3_opts">
+                <label class="opt-label"><input type="radio" name="e3" value="a"><span class="radio"></span>have to work</label>
+                <label class="opt-label"><input type="radio" name="e3" value="b"><span class="radio"></span>has to work</label>
+                <label class="opt-label"><input type="radio" name="e3" value="c"><span class="radio"></span>musts work</label>
+                <label class="opt-label"><input type="radio" name="e3" value="d"><span class="radio"></span>has work</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">4. I musted leave early yesterday.</div>
+            <div class="options" id="e4_opts">
+                <label class="opt-label"><input type="radio" name="e4" value="a"><span class="radio"></span>must leave</label>
+                <label class="opt-label"><input type="radio" name="e4" value="b"><span class="radio"></span>had to leave</label>
+                <label class="opt-label"><input type="radio" name="e4" value="c"><span class="radio"></span>have to leave</label>
+                <label class="opt-label"><input type="radio" name="e4" value="d"><span class="radio"></span>musted leave</label>
+            </div>
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">5. You don't must pay now.</div>
+            <div class="options" id="e5_opts">
+                <label class="opt-label"><input type="radio" name="e5" value="a"><span class="radio"></span>don't must pay</label>
+                <label class="opt-label"><input type="radio" name="e5" value="b"><span class="radio"></span>mustn't pay</label>
+                <label class="opt-label"><input type="radio" name="e5" value="c"><span class="radio"></span>don't have to pay</label>
+                <label class="opt-label"><input type="radio" name="e5" value="d"><span class="radio"></span>haven't to pay</label>
+            </div>
+        </div>
+
+        <button class="check-btn" onclick="checkChoice({e1:'a',e2:'b',e3:'b',e4:'b',e5:'c'},'fe')">Перевірити</button>
+        <div class="feedback" id="fe"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">7</span>Вправа: перекладіть речення</h2>
+
+        <div class="exercise-item">
+            <div class="question">1. Я мушу поговорити з тобою.</div>
+            <input type="text" class="translate-input" id="t1" placeholder="Ваша відповідь">
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">2. Їй треба носити форму в школі.</div>
+            <input type="text" class="translate-input" id="t2" placeholder="Ваша відповідь">
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">3. Тут не можна палити.</div>
+            <input type="text" class="translate-input" id="t3" placeholder="Ваша відповідь">
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">4. Тобі не треба приходити завтра.</div>
+            <input type="text" class="translate-input" id="t4" placeholder="Ваша відповідь">
+        </div>
+
+        <div class="exercise-item">
+            <div class="question">5. Він, мабуть, дуже втомлений.</div>
+            <input type="text" class="translate-input" id="t5" placeholder="Ваша відповідь">
+        </div>
+
+        <button class="check-btn" onclick="checkTrans([
+            ['i must talk to you','i have to talk to you','i must speak to you','i have to speak to you'],
+            ['she has to wear a uniform at school'],
+            ['you mustnt smoke here','you must not smoke here'],
+            ['you dont have to come tomorrow','you do not have to come tomorrow'],
+            ['he must be very tired','he must be exhausted']
+        ],'t','ft')">Перевірити</button>
+        <div class="feedback" id="ft"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">8</span>Вправа: mustn't чи don't have to</h2>
+        <div class="exercise-text">
+            1. You <input type="text" class="gap-input" id="p1" placeholder="1"> park here. It is forbidden.<br>
+            2. You <input type="text" class="gap-input" id="p2" placeholder="2"> wash the dishes. I have already done it.<br>
+            3. Students <input type="text" class="gap-input" id="p3" placeholder="3"> cheat during exams.<br>
+            4. We <input type="text" class="gap-input" id="p4" placeholder="4"> hurry. We have plenty of time.<br>
+            5. You <input type="text" class="gap-input" id="p5" placeholder="5"> tell anyone. It's a secret.
+        </div>
+        <button class="check-btn" onclick="checkGaps('p',5,[['mustnt','must not'],['dont have to','do not have to'],['mustnt','must not'],['dont have to','do not have to'],['mustnt','must not']])">Перевірити</button>
+        <div class="feedback" id="fp"></div>
+    </div>
+
+    <div class="final-summary" id="finalSummary">
+        <h3>🎉 Вітаємо! Ви завершили тему</h3>
+        <p>Ось ваш підсумковий результат:</p>
+        <div class="summary-details">
+            <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/25</div></div>
+            <div class="summary-box"><div class="label">Gaps</div><div class="value" id="scoreG">0/5</div></div>
+            <div class="summary-box"><div class="label">Вибір</div><div class="value" id="scoreC">0/5</div></div>
+            <div class="summary-box"><div class="label">Помилки</div><div class="value" id="scoreE">0/5</div></div>
+            <div class="summary-box"><div class="label">Переклад</div><div class="value" id="scoreT">0/5</div></div>
+            <div class="summary-box"><div class="label">Mustn't</div><div class="value" id="scoreP">0/5</div></div>
+        </div>
+    </div>
+
+</main>
+
+<div class="sticky-result" id="stickyResult">
+    <span>Набрано:</span>
+    <span class="score" id="stickyScore">0/25</span>
+</div>
+
+<script>
+let scores = { g:0, c:0, e:0, t:0, p:0 };
+let checked = { g:false, c:false, e:false, t:false, p:false };
+
+function updateSticky() {
+    const total = scores.g + scores.c + scores.e + scores.t + scores.p;
+    document.getElementById('stickyScore').textContent = total + '/25';
+    document.getElementById('stickyResult').classList.add('visible');
+
+    if (Object.values(checked).every(v => v)) {
+        document.getElementById('totalScore').textContent = total + '/25';
+        document.getElementById('scoreG').textContent = scores.g + '/5';
+        document.getElementById('scoreC').textContent = scores.c + '/5';
+        document.getElementById('scoreE').textContent = scores.e + '/5';
+        document.getElementById('scoreT').textContent = scores.t + '/5';
+        document.getElementById('scoreP').textContent = scores.p + '/5';
+        document.getElementById('finalSummary').classList.add('active');
+        document.getElementById('stickyResult').style.display = 'none';
+    }
+}
+
+function norm(t) {
+    return t.trim().toLowerCase().replace(/[.,!?:;']/g, '').replace(/\s+/g, ' ');
+}
+
+function checkGaps(prefix, count, answers) {
+    let correct = 0;
+
+    for (let i = 1; i <= count; i++) {
+        const inp = document.getElementById(prefix + i);
+        const val = norm(inp.value);
+        const possible = answers[i - 1].map(a => norm(a));
+
+        if (possible.includes(val)) {
+            inp.classList.add('correct');
+            inp.classList.remove('wrong');
+            correct++;
+        } else {
+            inp.classList.add('wrong');
+            inp.classList.remove('correct');
+        }
+    }
+
+    scores[prefix] = correct;
+    checked[prefix] = true;
+
+    const fb = document.getElementById('f' + prefix);
+    fb.textContent = correct === count ? '✅ Відмінно!' : `❌ Результат: ${correct}/${count}`;
+    fb.className = 'feedback ' + (correct === count ? 'correct' : 'wrong');
+
+    updateSticky();
+}
+
+function checkChoice(answers, fbId) {
+    let correct = 0;
+    const key = fbId.replace('f','');
+
+    for (let k in answers) {
+        const opts = document.getElementById(k + '_opts');
+        const sel = document.querySelector(`input[name="${k}"]:checked`);
+
+        opts.querySelectorAll('.opt-label').forEach(lb => {
+            lb.classList.add('disabled');
+            const inp = lb.querySelector('input');
+
+            if (inp.value === answers[k]) {
+                lb.classList.add('correct');
+            } else if (sel && inp === sel) {
+                lb.classList.add('wrong');
+            }
+        });
+
+        if (sel && sel.value === answers[k]) correct++;
+    }
+
+    scores[key] = correct;
+    checked[key] = true;
+
+    const fb = document.getElementById(fbId);
+    fb.textContent = `Результат: ${correct}/5`;
+    fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+
+    updateSticky();
+}
+
+function checkTrans(answers, prefix, fbId) {
+    let correct = 0;
+    const key = fbId.replace('f','');
+
+    answers.forEach((ansList, i) => {
+        const inp = document.getElementById(prefix + (i + 1));
+        const val = norm(inp.value);
+        const ok = ansList.some(a => norm(a) === val);
+
+        if (ok) {
+            inp.classList.add('correct');
+            inp.classList.remove('wrong');
+            correct++;
+        } else {
+            inp.classList.add('wrong');
+            inp.classList.remove('correct');
+        }
+    });
+
+    scores[key] = correct;
+    checked[key] = true;
+
+    const fb = document.getElementById(fbId);
+    fb.textContent = `Результат: ${correct}/5`;
+    fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+
+    updateSticky();
+}
+</script>
+</body>
+</html>

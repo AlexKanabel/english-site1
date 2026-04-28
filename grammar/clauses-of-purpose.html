@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clauses of Purpose — Deep Theory</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#FDF8F3;--bg2:#F5F0E8;--text:#2D2A26;
+--accent:#3D405B;--green:#81B29A;--red:#C84B31;
+--green-bg:rgba(129,178,154,.12);--red-bg:rgba(200,75,49,.08)
+}
+body{font-family:Segoe UI,sans-serif;background:var(--bg);color:var(--text);padding:80px 20px;line-height:1.7}
+.wrap{max-width:950px;margin:auto}
+h1{font-size:36px;margin-bottom:20px}
+.sec{background:#fff;padding:30px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.sec h2{color:var(--accent);margin-bottom:16px}
+.example{background:var(--bg2);padding:12px;border-left:4px solid var(--accent);margin:12px 0}
+.gap{width:190px;padding:6px;border:2px solid #ccc;border-radius:8px;text-align:center}
+.correct{border-color:var(--green);background:var(--green-bg)}
+.wrong{border-color:var(--red);background:var(--red-bg)}
+button{margin-top:10px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<h1>Clauses of Purpose (Мета дії)</h1>
+
+<div class="sec">
+<h2>1. ГОЛОВНА ІДЕЯ</h2>
+
+<p><b>Purpose clauses</b> відповідають на питання <b>НАВІЩО?</b></p>
+
+<div class="example">
+I study hard to pass the exam.
+</div>
+
+<p>👉 дія: I study<br>
+👉 мета: to pass the exam</p>
+
+</div>
+
+<div class="sec">
+<h2>2. TO (найважливіше)</h2>
+
+<p><b>to + verb</b> — найпростіший і найчастіший спосіб</p>
+
+<div class="example">
+I went to the shop to buy food.
+</div>
+
+<p>👉 це скорочена форма purpose clause</p>
+
+</div>
+
+<div class="sec">
+<h2>3. IN ORDER TO / SO AS TO</h2>
+
+<p>👉 більш формальні варіанти “to”</p>
+
+<div class="example">
+I spoke quietly in order to not wake him.
+</div>
+
+<div class="example">
+He left early so as to catch the train.
+</div>
+
+<p>👉 різниці в значенні майже немає — це стиль</p>
+
+</div>
+
+<div class="sec">
+<h2>4. SO THAT / IN ORDER THAT</h2>
+
+<p>👉 повноцінні підрядні речення</p>
+
+<div class="example">
+I study hard so that I can pass the exam.
+</div>
+
+<p>👉 тут вже є підмет + дієслово</p>
+
+<p><b>структура:</b></p>
+
+<div class="example">
+so that + subject + modal (can / could / will / would)
+</div>
+
+</div>
+
+<div class="sec">
+<h2>5. NEGATIVE PURPOSE</h2>
+
+<p>👉 як сказати “щоб НЕ…”</p>
+
+<div class="example">
+I whispered so that nobody could hear me.
+</div>
+
+<div class="example">
+I spoke quietly not to wake him.
+</div>
+
+<p>👉 not ставиться перед to або в підрядному</p>
+
+</div>
+
+<div class="sec">
+<h2>6. ВАЖЛИВА РІЗНИЦЯ</h2>
+
+<p>👉 порівняй:</p>
+
+<div class="example">
+I went to the shop to buy milk (той самий суб'єкт)<br>
+I went to the shop so that my brother could buy milk (інший суб'єкт)
+</div>
+
+<p>👉 якщо дія одна людина → to<br>
+👉 якщо різні люди → so that</p>
+
+</div>
+
+<div class="sec">
+<h2>7. ТИПОВІ ПОМИЛКИ</h2>
+
+<ul>
+<li>❌ for to do → ❌</li>
+<li>❌ I went for buy → ❌</li>
+<li>❌ no modal in so that → помилка</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>8. ВПРАВА</h2>
+
+1. I study hard ___ pass the exam <input id="g1" class="gap"><br><br>
+2. He left early ___ catch the train <input id="g2" class="gap"><br><br>
+3. I study ___ I can succeed <input id="g3" class="gap"><br><br>
+4. She spoke quietly ___ not wake him <input id="g4" class="gap"><br><br>
+5. I whispered ___ nobody could hear me <input id="g5" class="gap"><br>
+
+<button onclick="check1()">Check</button>
+</div>
+
+<div class="sec">
+<h2>9. ПЕРЕКЛАД</h2>
+
+1. Я вчуся, щоб скласти іспит <input id="t1" class="gap"><br><br>
+2. Він пішов рано, щоб встигнути на потяг <input id="t2" class="gap"><br><br>
+3. Я вчуся, щоб я міг досягти успіху <input id="t3" class="gap"><br><br>
+4. Вона говорила тихо, щоб не розбудити його <input id="t4" class="gap"><br><br>
+5. Я шепотів, щоб мене ніхто не почув <input id="t5" class="gap"><br><br>
+
+<button onclick="check2()">Check</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=['to','to','so that','not to','so that']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1]) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+
+function check2(){
+let a=[
+'i study to pass the exam',
+'he left early to catch the train',
+'i study so that i can succeed',
+'she spoke quietly not to wake him',
+'i whispered so that nobody could hear me'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+</script>
+
+</body>
+</html>

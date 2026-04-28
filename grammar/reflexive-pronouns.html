@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflexive Pronouns — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg: #FDF8F3; --bg-warm: #F5F0E8; --text: #2D2A26; --text-light: #6B6560; --accent: #3D405B; --green: #81B29A; --green-bg: rgba(129,178,154,0.12); --red: #C84B31; --red-bg: rgba(200,75,49,0.08); --card: #FFFFFF; --shadow: rgba(45,42,38,0.06); --radius: 16px; --radius-sm: 10px; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 100px; }
+        .header { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: rgba(253,248,243,0.95); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+        .logo { font-size: 20px; font-weight: 700; }
+        .logo span { color: #E07A5F; }
+        .main { padding-top: 100px; max-width: 800px; margin: auto; padding: 0 20px; }
+        h1 { font-size: 34px; margin-bottom: 10px; }
+        .section { background: var(--card); border-radius: var(--radius); padding: 28px; margin-bottom: 20px; box-shadow: 0 4px 24px var(--shadow); }
+        .section h2 { margin-bottom: 15px; color: var(--accent); }
+        .example { background: var(--bg-warm); padding: 12px; border-left: 4px solid var(--accent); margin: 10px 0; }
+        .gap-input { width: 140px; padding: 6px; border: 2px solid #ccc; border-radius: 8px; text-align: center; }
+        .correct { border-color: var(--green); background: var(--green-bg); }
+        .wrong { border-color: var(--red); background: var(--red-bg); }
+        .check-btn { margin-top: 10px; padding: 10px 24px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">English<span>NMT</span></div>
+</div>
+
+<div class="main">
+<h1>Reflexive Pronouns</h1>
+
+<div class="section">
+<h2>1. Пояснення теми</h2>
+<p><b>Reflexive pronouns</b> — це займенники, які показують, що дія повертається на самого виконавця.</p>
+<p><b>Форма:</b> myself, yourself, himself, herself, itself, ourselves, yourselves, themselves</p>
+
+<div class="example">
+I hurt <b>myself</b>.<br>
+Я поранив сам себе.
+</div>
+
+<div class="example">
+She introduced <b>herself</b>.
+</div>
+
+<p><b>Основні функції:</b></p>
+<ul>
+<li>Дія спрямована на себе</li>
+<li>Підсилення (I did it myself)</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>2. Важливі правила</h2>
+
+<p><b>1. Reflexive vs Object pronouns</b></p>
+<div class="example">
+I saw <b>him</b> (іншу людину)<br>
+I saw <b>myself</b> (себе)
+</div>
+
+<p><b>2. Після певних дієслів</b></p>
+<ul>
+<li>enjoy yourself</li>
+<li>behave yourself</li>
+<li>help yourself</li>
+</ul>
+
+<div class="example">
+We enjoyed <b>ourselves</b>.
+</div>
+
+<p><b>3. Підсилення</b></p>
+<div class="example">
+I did it <b>myself</b> (сам!)
+</div>
+
+<p><b>4. By myself</b> = сам, один</p>
+<div class="example">
+I live by <b>myself</b>.
+</div>
+
+<p><b>5. Коли НЕ використовується</b></p>
+<div class="example">
+❌ I feel myself happy<br>
+✅ I feel happy
+</div>
+</div>
+
+<div class="section">
+<h2>3. Типові помилки</h2>
+<ul>
+<li>❌ Me did it → ✅ I did it</li>
+<li>❌ I saw me → ✅ I saw myself</li>
+<li>❌ Myself did it → ✅ I did it myself</li>
+<li>❌ He enjoyed him → ✅ He enjoyed himself</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>4. Вправа (встав слово)</h2>
+
+1. I cut ___ <input id="g1" class="gap-input"><br><br>
+2. She taught ___ English <input id="g2" class="gap-input"><br><br>
+3. They built the house ___ <input id="g3" class="gap-input"><br><br>
+4. He introduced ___ <input id="g4" class="gap-input"><br><br>
+5. We enjoyed ___ <input id="g5" class="gap-input"><br>
+
+<button class="check-btn" onclick="check1()">Перевірити</button>
+</div>
+
+<div class="section">
+<h2>5. Вибір</h2>
+
+1. I saw ___ in the mirror<br>
+<input type="radio" name="q1" value="a"> me<br>
+<input type="radio" name="q1" value="b"> myself<br><br>
+
+2. She hurt ___<br>
+<input type="radio" name="q2" value="a"> herself<br>
+<input type="radio" name="q2" value="b"> her<br><br>
+
+3. We enjoyed ___<br>
+<input type="radio" name="q3" value="a"> us<br>
+<input type="radio" name="q3" value="b"> ourselves<br><br>
+
+4. He did it ___<br>
+<input type="radio" name="q4" value="a"> himself<br>
+<input type="radio" name="q4" value="b"> him<br><br>
+
+5. They introduced ___<br>
+<input type="radio" name="q5" value="a"> themselves<br>
+<input type="radio" name="q5" value="b"> them<br><br>
+
+<button class="check-btn" onclick="check2()">Перевірити</button>
+</div>
+
+<div class="section">
+<h2>6. Виправ помилки</h2>
+
+1. I saw me → <input id="e1" class="gap-input"><br><br>
+2. He enjoyed him → <input id="e2" class="gap-input"><br><br>
+3. Myself did it → <input id="e3" class="gap-input"><br><br>
+4. She hurt her → <input id="e4" class="gap-input"><br><br>
+5. We enjoyed us → <input id="e5" class="gap-input"><br>
+
+<button class="check-btn" onclick="check3()">Перевірити</button>
+</div>
+
+<div class="section">
+<h2>7. Переклад</h2>
+
+1. Я зробив це сам <input id="t1" class="gap-input"><br><br>
+2. Вона поранилася <input id="t2" class="gap-input"><br><br>
+3. Ми насолоджувалися <input id="t3" class="gap-input"><br><br>
+4. Він представився <input id="t4" class="gap-input"><br><br>
+5. Вони зробили це самі <input id="t5" class="gap-input"><br><br>
+
+<button class="check-btn" onclick="check4()">Перевірити</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=['myself','herself','themselves','himself','ourselves']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1]) el.className='gap-input correct'
+else el.className='gap-input wrong'
+}
+}
+
+function check2(){
+let a=['b','a','b','a','a']
+for(let i=1;i<=5;i++){
+let sel=document.querySelector('input[name=q'+i+']:checked')
+if(!sel) continue
+if(sel.value===a[i-1]) sel.parentElement.style.color='green'
+else sel.parentElement.style.color='red'
+}
+}
+
+function check3(){
+let a=['i saw myself','he enjoyed himself','i did it myself','she hurt herself','we enjoyed ourselves']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('e'+i)
+if(a.includes(norm(el.value))) el.className='gap-input correct'
+else el.className='gap-input wrong'
+}
+}
+
+function check4(){
+let a=['i did it myself','she hurt herself','we enjoyed ourselves','he introduced himself','they did it themselves']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap-input correct'
+else el.className='gap-input wrong'
+}
+}
+</script>
+
+</body>
+</html>

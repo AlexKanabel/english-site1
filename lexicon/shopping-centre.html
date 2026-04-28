@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Centre — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Shopping Centre</h1>
+        <div class="breadcrumb">Лексика → SHOPPING → Shopping Centre</div>
+
+        <!-- VOCABULARY -->
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">shopping centre / mall</div><div class="vocab-meaning">торговий центр</div></div>
+                <div class="vocab-card"><div class="vocab-word">ground floor</div><div class="vocab-meaning">перший поверх</div></div>
+                <div class="vocab-card"><div class="vocab-word">first floor</div><div class="vocab-meaning">другий поверх</div></div>
+                <div class="vocab-card"><div class="vocab-word">escalator</div><div class="vocab-meaning">ескалатор</div></div>
+                <div class="vocab-card"><div class="vocab-word">lift / elevator</div><div class="vocab-meaning">ліфт</div></div>
+                <div class="vocab-card"><div class="vocab-word">entrance</div><div class="vocab-meaning">вхід</div></div>
+                <div class="vocab-card"><div class="vocab-word">exit</div><div class="vocab-meaning">вихід</div></div>
+                <div class="vocab-card"><div class="vocab-word">car park / parking lot</div><div class="vocab-meaning">парковка</div></div>
+                <div class="vocab-card"><div class="vocab-word">food court</div><div class="vocab-meaning">фуд-корт</div></div>
+                <div class="vocab-card"><div class="vocab-word">kiosk</div><div class="vocab-meaning">кіоск</div></div>
+                <div class="vocab-card"><div class="vocab-word">boutique</div><div class="vocab-meaning">бутік</div></div>
+                <div class="vocab-card"><div class="vocab-word">anchor store</div><div class="vocab-meaning">головний магазин (у ТЦ)</div></div>
+                <div class="vocab-card"><div class="vocab-word">window shopping</div><div class="vocab-meaning">розглядання вітрин</div></div>
+                <div class="vocab-card"><div class="vocab-word">browse</div><div class="vocab-meaning">переглядати, роздивлятися</div></div>
+                <div class="vocab-card"><div class="vocab-word">opening hours</div><div class="vocab-meaning">години роботи</div></div>
+                <div class="vocab-card"><div class="vocab-word">closing time</div><div class="vocab-meaning">час закриття</div></div>
+                <div class="vocab-card"><div class="vocab-word">information desk</div><div class="vocab-meaning">інформаційна стійка</div></div>
+                <div class="vocab-card"><div class="vocab-word">toilet / restroom</div><div class="vocab-meaning">туалет</div></div>
+                <div class="vocab-card"><div class="vocab-word">changing room</div><div class="vocab-meaning">примірочна</div></div>
+                <div class="vocab-card"><div class="vocab-word">security guard</div><div class="vocab-meaning">охоронець</div></div>
+                <div class="vocab-card"><div class="vocab-word">sales</div><div class="vocab-meaning">розпродажі</div></div>
+                <div class="vocab-card"><div class="vocab-word">voucher</div><div class="vocab-meaning">ваучер, талон</div></div>
+                <div class="vocab-card"><div class="vocab-word">gift card</div><div class="vocab-meaning">подарункова картка</div></div>
+                <div class="vocab-card"><div class="vocab-word">loyalty card</div><div class="vocab-meaning">картка лояльності</div></div>
+                <div class="vocab-card"><div class="vocab-word">self-checkout</div><div class="vocab-meaning">самообслуговування (каса)</div></div>
+                <div class="vocab-card"><div class="vocab-word">ATM / cash machine</div><div class="vocab-meaning">банкомат</div></div>
+                <div class="vocab-card"><div class="vocab-word">directory</div><div class="vocab-meaning">довідник, покажчик</div></div>
+                <div class="vocab-card"><div class="vocab-word">level</div><div class="vocab-meaning">поверх, рівень</div></div>
+                <div class="vocab-card"><div class="vocab-word">crowded</div><div class="vocab-meaning">переповнений людьми</div></div>
+                <div class="vocab-card"><div class="vocab-word">spacious</div><div class="vocab-meaning">просторий</div></div>
+            </div>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">2</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                The new <input type="text" class="gap-input" id="e1_1" placeholder="1"> in our city is huge and very <input type="text" class="gap-input" id="e1_2" placeholder="2"> . It has five <input type="text" class="gap-input" id="e1_3" placeholder="3"> , and you can move between them using <input type="text" class="gap-input" id="e1_4" placeholder="4"> or lifts. On the top floor, there is a large <input type="text" class="gap-input" id="e1_5" placeholder="5"> with restaurants from all over the world. If you need help, go to the <input type="text" class="gap-input" id="e1_6" placeholder="6"> near the main <input type="text" class="gap-input" id="e1_7" placeholder="7"> .
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Matching -->
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. window shopping</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>покупки через вікно</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>розглядання вітрин</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>віконний шопінг</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>покупка вікон</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. loyalty card</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>кредитна картка</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>дебетова картка</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>картка лояльності</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>подарункова картка</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. self-checkout</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>самообслуговування</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>самовивіз</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>самоконтроль</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>автоматична перевірка</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. directory</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>директорія</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>покажчик, довідник</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>каталог товарів</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>розклад</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. food court</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>суд з їжею</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>фуд-корт</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>їдальня</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>ресторанний дворик</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. In British English, the floor at street level is called the...</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>first floor</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>ground floor</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>basement</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>top floor</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Where can you get cash inside a shopping centre?</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>At the information desk</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>At the food court</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>At the ATM</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>At the changing room</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What do people do when they look at shop windows without buying?</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>Bargain hunting</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>Window shopping</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>Sale browsing</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>Brand checking</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. A card that gives you points or discounts every time you shop is a...</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>Gift card</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>Credit card</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>Loyalty card</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>Debit card</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. If a shopping centre has too many people, it is...</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>Spacious</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>Quiet</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>Crowded</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>Empty</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Торговий центр відкривається о дев'ятій ранку.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Ми провели весь день, розглядаючи вітрини.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Фуд-корт був переповнений у суботу ввечері.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Де знаходиться найближчий банкомат?</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Парковка під торговим центром безкоштовна перші дві години.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Reading -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                The Grand Plaza is the largest shopping centre in our region. It opened three years ago and has quickly become the most popular place for shopping and entertainment. The building has four levels: the ground floor is mostly fashion boutiques and cosmetics stores, while the first floor has electronics and home goods. On the second floor, you will find a huge food court with over twenty restaurants and cafes. The top floor has a cinema and a children's play area. The centre is open from 10 a.m. to 10 p.m. every day. There is underground parking for two thousand cars, and the first hour is free. Many visitors come just for window shopping, especially during the holiday season when the decorations are spectacular. At the information desk near the main entrance, you can get a free directory map to help you find any store.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. How many levels does the Grand Plaza have?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>Three</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>Four</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>Five</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>Six</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What can you find on the first floor?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>Fashion boutiques</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>Electronics and home goods</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>Restaurants and cafes</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>A cinema</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Where is the food court located?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>On the ground floor</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>On the first floor</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>On the second floor</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>On the top floor</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. What is free for the first hour?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>Food at the food court</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>Cinema tickets</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>Directory maps</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>Parking</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Where can you get a free directory map?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>At the food court</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>At the information desk</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>At the car park entrance</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>At the cinema</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- EXERCISE 6: Dialogue gaps -->
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: доповніть діалог</h2>
+            <div class="exercise-text">
+                Tourist: Excuse me, could you tell me where the <input type="text" class="gap-input" id="e6_1" placeholder="1"> is?<br><br>
+                Assistant: Certainly, sir. Go straight ahead and take the <input type="text" class="gap-input" id="e6_2" placeholder="2"> to the second <input type="text" class="gap-input" id="e6_3" placeholder="3"> .<br><br>
+                Tourist: And where can I find an <input type="text" class="gap-input" id="e6_4" placeholder="4"> ?<br><br>
+                Assistant: There is one next to the <input type="text" class="gap-input" id="e6_5" placeholder="5"> desk, near the main entrance.
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <!-- EXERCISE 7: Error correction -->
+        <div class="section">
+            <h2><span class="num">8</span>Вправа: знайдіть та виправте помилку</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. The shopping mall is very crowd on weekends.</div>
+                <input type="text" class="translate-input" id="e7_1" placeholder="Виправлене речення">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. I left my car on the car park on the third floor.</div>
+                <input type="text" class="translate-input" id="e7_2" placeholder="Виправлене речення">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. The food court is on a second floor.</div>
+                <input type="text" class="translate-input" id="e7_3" placeholder="Виправлене речення">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Can I pay with loyalty card at the self-checkout?</div>
+                <input type="text" class="translate-input" id="e7_4" placeholder="Виправлене речення">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. The shopping centre opens on 10 a.m. every day.</div>
+                <input type="text" class="translate-input" id="e7_5" placeholder="Виправлене речення">
+            </div>
+            <button class="check-btn" onclick="checkEx7()">Перевірити</button>
+            <div class="feedback" id="f7"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/37</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/7</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+                <div class="summary-box"><div class="label">Діалог</div><div class="value" id="scoreEx6">0/5</div></div>
+                <div class="summary-box"><div class="label">Виправлення помилок</div><div class="value" id="scoreEx7">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/37</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0, ex7: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false, ex7: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6 + scores.ex7;
+            document.getElementById('stickyScore').textContent = total + '/37';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/37';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/7';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('scoreEx6').textContent = scores.ex6 + '/5';
+                document.getElementById('scoreEx7').textContent = scores.ex7 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['shopping centre', 'spacious', 'levels', 'escalators', 'food court', 'information desk', 'entrance'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 7 ? '✅ Відмінно! 7/7' : `❌ Результат: ${correct}/7. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 7 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'c', e2_3: 'a', e2_4: 'b', e2_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'b', e3_2: 'c', e3_3: 'b', e3_4: 'c', e3_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['the shopping centre opens at nine in the morning', 'the shopping mall opens at 9 am', 'the shopping centre opens at 9 a.m.'],
+                ['we spent the whole day window shopping', 'we spent all day window shopping'],
+                ['the food court was crowded on saturday evening', 'the food court was packed on saturday evening'],
+                ['where is the nearest atm', 'wheres the nearest atm', 'where can i find the nearest atm'],
+                ['the car park under the shopping centre is free for the first two hours', 'parking under the shopping mall is free for the first two hours']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'b', e5_3: 'c', e5_4: 'd', e5_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = ['food court', 'escalator', 'level', 'atm', 'information'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e6_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx7() {
+            const answers = [
+                ['the shopping mall is very crowded on weekends'],
+                ['i left my car in the car park on the third floor', 'i left my car in the parking lot on the third floor'],
+                ['the food court is on the second floor'],
+                ['can i pay with a loyalty card at the self-checkout'],
+                ['the shopping centre opens at 10 a.m. every day', 'the shopping mall opens at 10 am every day']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e7_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '').replace(/'/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, '').replace(/'/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex7 = correct; checked.ex7 = true;
+            const fb = document.getElementById('f7');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

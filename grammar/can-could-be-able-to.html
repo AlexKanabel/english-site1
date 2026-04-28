@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can. Could. Be Able to — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg: #FDF8F3; --bg-warm: #F5F0E8; --text: #2D2A26; --text-light: #6B6560; --accent: #3D405B; --accent-hover: #2F3247; --green: #81B29A; --green-bg: rgba(129,178,154,0.12); --red: #C84B31; --red-bg: rgba(200,75,49,0.08); --card: #FFFFFF; --shadow: rgba(45,42,38,0.06); --radius: 16px; --radius-sm: 10px; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; padding-bottom: 100px; }
+        .header { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: rgba(253,248,243,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(45,42,38,0.06); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; z-index: 100; }
+        .logo { font-size: 20px; font-weight: 700; }
+        .logo span { color: #E07A5F; }
+        .back-btn { padding: 8px 20px; background: var(--card); border: 1.5px solid rgba(45,42,38,0.1); border-radius: 50px; text-decoration: none; font-size: 14px; font-weight: 600; color: var(--text); }
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+        .section { background: var(--card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 20px; box-shadow: 0 4px 24px var(--shadow); }
+        .section h2 { font-size: 20px; font-weight: 700; margin-bottom: 20px; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+        .section h2 .num { width: 32px; height: 32px; background: var(--accent); color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .theory-block { margin-bottom: 24px; }
+        .theory-block h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .theory-block p, .theory-block li { font-size: 16px; line-height: 1.7; margin-bottom: 8px; }
+        .theory-block ul { padding-left: 22px; margin-bottom: 12px; }
+        .example-box { background: var(--bg-warm); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 10px 0; font-size: 15px; }
+        .example-box .en { font-weight: 600; }
+        .example-box .ua { color: var(--text-light); font-size: 14px; margin-top: 4px; }
+        .exercise-item { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(45,42,38,0.06); }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .exercise-text { background: var(--bg-warm); padding: 20px 22px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 16px; line-height: 1.8; }
+        .gap-input { display: inline-block; width: 130px; padding: 6px 10px; border: 2px solid rgba(45,42,38,0.15); border-radius: 8px; font-size: 15px; text-align: center; outline: none; margin: 0 4px; }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--bg); border-radius: var(--radius-sm); cursor: pointer; border: 2px solid transparent; }
+        .opt-label input { display: none; }
+        .opt-label .radio { width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2); border-radius: 50%; position: relative; flex-shrink: 0; }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after { content: ''; position: absolute; top: 3px; left: 3px; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+        .check-btn { padding: 10px 24px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: 600; margin-top: 10px; }
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+        .translate-input { width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15); border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px; }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+        .sticky-result { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--card); padding: 16px 32px; border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18); font-size: 16px; font-weight: 700; z-index: 50; display: flex; align-items: center; gap: 12px; transition: transform 0.4s; border: 2px solid var(--accent); }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+        .final-summary { background: linear-gradient(135deg, var(--accent), #5E60A3); color: white; padding: 28px 32px; border-radius: var(--radius); margin-top: 32px; display: none; }
+        .final-summary.active { display: block; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .summary-details { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+        .summary-box { background: rgba(255,255,255,0.2); padding: 14px; border-radius: var(--radius-sm); text-align: center; }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+        @media (max-width: 640px) { .header { padding: 0 20px; } h1 { font-size: 26px; } .section { padding: 22px 20px; } }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">English<span>NMT</span></div>
+    <a href="../index.html" class="back-btn">← На головну</a>
+</header>
+
+<main class="main">
+    <h1>Can. Could. Be Able to</h1>
+    <div class="breadcrumb">Граматика → MODALITY → Can. Could. Be Able to</div>
+
+    <div class="section">
+        <h2><span class="num">1</span>Пояснення теми</h2>
+        <p><strong>Can</strong>, <strong>could</strong> та <strong>be able to</strong> — це модальні конструкції, які виражають здатність, можливість або дозвіл виконати дію. Вони часто зустрічаються в завданнях НМТ і мають чіткі відмінності у вживанні.</p>
+        <p><strong>Can</strong> — теперішній час, здатність або дозвіл. <strong>Could</strong> — минулий час або більш ввічлива форма. <strong>Be able to</strong> — універсальна конструкція, яка працює в усіх часах і в ситуаціях, де can/could не підходять.</p>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">2</span>Правила та приклади використання</h2>
+
+        <div class="theory-block">
+            <h3>2.1 Can — здатність, можливість, дозвіл</h3>
+            <p><strong>Утворення:</strong> can + bare infinitive (без to)</p>
+            <p><strong>Вживання:</strong></p>
+            <ul>
+                <li>Здатність у теперішньому: <em>I can swim.</em></li>
+                <li>Можливість: <em>Anyone can make a mistake.</em></li>
+                <li>Дозвіл (неформальний): <em>You can go now.</em></li>
+                <li>Прохання (неформальне): <em>Can you help me?</em></li>
+            </ul>
+            <div class="example-box">
+                <div class="en">She <u>can</u> speak three languages.</div>
+                <div class="ua">Вона може говорити трьома мовами.</div>
+            </div>
+            <div class="example-box">
+                <div class="en"><u>Can</u> I use your phone?</div>
+                <div class="ua">Чи можу я скористатися твоїм телефоном?</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.2 Could — минулий час, ввічливість, умовність</h3>
+            <p><strong>Вживання:</strong></p>
+            <ul>
+                <li>Здатність у минулому (загальна): <em>When I was young, I could run fast.</em></li>
+                <li>Ввічливе прохання: <em>Could you open the window?</em></li>
+                <li>Можливість (менш впевнена): <em>It could rain tomorrow.</em></li>
+                <li>Умовні речення: <em>If I had money, I could buy a car.</em></li>
+            </ul>
+            <div class="example-box">
+                <div class="en">I <u>could</u> play the piano when I was five.</div>
+                <div class="ua">Я міг грати на піаніно, коли мені було п'ять.</div>
+            </div>
+            <div class="example-box">
+                <div class="en"><u>Could</u> you pass me the salt, please?</div>
+                <div class="ua">Чи не могли б ви передати мені сіль?</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.3 Be able to — універсальна конструкція</h3>
+            <p><strong>Вживання:</strong></p>
+            <ul>
+                <li>Коли потрібен інфінітив: <em>I'd like to be able to fly.</em></li>
+                <li>Коли потрібен -ing форма: <em>Being able to drive is useful.</em></li>
+                <li>Майбутній час: <em>I'll be able to come tomorrow.</em></li>
+                <li>Perfect tenses: <em>I have been able to finish.</em></li>
+                <li><strong>Одинична дія в минулому</strong> (замість could): <em>I was able to finish the race.</em> (= I managed to finish)</li>
+            </ul>
+            <div class="example-box">
+                <div class="en">I <u>was able to</u> solve the problem.</div>
+                <div class="ua">Я зміг вирішити проблему. (одинична дія)</div>
+            </div>
+            <div class="example-box">
+                <div class="en">She <u>has been able to</u> work from home.</div>
+                <div class="ua">Вона мала можливість працювати з дому.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.4 Could vs. Was able to в минулому</h3>
+            <p><strong>Could</strong> — загальна здатність у минулому (не для одиничних дій).</p>
+            <p><strong>Was/were able to</strong> — одинична дія в минулому, яка вдалася (managed to).</p>
+            <div class="example-box">
+                <div class="en">I <u>could</u> swim when I was a child. (загальна здатність)</div>
+                <div class="ua">Я вміла плавати, коли була дитиною.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">The fire was serious, but everyone <u>was able to</u> escape. (одинична дія)</div>
+                <div class="ua">Пожежа була серйозною, але всім вдалося втекти.</div>
+            </div>
+            <p><strong>Виняток:</strong> у запереченнях could теж може означати одиничну дію: <em>I couldn't open the door.</em></p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">3</span>Особливості та типові помилки</h2>
+        <ul>
+            <li><strong>Can</strong> не має форми на -s: ❌ <em>She cans</em> → ✅ <em>She can</em>.</li>
+            <li><strong>Can</strong> не має інфінітива: ❌ <em>I want to can</em> → ✅ <em>I want to be able to</em>.</li>
+            <li><strong>Could</strong> для минулого — тільки загальна здатність. Для одиничної дії — <em>was able to</em> або <em>managed to</em>.</li>
+            <li><strong>Be able to</strong> не використовується з модальними дієсловами: ❌ <em>I can be able to</em> → ✅ <em>I can</em> або <em>I am able to</em>.</li>
+            <li><strong>Could</strong> у проханні ввічливіше, ніж <em>can</em>: <em>Could you help me?</em> vs <em>Can you help me?</em></li>
+            <li><strong>Can't have done</strong> — заперечна дедукція: <em>She can't have seen us.</em> (Вона не могла нас бачити).</li>
+            <li><strong>Could have done</strong> — нездійснена можливість у минулому: <em>I could have helped you.</em> (Я міг би тобі допомогти, але не допоміг).</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">4</span>Вправа: впишіть can, could, be able to</h2>
+        <div class="exercise-text">
+            1. I <input type="text" class="gap-input" id="g1"> swim since I was five.<br>
+            2. She <input type="text" class="gap-input" id="g2"> speak French when she was young.<br>
+            3. I <input type="text" class="gap-input" id="g3"> to finish the work yesterday.<br>
+            4. <input type="text" class="gap-input" id="g4"> you help me with this bag?<br>
+            5. I hope I <input type="text" class="gap-input" id="g5"> to come to the party.
+        </div>
+        <button class="check-btn" onclick="checkGaps('g',5,['have been able','could','was able','could','will be able'])">Перевірити</button>
+        <div class="feedback" id="fg"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">5</span>Вправа: оберіть правильний варіант</h2>
+
+        <div class="exercise-item">
+            <div class="question">1. _____ you swim when you were five?</div>
+            <div class="options" id="c1_opts">
+                <label class="opt-label"><input type="radio" name="c1" value="a"><span class="radio"></span>Can</label>
+                <label class="opt-label"><input type="radio" name="c1" value="b"><span class="radio"></span>Could</label>
+                <label class="opt-label"><input type="radio" name="c1" value="c"><span class="radio"></span>Were you able</label>
+                <label class="opt-label"><input type="radio" name="c1" value="d"><span class="radio"></span>Did you can</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">2. I'm sorry, I _____ come to your party tomorrow.</div>
+            <div class="options" id="c2_opts">
+                <label class="opt-label"><input type="radio" name="c2" value="a"><span class="radio"></span>can't</label>
+                <label class="opt-label"><input type="radio" name="c2" value="b"><span class="radio"></span>couldn't</label>
+                <label class="opt-label"><input type="radio" name="c2" value="c"><span class="radio"></span>don't can</label>
+                <label class="opt-label"><input type="radio" name="c2" value="d"><span class="radio"></span>am not able</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">3. The fire was serious, but everyone _____ escape.</div>
+            <div class="options" id="c3_opts">
+                <label class="opt-label"><input type="radio" name="c3" value="a"><span class="radio"></span>could</label>
+                <label class="opt-label"><input type="radio" name="c3" value="b"><span class="radio"></span>was able to</label>
+                <label class="opt-label"><input type="radio" name="c3" value="c"><span class="radio"></span>can</label>
+                <label class="opt-label"><input type="radio" name="c3" value="d"><span class="radio"></span>is able to</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">4. _____ you pass me the salt, please?</div>
+            <div class="options" id="c4_opts">
+                <label class="opt-label"><input type="radio" name="c4" value="a"><span class="radio"></span>Can</label>
+                <label class="opt-label"><input type="radio" name="c4" value="b"><span class="radio"></span>Could</label>
+                <label class="opt-label"><input type="radio" name="c4" value="c"><span class="radio"></span>Are you able</label>
+                <label class="opt-label"><input type="radio" name="c4" value="d"><span class="radio"></span>Both a and b are correct</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">5. I'd like _____ to speak Chinese.</div>
+            <div class="options" id="c5_opts">
+                <label class="opt-label"><input type="radio" name="c5" value="a"><span class="radio"></span>can</label>
+                <label class="opt-label"><input type="radio" name="c5" value="b"><span class="radio"></span>to can</label>
+                <label class="opt-label"><input type="radio" name="c5" value="c"><span class="radio"></span>to be able</label>
+                <label class="opt-label"><input type="radio" name="c5" value="d"><span class="radio"></span>being able</label>
+            </div>
+        </div>
+        <button class="check-btn" onclick="checkChoice({c1:'b',c2:'a',c3:'b',c4:'d',c5:'c'},'fc')">Перевірити</button>
+        <div class="feedback" id="fc"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">6</span>Вправа: виправте помилки</h2>
+
+        <div class="exercise-item">
+            <div class="question">1. She cans play the guitar very well.</div>
+            <div class="options" id="e1_opts">
+                <label class="opt-label"><input type="radio" name="e1" value="a"><span class="radio"></span>cans play</label>
+                <label class="opt-label"><input type="radio" name="e1" value="b"><span class="radio"></span>can play</label>
+                <label class="opt-label"><input type="radio" name="e1" value="c"><span class="radio"></span>could plays</label>
+                <label class="opt-label"><input type="radio" name="e1" value="d"><span class="radio"></span>is able play</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">2. I want to can speak German fluently.</div>
+            <div class="options" id="e2_opts">
+                <label class="opt-label"><input type="radio" name="e2" value="a"><span class="radio"></span>to can speak</label>
+                <label class="opt-label"><input type="radio" name="e2" value="b"><span class="radio"></span>to be able to speak</label>
+                <label class="opt-label"><input type="radio" name="e2" value="c"><span class="radio"></span>can to speak</label>
+                <label class="opt-label"><input type="radio" name="e2" value="d"><span class="radio"></span>being able speak</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">3. I could finish the race despite the rain.</div>
+            <div class="options" id="e3_opts">
+                <label class="opt-label"><input type="radio" name="e3" value="a"><span class="radio"></span>could finish</label>
+                <label class="opt-label"><input type="radio" name="e3" value="b"><span class="radio"></span>was able to finish</label>
+                <label class="opt-label"><input type="radio" name="e3" value="c"><span class="radio"></span>can finish</label>
+                <label class="opt-label"><input type="radio" name="e3" value="d"><span class="radio"></span>did finish</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">4. He don't can drive a car.</div>
+            <div class="options" id="e4_opts">
+                <label class="opt-label"><input type="radio" name="e4" value="a"><span class="radio"></span>don't can</label>
+                <label class="opt-label"><input type="radio" name="e4" value="b"><span class="radio"></span>can't</label>
+                <label class="opt-label"><input type="radio" name="e4" value="c"><span class="radio"></span>doesn't can</label>
+                <label class="opt-label"><input type="radio" name="e4" value="d"><span class="radio"></span>isn't able</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">5. I can be able to help you tomorrow.</div>
+            <div class="options" id="e5_opts">
+                <label class="opt-label"><input type="radio" name="e5" value="a"><span class="radio"></span>can be able</label>
+                <label class="opt-label"><input type="radio" name="e5" value="b"><span class="radio"></span>will be able</label>
+                <label class="opt-label"><input type="radio" name="e5" value="c"><span class="radio"></span>could be able</label>
+                <label class="opt-label"><input type="radio" name="e5" value="d"><span class="radio"></span>am able</label>
+            </div>
+        </div>
+        <button class="check-btn" onclick="checkChoice({e1:'b',e2:'b',e3:'b',e4:'b',e5:'b'},'fe')">Перевірити</button>
+        <div class="feedback" id="fe"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">7</span>Вправа: перекладіть речення</h2>
+
+        <div class="exercise-item">
+            <div class="question">1. Вона може говорити трьома мовами.</div>
+            <input type="text" class="translate-input" id="t1" placeholder="Ваша відповідь">
+        </div>
+        <div class="exercise-item">
+            <div class="question">2. Чи не могли б ви відчинити вікно?</div>
+            <input type="text" class="translate-input" id="t2" placeholder="Ваша відповідь">
+        </div>
+        <div class="exercise-item">
+            <div class="question">3. Я зміг вирішити проблему вчора.</div>
+            <input type="text" class="translate-input" id="t3" placeholder="Ваша відповідь">
+        </div>
+        <div class="exercise-item">
+            <div class="question">4. Я сподіваюся, зможу прийти на вечірку.</div>
+            <input type="text" class="translate-input" id="t4" placeholder="Ваша відповідь">
+        </div>
+        <div class="exercise-item">
+            <div class="question">5. Він не міг нас почути через шум.</div>
+            <input type="text" class="translate-input" id="t5" placeholder="Ваша відповідь">
+        </div>
+        <button class="check-btn" onclick="checkTrans([
+            ['she can speak three languages'],
+            ['could you open the window'],
+            ['i was able to solve the problem yesterday'],
+            ['i hope i will be able to come to the party'],
+            ['he couldnt hear us because of the noise','he wasnt able to hear us because of the noise']
+        ],'t','ft')">Перевірити</button>
+        <div class="feedback" id="ft"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">8</span>Вправа: could have done / can't have done</h2>
+        <div class="exercise-text">
+            1. She <input type="text" class="gap-input" id="p1"> (could / can't) have forgotten — I reminded her yesterday.<br>
+            2. You <input type="text" class="gap-input" id="p2"> (could / can't) have told me earlier!<br>
+            3. He <input type="text" class="gap-input" id="p3"> (could / can't) have seen us — we were hiding.<br>
+            4. I <input type="text" class="gap-input" id="p4"> (could / can't) have helped you, but I didn't know.<br>
+            5. They <input type="text" class="gap-input" id="p5"> (could / can't) have arrived already — the train is late.
+        </div>
+        <button class="check-btn" onclick="checkGaps('p',5,['cant','could','cant','could','cant'])">Перевірити</button>
+        <div class="feedback" id="fp"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">9</span>Вправа: оберіть правильне речення</h2>
+
+        <div class="exercise-item">
+            <div class="question">1.</div>
+            <div class="options" id="s1_opts">
+                <label class="opt-label"><input type="radio" name="s1" value="a"><span class="radio"></span>I could swim when I was a child.</label>
+                <label class="opt-label"><input type="radio" name="s1" value="b"><span class="radio"></span>I was able to swim when I was a child.</label>
+                <label class="opt-label"><input type="radio" name="s1" value="c"><span class="radio"></span>Both are correct.</label>
+                <label class="opt-label"><input type="radio" name="s1" value="d"><span class="radio"></span>Both are wrong.</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">2.</div>
+            <div class="options" id="s2_opts">
+                <label class="opt-label"><input type="radio" name="s2" value="a"><span class="radio"></span>I could finish the exam in time.</label>
+                <label class="opt-label"><input type="radio" name="s2" value="b"><span class="radio"></span>I was able to finish the exam in time.</label>
+                <label class="opt-label"><input type="radio" name="s2" value="c"><span class="radio"></span>Both are correct.</label>
+                <label class="opt-label"><input type="radio" name="s2" value="d"><span class="radio"></span>Both are wrong.</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">3.</div>
+            <div class="options" id="s3_opts">
+                <label class="opt-label"><input type="radio" name="s3" value="a"><span class="radio"></span>She cans speak French.</label>
+                <label class="opt-label"><input type="radio" name="s3" value="b"><span class="radio"></span>She can speak French.</label>
+                <label class="opt-label"><input type="radio" name="s3" value="c"><span class="radio"></span>Both are correct.</label>
+                <label class="opt-label"><input type="radio" name="s3" value="d"><span class="radio"></span>Both are wrong.</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">4.</div>
+            <div class="options" id="s4_opts">
+                <label class="opt-label"><input type="radio" name="s4" value="a"><span class="radio"></span>I want to can help you.</label>
+                <label class="opt-label"><input type="radio" name="s4" value="b"><span class="radio"></span>I want to be able to help you.</label>
+                <label class="opt-label"><input type="radio" name="s4" value="c"><span class="radio"></span>Both are correct.</label>
+                <label class="opt-label"><input type="radio" name="s4" value="d"><span class="radio"></span>Both are wrong.</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">5.</div>
+            <div class="options" id="s5_opts">
+                <label class="opt-label"><input type="radio" name="s5" value="a"><span class="radio"></span>I'll can come tomorrow.</label>
+                <label class="opt-label"><input type="radio" name="s5" value="b"><span class="radio"></span>I'll be able to come tomorrow.</label>
+                <label class="opt-label"><input type="radio" name="s5" value="c"><span class="radio"></span>Both are correct.</label>
+                <label class="opt-label"><input type="radio" name="s5" value="d"><span class="radio"></span>Both are wrong.</label>
+            </div>
+        </div>
+        <button class="check-btn" onclick="checkChoice({s1:'c',s2:'b',s3:'b',s4:'b',s5:'b'},'fs')">Перевірити</button>
+        <div class="feedback" id="fs"></div>
+    </div>
+
+    <div class="final-summary" id="finalSummary">
+        <h3>🎉 Вітаємо! Ви завершили тему</h3>
+        <p>Ось ваш підсумковий результат:</p>
+        <div class="summary-details">
+            <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/25</div></div>
+            <div class="summary-box"><div class="label">Gaps</div><div class="value" id="scoreG">0/5</div></div>
+            <div class="summary-box"><div class="label">Вибір</div><div class="value" id="scoreC">0/5</div></div>
+            <div class="summary-box"><div class="label">Помилки</div><div class="value" id="scoreE">0/5</div></div>
+            <div class="summary-box"><div class="label">Переклад</div><div class="value" id="scoreT">0/5</div></div>
+            <div class="summary-box"><div class="label">Could have</div><div class="value" id="scoreP">0/5</div></div>
+        </div>
+    </div>
+
+</main>
+
+<div class="sticky-result" id="stickyResult">
+    <span>Набрано:</span>
+    <span class="score" id="stickyScore">0/25</span>
+</div>
+
+<script>
+let scores = { g:0, c:0, e:0, t:0, p:0, s:0 };
+let checked = { g:false, c:false, e:false, t:false, p:false, s:false };
+
+function updateSticky() {
+    const total = scores.g + scores.c + scores.e + scores.t + scores.p + scores.s;
+    document.getElementById('stickyScore').textContent = total + '/25';
+    document.getElementById('stickyResult').classList.add('visible');
+    if (Object.values(checked).every(v => v)) {
+        document.getElementById('totalScore').textContent = total + '/25';
+        document.getElementById('scoreG').textContent = scores.g + '/5';
+        document.getElementById('scoreC').textContent = scores.c + '/5';
+        document.getElementById('scoreE').textContent = scores.e + '/5';
+        document.getElementById('scoreT').textContent = scores.t + '/5';
+        document.getElementById('scoreP').textContent = scores.p + '/5';
+        document.getElementById('scoreS').textContent = scores.s + '/5';
+        document.getElementById('finalSummary').classList.add('active');
+        document.getElementById('stickyResult').style.display = 'none';
+    }
+}
+
+function norm(t) { return t.trim().toLowerCase().replace(/[.,!?:;']/g, '').replace(/\s+/g, ' '); }
+
+function checkGaps(prefix, count, answers) {
+    let correct = 0;
+    for (let i = 1; i <= count; i++) {
+        const inp = document.getElementById(prefix + i);
+        const val = norm(inp.value);
+        const ans = norm(answers[i-1]);
+        if (val === ans) { inp.classList.add('correct'); inp.classList.remove('wrong'); correct++; }
+        else { inp.classList.add('wrong'); inp.classList.remove('correct'); }
+    }
+    scores[prefix] = correct; checked[prefix] = true;
+    const fb = document.getElementById('f' + prefix);
+    fb.textContent = correct === count ? '✅ Відмінно!' : `❌ Результат: ${correct}/${count}`;
+    fb.className = 'feedback ' + (correct === count ? 'correct' : 'wrong');
+    updateSticky();
+}
+
+function checkChoice(answers, fbId) {
+    let correct = 0, key = fbId.replace('f','');
+    for (let k in answers) {
+        const opts = document.getElementById(k + '_opts');
+        const sel = document.querySelector(`input[name="${k}"]:checked`);
+        opts.querySelectorAll('.opt-label').forEach(lb => {
+            lb.classList.add('disabled');
+            const inp = lb.querySelector('input');
+            if (inp.value === answers[k]) lb.classList.add('correct');
+            else if (sel && inp === sel) lb.classList.add('wrong');
+        });
+        if (sel && sel.value === answers[k]) correct++;
+    }
+    scores[key] = correct; checked[key] = true;
+    const fb = document.getElementById(fbId);
+    fb.textContent = `Результат: ${correct}/5`;
+    fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+    updateSticky();
+}
+
+function checkTrans(answers, prefix, fbId) {
+    let correct = 0, key = fbId.replace('f','');
+    answers.forEach((ansList, i) => {
+        const inp = document.getElementById(prefix + (i+1));
+        const val = norm(inp.value);
+        const ok = ansList.some(a => norm(a) === val);
+        if (ok) { inp.classList.add('correct'); inp.classList.remove('wrong'); correct++; }
+        else { inp.classList.add('wrong'); inp.classList.remove('correct'); }
+    });
+    scores[key] = correct; checked[key] = true;
+    const fb = document.getElementById(fbId);
+    fb.textContent = `Результат: ${correct}/5`;
+    fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+    updateSticky();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education System — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .rule-box {
+            background: var(--bg-warm); padding: 18px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 16px;
+            border-left: 4px solid var(--accent);
+        }
+        .rule-box h4 {
+            font-size: 16px; font-weight: 700; margin-bottom: 8px;
+            color: var(--text);
+        }
+        .rule-box p {
+            font-size: 15px; color: var(--text-light); line-height: 1.7;
+        }
+        .rule-box ul {
+            margin-top: 8px; padding-left: 20px;
+        }
+        .rule-box li {
+            font-size: 15px; color: var(--text-light); margin-bottom: 6px;
+        }
+        .rule-box .example {
+            font-style: italic; color: var(--accent);
+            margin-top: 8px; font-size: 15px;
+        }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>Education System</h1>
+        <div class="breadcrumb">Лексика → EDUCATION → Education System</div>
+
+        <!-- VOCABULARY -->
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">education</div><div class="vocab-meaning">освіта</div></div>
+                <div class="vocab-card"><div class="vocab-word">school</div><div class="vocab-meaning">школа</div></div>
+                <div class="vocab-card"><div class="vocab-word">nursery school</div><div class="vocab-meaning">дитячий садок (для малят)</div></div>
+                <div class="vocab-card"><div class="vocab-word">kindergarten</div><div class="vocab-meaning">дитячий садок</div></div>
+                <div class="vocab-card"><div class="vocab-word">primary school</div><div class="vocab-meaning">початкова школа</div></div>
+                <div class="vocab-card"><div class="vocab-word">secondary school</div><div class="vocab-meaning">середня школа</div></div>
+                <div class="vocab-card"><div class="vocab-word">high school</div><div class="vocab-meaning">старшокласна школа</div></div>
+                <div class="vocab-card"><div class="vocab-word">comprehensive school</div><div class="vocab-meaning">загальноосвітня школа</div></div>
+                <div class="vocab-card"><div class="vocab-word">grammar school</div><div class="vocab-meaning">гімназія (вибіркова)</div></div>
+                <div class="vocab-card"><div class="vocab-word">private school</div><div class="vocab-meaning">приватна школа</div></div>
+                <div class="vocab-card"><div class="vocab-word">state school</div><div class="vocab-meaning">державна школа</div></div>
+                <div class="vocab-card"><div class="vocab-word">boarding school</div><div class="vocab-meaning">школа-інтернат</div></div>
+                <div class="vocab-card"><div class="vocab-word">single-sex school</div><div class="vocab-meaning">школа для хлопчиків або дівчаток</div></div>
+                <div class="vocab-card"><div class="vocab-word">mixed school</div><div class="vocab-meaning">змішана школа</div></div>
+                <div class="vocab-card"><div class="vocab-word">college</div><div class="vocab-meaning">коледж</div></div>
+                <div class="vocab-card"><div class="vocab-word">sixth form college</div><div class="vocab-meaning">коледж для учнів 16-18 років</div></div>
+                <div class="vocab-card"><div class="vocab-word">university</div><div class="vocab-meaning">університет</div></div>
+                <div class="vocab-card"><div class="vocab-word">academy</div><div class="vocab-meaning">академія</div></div>
+                <div class="vocab-card"><div class="vocab-word">institute</div><div class="vocab-meaning">інститут</div></div>
+                <div class="vocab-card"><div class="vocab-word">faculty</div><div class="vocab-meaning">факультет</div></div>
+                <div class="vocab-card"><div class="vocab-word">department</div><div class="vocab-meaning">відділення, кафедра</div></div>
+                <div class="vocab-card"><div class="vocab-word">course</div><div class="vocab-meaning">курс, курс навчання</div></div>
+                <div class="vocab-card"><div class="vocab-word">degree</div><div class="vocab-meaning">ступінь, диплом</div></div>
+                <div class="vocab-card"><div class="vocab-word">bachelor's degree</div><div class="vocab-meaning">бакалавр</div></div>
+                <div class="vocab-card"><div class="vocab-word">master's degree</div><div class="vocab-meaning">магістр</div></div>
+                <div class="vocab-card"><div class="vocab-word">doctorate (PhD)</div><div class="vocab-meaning">доктор наук</div></div>
+                <div class="vocab-card"><div class="vocab-word">diploma</div><div class="vocab-meaning">диплом</div></div>
+                <div class="vocab-card"><div class="vocab-word">certificate</div><div class="vocab-meaning">сертифікат</div></div>
+                <div class="vocab-card"><div class="vocab-word">qualification</div><div class="vocab-meaning">кваліфікація</div></div>
+                <div class="vocab-card"><div class="vocab-word">curriculum</div><div class="vocab-meaning">навчальний план</div></div>
+                <div class="vocab-card"><div class="vocab-word">syllabus</div><div class="vocab-meaning">навчальна програма</div></div>
+                <div class="vocab-card"><div class="vocab-word">subject</div><div class="vocab-meaning">предмет</div></div>
+                <div class="vocab-card"><div class="vocab-word">compulsory</div><div class="vocab-meaning">обов'язковий</div></div>
+                <div class="vocab-card"><div class="vocab-word">optional</div><div class="vocab-meaning">вибірковий, факультативний</div></div>
+                <div class="vocab-card"><div class="vocab-word">semester</div><div class="vocab-meaning">семестр</div></div>
+                <div class="vocab-card"><div class="vocab-word">term</div><div class="vocab-meaning">семестр, чверть (у школі)</div></div>
+                <div class="vocab-card"><div class="vocab-word">academic year</div><div class="vocab-meaning">навчальний рік</div></div>
+                <div class="vocab-card"><div class="vocab-word">tuition</div><div class="vocab-meaning">навчання, плата за навчання</div></div>
+                <div class="vocab-card"><div class="vocab-word">tuition fees</div><div class="vocab-meaning">плата за навчання</div></div>
+                <div class="vocab-card"><div class="vocab-word">scholarship</div><div class="vocab-meaning">стипендія, грант</div></div>
+                <div class="vocab-card"><div class="vocab-word">grant</div><div class="vocab-meaning">грант, стипендія</div></div>
+                <div class="vocab-card"><div class="vocab-word">student loan</div><div class="vocab-meaning">студентський кредит</div></div>
+                <div class="vocab-card"><div class="vocab-word">enrol</div><div class="vocab-meaning">зараховувати, записуватися</div></div>
+                <div class="vocab-card"><div class="vocab-word">apply</div><div class="vocab-meaning">подавати заявку</div></div>
+                <div class="vocab-card"><div class="vocab-word">admission</div><div class="vocab-meaning">вступ, зарахування</div></div>
+                <div class="vocab-card"><div class="vocab-word">entrance exam</div><div class="vocab-meaning">вступний іспит</div></div>
+                <div class="vocab-card"><div class="vocab-word">GCSE</div><div class="vocab-meaning">іспит за програмою середньої школи (Велика Британія)</div></div>
+                <div class="vocab-card"><div class="vocab-word">A-levels</div><div class="vocab-meaning">випускні іспити (Велика Британія)</div></div>
+                <div class="vocab-card"><div class="vocab-word">SAT</div><div class="vocab-meaning">стандартизований іспит (США)</div></div>
+                <div class="vocab-card"><div class="vocab-word">graduate</div><div class="vocab-meaning">випускник, випускатися</div></div>
+                <div class="vocab-card"><div class="vocab-word">undergraduate</div><div class="vocab-meaning">студент бакалаврату</div></div>
+                <div class="vocab-card"><div class="vocab-word">postgraduate</div><div class="vocab-meaning">аспірант, магістрант</div></div>
+                <div class="vocab-card"><div class="vocab-word">drop out</div><div class="vocab-meaning">кидати навчання</div></div>
+                <div class="vocab-card"><div class="vocab-word">expel</div><div class="vocab-meaning">виключати (з навчального закладу)</div></div>
+                <div class="vocab-card"><div class="vocab-word">gap year</div><div class="vocab-meaning">академічна відпустка (рік)</div></div>
+                <div class="vocab-card"><div class="vocab-word">distance learning</div><div class="vocab-meaning">дистанційне навчання</div></div>
+                <div class="vocab-card"><div class="vocab-word">homeschooling</div><div class="vocab-meaning">домашнє навчання</div></div>
+                <div class="vocab-card"><div class="vocab-word">extracurricular</div><div class="vocab-meaning">позакласний</div></div>
+            </div>
+        </div>
+
+        <!-- RULES -->
+        <div class="section">
+            <h2><span class="num">2</span>Пояснення та правила використання</h2>
+            
+            <div class="rule-box">
+                <h4>🔹 Британська система освіти</h4>
+                <ul>
+                    <li><strong>Nursery school</strong> — 3-4 роки (необов'язково)</li>
+                    <li><strong>Primary school</strong> — 4-11 років (Key Stage 1-2)</li>
+                    <li><strong>Secondary school</strong> — 11-16 років (Key Stage 3-4)</li>
+                    <li><strong>Sixth form / College</strong> — 16-18 років (A-levels)</li>
+                    <li><strong>University</strong> — 18+ років (Bachelor's 3-4 роки, Master's 1-2 роки, PhD 3-4 роки)</li>
+                </ul>
+                <p class="example">Приклад: In the UK, children start primary school at the age of four or five. — У Великій Британії діти йдуть у початкову школу у чотири або п'ять років.</p>
+            </div>
+
+            <div class="rule-box">
+                <h4>🔹 Американська система освіти</h4>
+                <ul>
+                    <li><strong>Elementary school</strong> — 5-11 років (Kindergarten + Grades 1-5)</li>
+                    <li><strong>Middle school / Junior high</strong> — 11-14 років (Grades 6-8)</li>
+                    <li><strong>High school</strong> — 14-18 років (Grades 9-12)</li>
+                    <li><strong>College / University</strong> — 18+ років (Bachelor's 4 роки, Master's 2 роки, PhD 4-6 років)</li>
+                </ul>
+                <p class="example">Приклад: American students take the SAT before applying to college. — Американські студенти здають SAT перед подачею заявки до коледжу.</p>
+            </div>
+
+            <div class="rule-box">
+                <h4>🔹 Різниця між college та university</h4>
+                <ul>
+                    <li><strong>College</strong> — коледж (менший заклад, пропонує ступінь associate або bachelor's); у Британії — коледж для учнів 16-18 років</li>
+                    <li><strong>University</strong> — університет (великий заклад, пропонує ступені від bachelor's до PhD)</li>
+                </ul>
+                <p class="example">Приклад: She went to college to study nursing before transferring to a university. — Вона пішла в коледж вивчати сестринську справу, перш ніж перевестися до університету.</p>
+            </div>
+
+            <div class="rule-box">
+                <h4>🔹 Прийменники з освітою</h4>
+                <ul>
+                    <li><strong>at school / university</strong> — навчатися в... (She is at university)</li>
+                    <li><strong>in a class / lesson</strong> — на уроці</li>
+                    <li><strong>on a course</strong> — на курсі</li>
+                    <li><strong>apply to / for</strong> — подати заявку до / на (apply to a university, apply for a scholarship)</li>
+                    <li><strong>enrol in / on</strong> — зарахуватися на (enrol in a course)</li>
+                    <li><strong>graduate from</strong> — випуститися з (graduate from university)</li>
+                    <li><strong>study for</strong> — готуватися до (study for exams)</li>
+                </ul>
+                <p class="example">Приклад: He applied to five universities and got offers from three of them. — Він подав заявки до п'яти університетів і отримав пропозиції від трьох із них.</p>
+            </div>
+
+            <div class="rule-box">
+                <h4>🔹 Ступені та кваліфікації</h4>
+                <ul>
+                    <li><strong>Bachelor's degree (BA / BSc)</strong> — бакалавр (3-4 роки)</li>
+                    <li><strong>Master's degree (MA / MSc)</strong> — магістр (1-2 роки)</li>
+                    <li><strong>Doctorate / PhD</strong> — доктор наук (3-4 роки)</li>
+                    <li><strong>Do a degree in</strong> — отримати ступінь з... (She did a degree in Psychology)</li>
+                    <li><strong>Get a qualification in</strong> — отримати кваліфікацію з...</li>
+                </ul>
+                <p class="example">Приклад: After completing his master's degree, he decided to pursue a PhD in Physics. — Після завершення магістратури він вирішив здобувати докторський ступінь з фізики.</p>
+            </div>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                In the UK, children usually start <input type="text" class="gap-input" id="e1_1" placeholder="1"> school at the age of four or five. After completing <input type="text" class="gap-input" id="e1_2" placeholder="2"> school at eleven, they move on to <input type="text" class="gap-input" id="e1_3" placeholder="3"> school. At sixteen, students take their <input type="text" class="gap-input" id="e1_4" placeholder="4"> exams. Those who want to go to <input type="text" class="gap-input" id="e1_5" placeholder="5"> usually continue with A-levels.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Matching -->
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. syllabus</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>навчальний план</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>навчальна програма</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>предмет</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>семестр</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. tuition fees</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>плата за навчання</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>стипендія</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>грант</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>кредит</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. undergraduate</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>випускник</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>аспірант</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>студент бакалаврату</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>доктор наук</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. compulsory</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>вибірковий</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>обов'язковий</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>позакласний</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>додатковий</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. drop out</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>випускатися</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>кидати навчання</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>виключати</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>зараховувати</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. In the UK, students take A-levels at the age of...</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>14-15</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>16-18</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>11-12</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>18-20</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. A student who is studying for their first degree at university is called an...</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>Graduate</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>Postgraduate</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>Undergraduate</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>Professor</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Money given to a student to help pay for their studies, usually based on academic merit, is a...</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>Student loan</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>Grant</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>Scholarship</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>Tuition fee</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. In the US, the test that high school students take before applying to college is called the...</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>GCSE</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>A-level</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>SAT</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>IELTS</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. A year that a student takes off between school and university, usually to travel or work, is called a...</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>Semester</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>Gap year</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>Term</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>Course year</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Вона отримала стипендію на навчання в Оксфорді.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Після закінчення школи він вирішив взяти академічну відпустку.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Математика та англійська мова є обов'язковими предметами.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Він подав заявку до п'яти університетів.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Вона випустилася з університету зі ступенем бакалавра журналістики.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Reading -->
+        <div class="section">
+            <h2><span class="num">7</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Emma grew up in London and attended a state comprehensive school. At sixteen, she took her GCSEs and achieved excellent grades in all her subjects. She then enrolled in a sixth form college to study for her A-levels in History, English Literature, and Biology. During her final year, Emma applied to five universities, including Oxford and Cambridge. She was offered a place at Cambridge to read History, but the tuition fees were very high. Fortunately, she was awarded a scholarship that covered most of her expenses. After completing her bachelor's degree, Emma decided to pursue a master's degree in Medieval History. She is now a postgraduate student and hopes to eventually earn her doctorate.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. What type of school did Emma attend?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>A private school</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>A grammar school</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>A state comprehensive school</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>A boarding school</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. What exams did Emma take at sixteen?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>A-levels</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>GCSEs</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>SATs</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>Entrance exams</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Which subjects did Emma study for her A-levels?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>History, Biology, and Mathematics</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>English Literature, Biology, and Chemistry</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>History, English Literature, and Biology</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>History, English, and Physics</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. How did Emma pay for her university studies?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>Her parents paid everything</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>She took a student loan</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>She was awarded a scholarship</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>She worked part-time</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What is Emma's current status?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>She is an undergraduate student</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>She is a postgraduate student</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>She has completed her doctorate</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>She is a school teacher</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- EXERCISE 6: Fill in the gaps -->
+        <div class="section">
+            <h2><span class="num">8</span>Вправа: доповніть речення</h2>
+            <div class="exercise-text">
+                1. In the US, students in Grades 9-12 attend <input type="text" class="gap-input" id="e6_1" placeholder="1"> .<br><br>
+                2. She decided to <input type="text" class="gap-input" id="e6_2" placeholder="2"> in a History course at the local college.<br><br>
+                3. Many students struggle to pay their <input type="text" class="gap-input" id="e6_3" placeholder="3"> without financial help.<br><br>
+                4. He was <input type="text" class="gap-input" id="e6_4" placeholder="4"> from school for cheating on the exam.<br><br>
+                5. The school offers a wide range of <input type="text" class="gap-input" id="e6_5" placeholder="5"> activities, including sports and music.
+            </div>
+            <button class="check-btn" onclick="checkEx6()">Перевірити</button>
+            <div class="feedback" id="f6"></div>
+        </div>
+
+        <!-- EXERCISE 7: Match the term to the definition -->
+        <div class="section">
+            <h2><span class="num">9</span>Вправа: поєднайте термін із визначенням</h2>
+            <p style="font-size: 14px; color: var(--text-light); margin-bottom: 16px;">Оберіть визначення, яке найкраще відповідає терміну.</p>
+            
+            <div class="exercise-item">
+                <div class="question">1. Curriculum</div>
+                <div class="options" id="e7_1_opts">
+                    <label class="opt-label"><input type="radio" name="e7_1" value="a"><span class="radio"></span>A document proving completion of a course</label>
+                    <label class="opt-label"><input type="radio" name="e7_1" value="b"><span class="radio"></span>The subjects taught in a school or course</label>
+                    <label class="opt-label"><input type="radio" name="e7_1" value="c"><span class="radio"></span>Money paid for education</label>
+                    <label class="opt-label"><input type="radio" name="e7_1" value="d"><span class="radio"></span>A break between school and university</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Distance learning</div>
+                <div class="options" id="e7_2_opts">
+                    <label class="opt-label"><input type="radio" name="e7_2" value="a"><span class="radio"></span>Learning that takes place online or remotely</label>
+                    <label class="opt-label"><input type="radio" name="e7_2" value="b"><span class="radio"></span>Learning through practical experience</label>
+                    <label class="opt-label"><input type="radio" name="e7_2" value="c"><span class="radio"></span>Learning in a foreign country</label>
+                    <label class="opt-label"><input type="radio" name="e7_2" value="d"><span class="radio"></span>Learning after regular school hours</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Homeschooling</div>
+                <div class="options" id="e7_3_opts">
+                    <label class="opt-label"><input type="radio" name="e7_3" value="a"><span class="radio"></span>Education provided at home by parents</label>
+                    <label class="opt-label"><input type="radio" name="e7_3" value="b"><span class="radio"></span>Education in a boarding school</label>
+                    <label class="opt-label"><input type="radio" name="e7_3" value="c"><span class="radio"></span>Online education programs</label>
+                    <label class="opt-label"><input type="radio" name="e7_3" value="d"><span class="radio"></span>Evening classes for adults</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Vocational training</div>
+                <div class="options" id="e7_4_opts">
+                    <label class="opt-label"><input type="radio" name="e7_4" value="a"><span class="radio"></span>Training for a specific job or trade</label>
+                    <label class="opt-label"><input type="radio" name="e7_4" value="b"><span class="radio"></span>General academic education</label>
+                    <label class="opt-label"><input type="radio" name="e7_4" value="c"><span class="radio"></span>Physical education classes</label>
+                    <label class="opt-label"><input type="radio" name="e7_4" value="d"><span class="radio"></span>Language learning courses</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Alumni</div>
+                <div class="options" id="e7_5_opts">
+                    <label class="opt-label"><input type="radio" name="e7_5" value="a"><span class="radio"></span>Current students of a school</label>
+                    <label class="opt-label"><input type="radio" name="e7_5" value="b"><span class="radio"></span>Teachers and staff of a school</label>
+                    <label class="opt-label"><input type="radio" name="e7_5" value="c"><span class="radio"></span>Former students of a school</label>
+                    <label class="opt-label"><input type="radio" name="e7_5" value="d"><span class="radio"></span>Parents of current students</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx7()">Перевірити</button>
+            <div class="feedback" id="f7"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/35</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+                <div class="summary-box"><div class="label">Доповніть речення</div><div class="value" id="scoreEx6">0/5</div></div>
+                <div class="summary-box"><div class="label">Поєднайте термін</div><div class="value" id="scoreEx7">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/35</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0, ex7: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false, ex6: false, ex7: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5 + scores.ex6 + scores.ex7;
+            document.getElementById('stickyScore').textContent = total + '/35';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/35';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/5';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('scoreEx6').textContent = scores.ex6 + '/5';
+                document.getElementById('scoreEx7').textContent = scores.ex7 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['primary', 'primary', 'secondary', 'gcse', 'university'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'a', e2_3: 'c', e2_4: 'b', e2_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'b', e3_2: 'c', e3_3: 'c', e3_4: 'c', e3_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['she got a scholarship to study at oxford', 'she received a scholarship to study at oxford', 'she was awarded a scholarship to study at oxford'],
+                ['after finishing school he decided to take a gap year', 'after leaving school he decided to take a gap year'],
+                ['maths and english are compulsory subjects', 'mathematics and english are compulsory subjects'],
+                ['he applied to five universities', 'he applied for five universities'],
+                ['she graduated from university with a bachelors degree in journalism', 'she graduated from university with a ba in journalism']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'c', e5_2: 'b', e5_3: 'c', e5_4: 'c', e5_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx6() {
+            const answers = ['high school', 'enrol', 'tuition fees', 'expelled', 'extracurricular'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e6_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex6 = correct; checked.ex6 = true;
+            const fb = document.getElementById('f6');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx7() {
+            const answers = { e7_1: 'b', e7_2: 'a', e7_3: 'a', e7_4: 'a', e7_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex7 = correct; checked.ex7 = true;
+            const fb = document.getElementById('f7');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro-clauses with So and Not — Deep Theory</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#FDF8F3;--bg2:#F5F0E8;--text:#2D2A26;
+--accent:#3D405B;--green:#81B29A;--red:#C84B31;
+--green-bg:rgba(129,178,154,.12);--red-bg:rgba(200,75,49,.08)
+}
+body{font-family:Segoe UI,sans-serif;background:var(--bg);color:var(--text);padding:80px 20px;line-height:1.7}
+.wrap{max-width:900px;margin:auto}
+h1{font-size:36px;margin-bottom:20px}
+.sec{background:#fff;padding:30px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.sec h2{color:var(--accent);margin-bottom:16px}
+.example{background:var(--bg2);padding:12px;border-left:4px solid var(--accent);margin:12px 0}
+.gap{width:170px;padding:6px;border:2px solid #ccc;border-radius:8px;text-align:center}
+.correct{border-color:var(--green);background:var(--green-bg)}
+.wrong{border-color:var(--red);background:var(--red-bg)}
+button{margin-top:10px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<h1>Pro-Clauses with <i>So</i> and <i>Not</i></h1>
+
+<div class="sec">
+<h2>1. ЩО ЦЕ ВЗАГАЛІ ТАКЕ</h2>
+
+<p><b>Pro-clause</b> — це спосіб НЕ повторювати всю думку, а замінити її короткою формою.</p>
+
+<div class="example">
+“I think he is right.” → “I think so.”
+</div>
+
+<p>👉 “so” = “так” (вся ідея вже включена)</p>
+
+<div class="example">
+“I don’t think he will come.” → “I don’t think so.”
+</div>
+
+<p>👉 “not” = заперечення цієї ідеї</p>
+
+</div>
+
+<div class="sec">
+<h2>2. SO = ПІДТВЕРДЖЕННЯ ДУМКИ</h2>
+
+<p>👉 використовується після дієслів мислення:</p>
+
+<ul>
+<li>think</li>
+<li>believe</li>
+<li>suppose</li>
+<li>expect</li>
+<li>hope</li>
+<li>guess</li>
+</ul>
+
+<div class="example">
+Do you think it will rain? → I think so.
+</div>
+
+<div class="example">
+Will she come? → I suppose so.
+</div>
+
+<p>👉 ми НЕ повторюємо:</p>
+
+<p>❌ I think it will rain<br>
+✅ I think so</p>
+
+</div>
+
+<div class="sec">
+<h2>3. NOT = ЗАПЕРЕЧЕННЯ</h2>
+
+<p>👉 використовується для заперечення тієї ж ідеї</p>
+
+<div class="example">
+Do you think he is right? → I don’t think so.
+</div>
+
+<div class="example">
+Will they win? → I guess not.
+</div>
+
+<p>👉 важливо:</p>
+
+<p><b>заперечення часто переноситься в головне дієслово</b></p>
+
+<div class="example">
+❌ I think not (можна, але формально)<br>
+✅ I don’t think so (звичайна мова)
+</div>
+
+</div>
+
+<div class="sec">
+<h2>4. ІНВЕРСІЯ З SO / NEITHER</h2>
+
+<p>👉 інша конструкція — для погодження</p>
+
+<div class="example">
+I am tired. → So am I.<br>
+I don’t like it. → Neither do I.
+</div>
+
+<p>👉 це інша модель, але пов’язана</p>
+
+</div>
+
+<div class="sec">
+<h2>5. ДУЖЕ ВАЖЛИВА РІЗНИЦЯ</h2>
+
+<p>👉 порівняй:</p>
+
+<div class="example">
+I think so → я думаю, що ТАК<br>
+I think not → я думаю, що НІ (формально)<br>
+I don’t think so → я думаю, що НІ (нормально)
+</div>
+
+<p>👉 тобто:</p>
+
+<ul>
+<li>“not” часто переходить у дієслово</li>
+<li>це називається <b>negative transfer</b></li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>6. ТИПОВІ ПОМИЛКИ</h2>
+
+<ul>
+<li>❌ I think no → ❌</li>
+<li>❌ I don’t think yes → ❌</li>
+<li>❌ I think he will come, I think so (повтор)</li>
+</ul>
+
+</div>
+
+<div class="sec">
+<h2>7. ВПРАВА</h2>
+
+1. Do you think it will rain? → I think ___ <input id="g1" class="gap"><br><br>
+2. Will he come? → I don’t think ___ <input id="g2" class="gap"><br><br>
+3. Will she pass? → I suppose ___ <input id="g3" class="gap"><br><br>
+4. Will they win? → I guess ___ <input id="g4" class="gap"><br><br>
+5. I am tired → ___ am I <input id="g5" class="gap"><br>
+
+<button onclick="check1()">Check</button>
+</div>
+
+<div class="sec">
+<h2>8. ПЕРЕКЛАД</h2>
+
+1. Я думаю, що так <input id="t1" class="gap"><br><br>
+2. Я думаю, що ні <input id="t2" class="gap"><br><br>
+3. Я сподіваюсь, що так <input id="t3" class="gap"><br><br>
+4. Я думаю, що він не прийде <input id="t4" class="gap"><br><br>
+5. Я теж не люблю це <input id="t5" class="gap"><br><br>
+
+<button onclick="check2()">Check</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=['so','so','so','not','so']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1]) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+
+function check2(){
+let a=[
+'i think so',
+'i dont think so',
+'i hope so',
+'i dont think he will come',
+'neither do i'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap correct'
+else el.className='gap wrong'
+}
+}
+</script>
+
+</body>
+</html>

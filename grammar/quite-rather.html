@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quite. Rather — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg: #FDF8F3; --bg-warm: #F5F0E8; --text: #2D2A26; --text-light: #6B6560; --accent: #3D405B; --accent-hover: #2F3247; --green: #81B29A; --green-bg: rgba(129,178,154,0.12); --red: #C84B31; --red-bg: rgba(200,75,49,0.08); --card: #FFFFFF; --shadow: rgba(45,42,38,0.06); --radius: 16px; --radius-sm: 10px; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; padding-bottom: 100px; }
+        .header { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: rgba(253,248,243,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(45,42,38,0.06); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; z-index: 100; }
+        .logo { font-size: 20px; font-weight: 700; }
+        .logo span { color: #E07A5F; }
+        .back-btn { padding: 8px 20px; background: var(--card); border: 1.5px solid rgba(45,42,38,0.1); border-radius: 50px; text-decoration: none; font-size: 14px; font-weight: 600; color: var(--text); }
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+        .section { background: var(--card); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 20px; box-shadow: 0 4px 24px var(--shadow); }
+        .section h2 { font-size: 20px; font-weight: 700; margin-bottom: 20px; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+        .section h2 .num { width: 32px; height: 32px; background: var(--accent); color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .theory-block { margin-bottom: 24px; }
+        .theory-block h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .theory-block p, .theory-block li { font-size: 16px; line-height: 1.7; margin-bottom: 8px; }
+        .theory-block ul { padding-left: 22px; margin-bottom: 12px; }
+        .example-box { background: var(--bg-warm); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 10px 0; font-size: 15px; }
+        .example-box .en { font-weight: 600; }
+        .example-box .ua { color: var(--text-light); font-size: 14px; margin-top: 4px; }
+        .exercise-item { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(45,42,38,0.06); }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .exercise-text { background: var(--bg-warm); padding: 20px 22px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 16px; line-height: 1.8; }
+        .gap-input { display: inline-block; width: 130px; padding: 6px 10px; border: 2px solid rgba(45,42,38,0.15); border-radius: 8px; font-size: 15px; text-align: center; outline: none; margin: 0 4px; }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--bg); border-radius: var(--radius-sm); cursor: pointer; border: 2px solid transparent; }
+        .opt-label input { display: none; }
+        .opt-label .radio { width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2); border-radius: 50%; position: relative; flex-shrink: 0; }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after { content: ''; position: absolute; top: 3px; left: 3px; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+        .check-btn { padding: 10px 24px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: 600; margin-top: 10px; }
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+        .translate-input { width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15); border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px; }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+        .sticky-result { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--card); padding: 16px 32px; border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18); font-size: 16px; font-weight: 700; z-index: 50; display: flex; align-items: center; gap: 12px; transition: transform 0.4s; border: 2px solid var(--accent); }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+        .final-summary { background: linear-gradient(135deg, var(--accent), #5E60A3); color: white; padding: 28px 32px; border-radius: var(--radius); margin-top: 32px; display: none; }
+        .final-summary.active { display: block; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .summary-details { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+        .summary-box { background: rgba(255,255,255,0.2); padding: 14px; border-radius: var(--radius-sm); text-align: center; }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+        @media (max-width: 640px) { .header { padding: 0 20px; } h1 { font-size: 26px; } .section { padding: 22px 20px; } }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">English<span>NMT</span></div>
+    <a href="../index.html" class="back-btn">← На головну</a>
+</header>
+
+<main class="main">
+    <h1>Quite. Rather</h1>
+    <div class="breadcrumb">Граматика → ADVERB → Quite. Rather</div>
+
+    <div class="section">
+        <h2><span class="num">1</span>Пояснення теми</h2>
+        <p><strong>Quite</strong> та <strong>rather</strong> — це прислівники ступеня, які модифікують прикметники та прислівники. Вони перекладаються як «досить», «цілком», але мають різні відтінки значення та різні правила вживання.</p>
+        <p><strong>Quite</strong> зазвичай має <em>нейтральний або позитивний</em> відтінок. <strong>Rather</strong> часто має <em>негативний або критичний</em> відтінок, особливо з неприємними прикметниками.</p>
+        <p>У НМТ часто перевіряють різницю між ними, а також їхню позицію в реченні.</p>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">2</span>Правила та приклади використання</h2>
+
+        <div class="theory-block">
+            <h3>2.1 Quite + adjective/adverb</h3>
+            <p><strong>З нейтральними/позитивними прикметниками:</strong> «досить», «цілком» (помірний ступінь)</p>
+            <div class="example-box">
+                <div class="en">The film was <u>quite</u> interesting.</div>
+                <div class="ua">Фільм був досить цікавим.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">She speaks English <u>quite</u> well.</div>
+                <div class="ua">Вона говорить англійською досить добре.</div>
+            </div>
+            <p><strong>З абсолютними прикметниками</strong> (perfect, impossible, amazing, wonderful): «цілком», «абсолютно»</p>
+            <div class="example-box">
+                <div class="en">The view was <u>quite</u> amazing.</div>
+                <div class="ua">Вид був абсолютно вражаючим.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">That's <u>quite</u> impossible.</div>
+                <div class="ua">Це цілком неможливо.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.2 Rather + adjective/adverb</h3>
+            <p><strong>З негативними/неприємними прикметниками:</strong> «досить» (з критичним відтінком)</p>
+            <div class="example-box">
+                <div class="en">The weather was <u>rather</u> cold.</div>
+                <div class="ua">Погода була досить холодною. (трохи скарга)</div>
+            </div>
+            <div class="example-box">
+                <div class="en">The test was <u>rather</u> difficult.</div>
+                <div class="ua">Тест був досить складним.</div>
+            </div>
+            <p><strong>З позитивними прикметниками:</strong> «надзвичайно», «дуже» (сильніше, ніж quite)</p>
+            <div class="example-box">
+                <div class="en">It was <u>rather</u> a good idea. / It was a <u>rather</u> good idea.</div>
+                <div class="ua">Це була дуже хороша ідея.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.3 Rather з іменниками</h3>
+            <p><strong>Структури:</strong></p>
+            <ul>
+                <li><strong>rather a/an + прикметник + іменник</strong> (формальніше)</li>
+                <li><strong>a rather + прикметник + іменник</strong> (більш поширено)</li>
+            </ul>
+            <div class="example-box">
+                <div class="en">It was <u>rather a</u> long journey.</div>
+                <div class="ua">Це була досить довга подорож.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">She is <u>a rather</u> strange person.</div>
+                <div class="ua">Вона досить дивна людина.</div>
+            </div>
+            <p><strong>Quite a/an + прикметник + іменник</strong> — теж можливо, але з іншим відтінком:</p>
+            <div class="example-box">
+                <div class="en">It was <u>quite a</u> good film. (нейтрально)</div>
+                <div class="ua">Це був досить хороший фільм.</div>
+            </div>
+            <div class="example-box">
+                <div class="en">It was <u>rather a</u> good film. (сильніше, емоційніше)</div>
+                <div class="ua">Це був дуже хороший фільм.</div>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2.4 Quite vs. Rather: порівняння</h3>
+            <table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;">
+                <tr style="background:var(--accent);color:white;"><th style="padding:10px 12px;text-align:left;">Критерій</th><th style="padding:10px 12px;text-align:left;">Quite</th><th style="padding:10px 12px;text-align:left;">Rather</th></tr>
+                <tr style="background:var(--bg-warm);"><td style="padding:10px 12px;border-bottom:1px solid rgba(45,42,38,0.06);">Відтінок</td><td style="padding:10px 12px;border-bottom:1px solid rgba(45,42,38,0.06);">нейтральний/позитивний</td><td style="padding:10px 12px;border-bottom:1px solid rgba(45,42,38,0.06);">негативний/критичний або сильний позитив</td></tr>
+                <tr style="background:var(--bg-warm);"><td style="padding:10px 12px;border-bottom:1px solid rgba(45,42,38,0.06);">Ступінь</td><td style="padding:10px 12px;border-bottom:1px solid rgba(45,42,38,0.06);">помірний</td><td style="padding:10px 12px;border-bottom:1px solid rgba(45,42,38,0.06);">сильніший</td></tr>
+                <tr style="background:var(--bg-warm);"><td style="padding:10px 12px;border-bottom:1px solid rgba(45,42,38,0.06);">З неприємними словами</td><td style="padding:10px 12px;border-bottom:1px solid rgba(45,42,38,0.06);">рідко</td><td style="padding:10px 12px;border-bottom:1px solid rgba(45,42,38,0.06);">часто</td></tr>
+                <tr style="background:var(--bg-warm);"><td style="padding:10px 12px;">З іменниками</td><td style="padding:10px 12px;">quite a/an + adj + N</td><td style="padding:10px 12px;">rather a/an + adj + N / a rather + adj + N</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">3</span>Особливості та типові помилки</h2>
+        <ul>
+            <li><strong>Quite</strong> з негативними словами звучить дивно. ❌ <em>quite terrible</em> → ✅ <em>rather terrible</em>.</li>
+            <li><strong>Rather</strong> з позитивними словами = сильне підсилення. <em>rather good</em> ≈ <em>very good</em>.</li>
+            <li><strong>Позиція з іменниками:</strong> <em>quite a good film</em> = <em>a quite good film</em> ❌ → <em>quite a good film</em> ✅. Для rather: <em>rather a good film</em> = <em>a rather good film</em> ✅ обидва.</li>
+            <li><strong>Quite</strong> перед дієсловом = «цілком», «повністю»: <em>I quite agree</em> (я цілком згоден).</li>
+            <li><strong>Rather</strong> може стояти перед дієсловом: <em>I rather like it</em> (мені це досить подобається).</li>
+            <li><strong>Not quite</strong> = «не цілком», «не зовсім»: <em>I'm not quite ready</em>.</li>
+            <li><strong>Rather not</strong> = «краще б ні»: <em>Would you like to go? — Rather not.</em></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">4</span>Вправа: впишіть quite або rather</h2>
+        <div class="exercise-text">
+            1. The hotel was <input type="text" class="gap-input" id="g1"> expensive, but worth it.<br>
+            2. She is <input type="text" class="gap-input" id="g2"> a talented musician.<br>
+            3. The weather was <input type="text" class="gap-input" id="g3"> awful yesterday.<br>
+            4. I <input type="text" class="gap-input" id="g4"> enjoyed the concert.<br>
+            5. That's <input type="text" class="gap-input" id="g5"> impossible to believe.
+        </div>
+        <button class="check-btn" onclick="checkGaps('g',5,['quite','quite','rather','quite','quite'])">Перевірити</button>
+        <div class="feedback" id="fg"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">5</span>Вправа: оберіть правильний варіант</h2>
+
+        <div class="exercise-item">
+            <div class="question">1. The film was _____ boring.</div>
+            <div class="options" id="c1_opts">
+                <label class="opt-label"><input type="radio" name="c1" value="a"><span class="radio"></span>quite</label>
+                <label class="opt-label"><input type="radio" name="c1" value="b"><span class="radio"></span>rather</label>
+                <label class="opt-label"><input type="radio" name="c1" value="c"><span class="radio"></span>very</label>
+                <label class="opt-label"><input type="radio" name="c1" value="d"><span class="radio"></span>too</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">2. It was _____ a surprise to see her.</div>
+            <div class="options" id="c2_opts">
+                <label class="opt-label"><input type="radio" name="c2" value="a"><span class="radio"></span>quite</label>
+                <label class="opt-label"><input type="radio" name="c2" value="b"><span class="radio"></span>rather</label>
+                <label class="opt-label"><input type="radio" name="c2" value="c"><span class="radio"></span>very</label>
+                <label class="opt-label"><input type="radio" name="c2" value="d"><span class="radio"></span>too</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">3. The room was _____ small for two people.</div>
+            <div class="options" id="c3_opts">
+                <label class="opt-label"><input type="radio" name="c3" value="a"><span class="radio"></span>quite</label>
+                <label class="opt-label"><input type="radio" name="c3" value="b"><span class="radio"></span>rather</label>
+                <label class="opt-label"><input type="radio" name="c3" value="c"><span class="radio"></span>enough</label>
+                <label class="opt-label"><input type="radio" name="c3" value="d"><span class="radio"></span>too</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">4. I _____ agree with you on this point.</div>
+            <div class="options" id="c4_opts">
+                <label class="opt-label"><input type="radio" name="c4" value="a"><span class="radio"></span>rather</label>
+                <label class="opt-label"><input type="radio" name="c4" value="b"><span class="radio"></span>quite</label>
+                <label class="opt-label"><input type="radio" name="c4" value="c"><span class="radio"></span>very</label>
+                <label class="opt-label"><input type="radio" name="c4" value="d"><span class="radio"></span>too</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">5. He is _____ strange person.</div>
+            <div class="options" id="c5_opts">
+                <label class="opt-label"><input type="radio" name="c5" value="a"><span class="radio"></span>a quite</label>
+                <label class="opt-label"><input type="radio" name="c5" value="b"><span class="radio"></span>quite a</label>
+                <label class="opt-label"><input type="radio" name="c5" value="c"><span class="radio"></span>a rather</label>
+                <label class="opt-label"><input type="radio" name="c5" value="d"><span class="radio"></span>rather a</label>
+            </div>
+        </div>
+        <button class="check-btn" onclick="checkChoice({c1:'b',c2:'a',c3:'b',c4:'b',c5:'c'},'fc')">Перевірити</button>
+        <div class="feedback" id="fc"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">6</span>Вправа: виправте помилки</h2>
+
+        <div class="exercise-item">
+            <div class="question">1. It was a quite good idea.</div>
+            <div class="options" id="e1_opts">
+                <label class="opt-label"><input type="radio" name="e1" value="a"><span class="radio"></span>a quite good idea</label>
+                <label class="opt-label"><input type="radio" name="e1" value="b"><span class="radio"></span>quite a good idea</label>
+                <label class="opt-label"><input type="radio" name="e1" value="c"><span class="radio"></span>rather a good idea</label>
+                <label class="opt-label"><input type="radio" name="e1" value="d"><span class="radio"></span>a good quite idea</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">2. The test was quite difficult for me.</div>
+            <div class="options" id="e2_opts">
+                <label class="opt-label"><input type="radio" name="e2" value="a"><span class="radio"></span>quite difficult</label>
+                <label class="opt-label"><input type="radio" name="e2" value="b"><span class="radio"></span>rather difficult</label>
+                <label class="opt-label"><input type="radio" name="e2" value="c"><span class="radio"></span>very difficult</label>
+                <label class="opt-label"><input type="radio" name="e2" value="d"><span class="radio"></span>too difficult</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">3. I rather don't like this place.</div>
+            <div class="options" id="e3_opts">
+                <label class="opt-label"><input type="radio" name="e3" value="a"><span class="radio"></span>rather don't like</label>
+                <label class="opt-label"><input type="radio" name="e3" value="b"><span class="radio"></span>don't rather like</label>
+                <label class="opt-label"><input type="radio" name="e3" value="c"><span class="radio"></span>don't quite like</label>
+                <label class="opt-label"><input type="radio" name="e3" value="d"><span class="radio"></span>rather not like</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">4. She is quite strange person.</div>
+            <div class="options" id="e4_opts">
+                <label class="opt-label"><input type="radio" name="e4" value="a"><span class="radio"></span>quite strange person</label>
+                <label class="opt-label"><input type="radio" name="e4" value="b"><span class="radio"></span>quite a strange person</label>
+                <label class="opt-label"><input type="radio" name="e4" value="c"><span class="radio"></span>a quite strange person</label>
+                <label class="opt-label"><input type="radio" name="e4" value="d"><span class="radio"></span>rather strange person</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">5. I'm not ready quite yet.</div>
+            <div class="options" id="e5_opts">
+                <label class="opt-label"><input type="radio" name="e5" value="a"><span class="radio"></span>not ready quite yet</label>
+                <label class="opt-label"><input type="radio" name="e5" value="b"><span class="radio"></span>not quite ready yet</label>
+                <label class="opt-label"><input type="radio" name="e5" value="c"><span class="radio"></span>not rather ready yet</label>
+                <label class="opt-label"><input type="radio" name="e5" value="d"><span class="radio"></span>quite not ready yet</label>
+            </div>
+        </div>
+        <button class="check-btn" onclick="checkChoice({e1:'b',e2:'b',e3:'c',e4:'b',e5:'b'},'fe')">Перевірити</button>
+        <div class="feedback" id="fe"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">7</span>Вправа: перекладіть речення</h2>
+
+        <div class="exercise-item">
+            <div class="question">1. Це була досить хороша ідея.</div>
+            <input type="text" class="translate-input" id="t1" placeholder="Ваша відповідь">
+        </div>
+        <div class="exercise-item">
+            <div class="question">2. Погода була досить холодною вчора.</div>
+            <input type="text" class="translate-input" id="t2" placeholder="Ваша відповідь">
+        </div>
+        <div class="exercise-item">
+            <div class="question">3. Я цілком згоден з тобою.</div>
+            <input type="text" class="translate-input" id="t3" placeholder="Ваша відповідь">
+        </div>
+        <div class="exercise-item">
+            <div class="question">4. Вона досить дивна людина.</div>
+            <input type="text" class="translate-input" id="t4" placeholder="Ваша відповідь">
+        </div>
+        <div class="exercise-item">
+            <div class="question">5. Це абсолютно неможливо.</div>
+            <input type="text" class="translate-input" id="t5" placeholder="Ваша відповідь">
+        </div>
+        <button class="check-btn" onclick="checkTrans([
+            ['it was quite a good idea','it was rather a good idea'],
+            ['the weather was rather cold yesterday'],
+            ['i quite agree with you'],
+            ['she is quite a strange person','she is a rather strange person'],
+            ['thats quite impossible','that is quite impossible']
+        ],'t','ft')">Перевірити</button>
+        <div class="feedback" id="ft"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">8</span>Вправа: quite чи rather?</h2>
+        <div class="exercise-text">
+            1. The book was <input type="text" class="gap-input" id="p1"> disappointing. (негативний відтінок)<br>
+            2. It was <input type="text" class="gap-input" id="p2"> a long way to walk.<br>
+            3. I'm <input type="text" class="gap-input" id="p3"> tired, but I can continue.<br>
+            4. The film was <input type="text" class="gap-input" id="p4"> good, I recommend it.<br>
+            5. He is <input type="text" class="gap-input" id="p5"> shy, but very kind.
+        </div>
+        <button class="check-btn" onclick="checkGaps('p',5,['rather','quite','quite','quite','rather'])">Перевірити</button>
+        <div class="feedback" id="fp"></div>
+    </div>
+
+    <div class="section">
+        <h2><span class="num">9</span>Вправа: оберіть правильне речення</h2>
+
+        <div class="exercise-item">
+            <div class="question">1.</div>
+            <div class="options" id="s1_opts">
+                <label class="opt-label"><input type="radio" name="s1" value="a"><span class="radio"></span>The test was quite difficult for me.</label>
+                <label class="opt-label"><input type="radio" name="s1" value="b"><span class="radio"></span>The test was rather difficult for me.</label>
+                <label class="opt-label"><input type="radio" name="s1" value="c"><span class="radio"></span>Both are correct, but with different meaning.</label>
+                <label class="opt-label"><input type="radio" name="s1" value="d"><span class="radio"></span>Both are wrong.</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">2.</div>
+            <div class="options" id="s2_opts">
+                <label class="opt-label"><input type="radio" name="s2" value="a"><span class="radio"></span>I rather like this music.</label>
+                <label class="opt-label"><input type="radio" name="s2" value="b"><span class="radio"></span>I quite like this music.</label>
+                <label class="opt-label"><input type="radio" name="s2" value="c"><span class="radio"></span>Both are correct.</label>
+                <label class="opt-label"><input type="radio" name="s2" value="d"><span class="radio"></span>Both are wrong.</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">3.</div>
+            <div class="options" id="s3_opts">
+                <label class="opt-label"><input type="radio" name="s3" value="a"><span class="radio"></span>It was a quite interesting book.</label>
+                <label class="opt-label"><input type="radio" name="s3" value="b"><span class="radio"></span>It was quite an interesting book.</label>
+                <label class="opt-label"><input type="radio" name="s3" value="c"><span class="radio"></span>Both are correct.</label>
+                <label class="opt-label"><input type="radio" name="s3" value="d"><span class="radio"></span>Both are wrong.</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">4.</div>
+            <div class="options" id="s4_opts">
+                <label class="opt-label"><input type="radio" name="s4" value="a"><span class="radio"></span>She is rather a good teacher.</label>
+                <label class="opt-label"><input type="radio" name="s4" value="b"><span class="radio"></span>She is a rather good teacher.</label>
+                <label class="opt-label"><input type="radio" name="s4" value="c"><span class="radio"></span>Both are correct.</label>
+                <label class="opt-label"><input type="radio" name="s4" value="d"><span class="radio"></span>Both are wrong.</label>
+            </div>
+        </div>
+        <div class="exercise-item">
+            <div class="question">5.</div>
+            <div class="options" id="s5_opts">
+                <label class="opt-label"><input type="radio" name="s5" value="a"><span class="radio"></span>I'm not quite ready.</label>
+                <label class="opt-label"><input type="radio" name="s5" value="b"><span class="radio"></span>I'm not rather ready.</label>
+                <label class="opt-label"><input type="radio" name="s5" value="c"><span class="radio"></span>Both are correct.</label>
+                <label class="opt-label"><input type="radio" name="s5" value="d"><span class="radio"></span>Both are wrong.</label>
+            </div>
+        </div>
+        <button class="check-btn" onclick="checkChoice({s1:'c',s2:'c',s3:'b',s4:'c',s5:'a'},'fs')">Перевірити</button>
+        <div class="feedback" id="fs"></div>
+    </div>
+
+    <div class="final-summary" id="finalSummary">
+        <h3>🎉 Вітаємо! Ви завершили тему</h3>
+        <p>Ось ваш підсумковий результат:</p>
+        <div class="summary-details">
+            <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/25</div></div>
+            <div class="summary-box"><div class="label">Gaps</div><div class="value" id="scoreG">0/5</div></div>
+            <div class="summary-box"><div class="label">Вибір</div><div class="value" id="scoreC">0/5</div></div>
+            <div class="summary-box"><div class="label">Помилки</div><div class="value" id="scoreE">0/5</div></div>
+            <div class="summary-box"><div class="label">Переклад</div><div class="value" id="scoreT">0/5</div></div>
+            <div class="summary-box"><div class="label">Quite/Rather</div><div class="value" id="scoreP">0/5</div></div>
+        </div>
+    </div>
+
+</main>
+
+<div class="sticky-result" id="stickyResult">
+    <span>Набрано:</span>
+    <span class="score" id="stickyScore">0/25</span>
+</div>
+
+<script>
+let scores = { g:0, c:0, e:0, t:0, p:0, s:0 };
+let checked = { g:false, c:false, e:false, t:false, p:false, s:false };
+
+function updateSticky() {
+    const total = scores.g + scores.c + scores.e + scores.t + scores.p + scores.s;
+    document.getElementById('stickyScore').textContent = total + '/25';
+    document.getElementById('stickyResult').classList.add('visible');
+    if (Object.values(checked).every(v => v)) {
+        document.getElementById('totalScore').textContent = total + '/25';
+        document.getElementById('scoreG').textContent = scores.g + '/5';
+        document.getElementById('scoreC').textContent = scores.c + '/5';
+        document.getElementById('scoreE').textContent = scores.e + '/5';
+        document.getElementById('scoreT').textContent = scores.t + '/5';
+        document.getElementById('scoreP').textContent = scores.p + '/5';
+        document.getElementById('scoreS').textContent = scores.s + '/5';
+        document.getElementById('finalSummary').classList.add('active');
+        document.getElementById('stickyResult').style.display = 'none';
+    }
+}
+
+function norm(t) { return t.trim().toLowerCase().replace(/[.,!?:;']/g, '').replace(/\s+/g, ' '); }
+
+function checkGaps(prefix, count, answers) {
+    let correct = 0;
+    for (let i = 1; i <= count; i++) {
+        const inp = document.getElementById(prefix + i);
+        const val = norm(inp.value);
+        const ans = norm(answers[i-1]);
+        if (val === ans) { inp.classList.add('correct'); inp.classList.remove('wrong'); correct++; }
+        else { inp.classList.add('wrong'); inp.classList.remove('correct'); }
+    }
+    scores[prefix] = correct; checked[prefix] = true;
+    const fb = document.getElementById('f' + prefix);
+    fb.textContent = correct === count ? '✅ Відмінно!' : `❌ Результат: ${correct}/${count}`;
+    fb.className = 'feedback ' + (correct === count ? 'correct' : 'wrong');
+    updateSticky();
+}
+
+function checkChoice(answers, fbId) {
+    let correct = 0, key = fbId.replace('f','');
+    for (let k in answers) {
+        const opts = document.getElementById(k + '_opts');
+        const sel = document.querySelector(`input[name="${k}"]:checked`);
+        opts.querySelectorAll('.opt-label').forEach(lb => {
+            lb.classList.add('disabled');
+            const inp = lb.querySelector('input');
+            if (inp.value === answers[k]) lb.classList.add('correct');
+            else if (sel && inp === sel) lb.classList.add('wrong');
+        });
+        if (sel && sel.value === answers[k]) correct++;
+    }
+    scores[key] = correct; checked[key] = true;
+    const fb = document.getElementById(fbId);
+    fb.textContent = `Результат: ${correct}/5`;
+    fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+    updateSticky();
+}
+
+function checkTrans(answers, prefix, fbId) {
+    let correct = 0, key = fbId.replace('f','');
+    answers.forEach((ansList, i) => {
+        const inp = document.getElementById(prefix + (i+1));
+        const val = norm(inp.value);
+        const ok = ansList.some(a => norm(a) === val);
+        if (ok) { inp.classList.add('correct'); inp.classList.remove('wrong'); correct++; }
+        else { inp.classList.add('wrong'); inp.classList.remove('correct'); }
+    });
+    scores[key] = correct; checked[key] = true;
+    const fb = document.getElementById(fbId);
+    fb.textContent = `Результат: ${correct}/5`;
+    fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+    updateSticky();
+}
+</script>
+</body>
+</html>

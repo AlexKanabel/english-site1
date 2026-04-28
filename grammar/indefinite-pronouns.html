@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indefinite Pronouns — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg: #FDF8F3; --bg-warm: #F5F0E8; --text: #2D2A26; --text-light: #6B6560; --accent: #3D405B; --green: #81B29A; --green-bg: rgba(129,178,154,0.12); --red: #C84B31; --red-bg: rgba(200,75,49,0.08); --card: #FFFFFF; --shadow: rgba(45,42,38,0.06); --radius: 16px; --radius-sm: 10px; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 100px; }
+        .header { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: rgba(253,248,243,0.95); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+        .logo { font-size: 20px; font-weight: 700; }
+        .logo span { color: #E07A5F; }
+        .main { padding-top: 100px; max-width: 800px; margin: auto; padding: 0 20px; }
+        h1 { font-size: 34px; margin-bottom: 10px; }
+        .section { background: var(--card); border-radius: var(--radius); padding: 28px; margin-bottom: 20px; box-shadow: 0 4px 24px var(--shadow); }
+        .section h2 { margin-bottom: 15px; color: var(--accent); }
+        .example { background: var(--bg-warm); padding: 12px; border-left: 4px solid var(--accent); margin: 10px 0; }
+        .gap-input { width: 140px; padding: 6px; border: 2px solid #ccc; border-radius: 8px; text-align: center; }
+        .correct { border-color: var(--green); background: var(--green-bg); }
+        .wrong { border-color: var(--red); background: var(--red-bg); }
+        .check-btn { margin-top: 10px; padding: 10px 24px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">English<span>NMT</span></div>
+</div>
+
+<div class="main">
+<h1>Indefinite Pronouns</h1>
+
+<div class="section">
+<h2>1. Пояснення теми</h2>
+<p><b>Indefinite pronouns</b> — це займенники, які позначають невизначену особу, предмет або кількість.</p>
+
+<p><b>Основні групи:</b></p>
+
+<p><b>-one / -body:</b> someone, anyone, no one, everyone</p>
+<p><b>-thing:</b> something, anything, nothing, everything</p>
+<p><b>-where:</b> somewhere, anywhere, nowhere, everywhere</p>
+
+<div class="example">
+<b>Someone</b> is calling you.
+</div>
+
+<div class="example">
+I don't know <b>anything</b>.
+</div>
+</div>
+
+<div class="section">
+<h2>2. Важливі правила</h2>
+
+<p><b>1. Однина!</b></p>
+<div class="example">
+Everyone <b>is</b> here (НЕ are)
+</div>
+
+<p><b>2. Something vs Anything</b></p>
+<ul>
+<li>something — ствердження</li>
+<li>anything — заперечення / питання</li>
+</ul>
+
+<div class="example">
+I have <b>something</b> to say.<br>
+I don't have <b>anything</b>.
+</div>
+
+<p><b>3. No one / nobody</b> = ніхто</p>
+
+<div class="example">
+<b>No one</b> knows the answer.
+</div>
+
+<p><b>4. Everything / nothing</b></p>
+
+<div class="example">
+<b>Everything</b> is ready.<br>
+<b>Nothing</b> is interesting.
+</div>
+
+<p><b>5. After pronouns → singular verb</b></p>
+
+<div class="example">
+Someone <b>is</b> here.
+</div>
+</div>
+
+<div class="section">
+<h2>3. Типові помилки</h2>
+<ul>
+<li>❌ Everyone are → ✅ Everyone is</li>
+<li>❌ I don't know something → ✅ I don't know anything</li>
+<li>❌ Nobody don't know → ✅ Nobody knows</li>
+<li>❌ Something is wrong? → (у питаннях) Anything</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>4. Вправа (встав слово)</h2>
+
+1. ___ is at the door (someone) <input id="g1" class="gap-input"><br><br>
+2. I don't know ___ (anything) <input id="g2" class="gap-input"><br><br>
+3. ___ knows the answer (everyone) <input id="g3" class="gap-input"><br><br>
+4. There is ___ in the box (nothing) <input id="g4" class="gap-input"><br><br>
+5. Did you see ___? (anyone) <input id="g5" class="gap-input"><br>
+
+<button class="check-btn" onclick="check1()">Перевірити</button>
+</div>
+
+<div class="section">
+<h2>5. Вибір</h2>
+
+1. I don't see ___<br>
+<input type="radio" name="q1" value="a"> someone<br>
+<input type="radio" name="q1" value="b"> anyone<br><br>
+
+2. ___ is here<br>
+<input type="radio" name="q2" value="a"> Everybody<br>
+<input type="radio" name="q2" value="b"> Everybody are<br><br>
+
+3. I have ___ to tell you<br>
+<input type="radio" name="q3" value="a"> something<br>
+<input type="radio" name="q3" value="b"> anything<br><br>
+
+4. ___ knows it<br>
+<input type="radio" name="q4" value="a"> No one<br>
+<input type="radio" name="q4" value="b"> Nobody don't<br><br>
+
+5. Is there ___ in the room?<br>
+<input type="radio" name="q5" value="a"> anything<br>
+<input type="radio" name="q5" value="b"> something<br><br>
+
+<button class="check-btn" onclick="check2()">Перевірити</button>
+</div>
+
+<div class="section">
+<h2>6. Виправ помилки</h2>
+
+1. Everyone are here → <input id="e1" class="gap-input"><br><br>
+2. I don't know something → <input id="e2" class="gap-input"><br><br>
+3. Nobody don't understand → <input id="e3" class="gap-input"><br><br>
+4. Something is there? → <input id="e4" class="gap-input"><br><br>
+5. Everything are ready → <input id="e5" class="gap-input"><br>
+
+<button class="check-btn" onclick="check3()">Перевірити</button>
+</div>
+
+<div class="section">
+<h2>7. Переклад</h2>
+
+1. Хтось дзвонить <input id="t1" class="gap-input"><br><br>
+2. Я нічого не знаю <input id="t2" class="gap-input"><br><br>
+3. Усі тут <input id="t3" class="gap-input"><br><br>
+4. Ніхто не розуміє <input id="t4" class="gap-input"><br><br>
+5. Чи є тут щось? <input id="t5" class="gap-input"><br><br>
+
+<button class="check-btn" onclick="check4()">Перевірити</button>
+</div>
+
+</div>
+
+<script>
+function norm(t){return t.toLowerCase().trim()}
+
+function check1(){
+let a=['someone','anything','everyone','nothing','anyone']
+for(let i=1;i<=5;i++){
+let el=document.getElementById('g'+i)
+if(norm(el.value)===a[i-1]) el.className='gap-input correct'
+else el.className='gap-input wrong'
+}
+}
+
+function check2(){
+let a=['b','a','a','a','a']
+for(let i=1;i<=5;i++){
+let sel=document.querySelector('input[name=q'+i+']:checked')
+if(!sel) continue
+if(sel.value===a[i-1]) sel.parentElement.style.color='green'
+else sel.parentElement.style.color='red'
+}
+}
+
+function check3(){
+let a=[
+'everyone is here',
+'i dont know anything',
+'nobody understands',
+'is there anything',
+'everything is ready'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('e'+i)
+if(a.includes(norm(el.value))) el.className='gap-input correct'
+else el.className='gap-input wrong'
+}
+}
+
+function check4(){
+let a=[
+'someone is calling',
+'i dont know anything',
+'everyone is here',
+'nobody understands',
+'is there anything'
+]
+for(let i=1;i<=5;i++){
+let el=document.getElementById('t'+i)
+if(a.includes(norm(el.value))) el.className='gap-input correct'
+else el.className='gap-input wrong'
+}
+}
+</script>
+
+</body>
+</html>

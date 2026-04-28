@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In Society — English NMT Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FDF8F3;
+            --bg-warm: #F5F0E8;
+            --text: #2D2A26;
+            --text-light: #6B6560;
+            --accent: #E07A5F;
+            --accent-hover: #C96A52;
+            --green: #81B29A;
+            --green-bg: rgba(129,178,154,0.12);
+            --red: #C84B31;
+            --red-bg: rgba(200,75,49,0.08);
+            --card: #FFFFFF;
+            --shadow: rgba(45,42,38,0.06);
+            --shadow-hover: rgba(45,42,38,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            background: rgba(253,248,243,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+        .back-btn {
+            padding: 8px 20px; background: var(--card);
+            border: 1.5px solid rgba(45,42,38,0.1);
+            border-radius: 50px; text-decoration: none;
+            font-size: 14px; font-weight: 600; color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(45,42,38,0.08); }
+
+        .main { padding-top: 100px; max-width: 800px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 34px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .breadcrumb { font-size: 14px; color: var(--text-light); margin-bottom: 40px; }
+
+        .section {
+            background: var(--card); border-radius: var(--radius);
+            padding: 28px 32px; margin-bottom: 20px;
+            box-shadow: 0 4px 24px var(--shadow);
+        }
+        .section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 20px;
+            color: var(--accent); display: flex; align-items: center; gap: 10px;
+        }
+        .section h2 .num {
+            width: 32px; height: 32px; background: var(--accent);
+            color: white; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: var(--bg-warm); padding: 14px 16px;
+            border-radius: var(--radius-sm); transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-2px); }
+        .vocab-word { font-weight: 700; font-size: 15px; color: var(--text); }
+        .vocab-meaning { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+        .exercise-item {
+            margin-bottom: 24px; padding-bottom: 24px;
+            border-bottom: 1px solid rgba(45,42,38,0.06);
+        }
+        .exercise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .exercise-text {
+            background: var(--bg-warm); padding: 20px 22px;
+            border-radius: var(--radius-sm); margin-bottom: 20px;
+            font-size: 16px; line-height: 1.8;
+        }
+        .gap-input {
+            display: inline-block; width: 130px; padding: 6px 10px;
+            border: 2px solid rgba(45,42,38,0.15); border-radius: 8px;
+            font-size: 15px; text-align: center; outline: none;
+            margin: 0 4px; transition: border-color 0.2s;
+        }
+        .gap-input:focus { border-color: var(--accent); }
+        .gap-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .gap-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .question { font-size: 16px; margin-bottom: 14px; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--bg);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: all 0.2s; border: 2px solid transparent;
+        }
+        .opt-label:hover { background: rgba(224,122,95,0.06); }
+        .opt-label input { display: none; }
+        .opt-label .radio {
+            width: 20px; height: 20px; border: 2px solid rgba(45,42,38,0.2);
+            border-radius: 50%; position: relative; flex-shrink: 0;
+        }
+        .opt-label input:checked + .radio { border-color: var(--accent); }
+        .opt-label input:checked + .radio::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+        }
+        .opt-label.correct { border-color: var(--green); background: var(--green-bg); }
+        .opt-label.wrong { border-color: var(--red); background: var(--red-bg); }
+        .opt-label.disabled { pointer-events: none; opacity: 0.7; }
+
+        .check-btn {
+            padding: 10px 24px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-size: 15px; font-weight: 600; transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .check-btn:hover { background: var(--accent-hover); }
+        .check-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .feedback { margin-top: 10px; font-size: 15px; font-weight: 600; min-height: 22px; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+
+        .translate-input {
+            width: 100%; padding: 10px 14px; border: 2px solid rgba(45,42,38,0.15);
+            border-radius: 8px; font-size: 15px; outline: none; margin-top: 8px;
+        }
+        .translate-input:focus { border-color: var(--accent); }
+        .translate-input.correct { border-color: var(--green); background: var(--green-bg); }
+        .translate-input.wrong { border-color: var(--red); background: var(--red-bg); }
+
+        .sticky-result {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card); padding: 16px 32px;
+            border-radius: 50px; box-shadow: 0 12px 40px rgba(45,42,38,0.18);
+            font-size: 16px; font-weight: 700; z-index: 50;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 2px solid var(--accent);
+        }
+        .sticky-result.visible { transform: translateX(-50%) translateY(0); }
+        .sticky-result .score { color: var(--accent); font-size: 22px; }
+
+        .final-summary {
+            background: linear-gradient(135deg, var(--accent), #F4A261);
+            color: white; padding: 28px 32px; border-radius: var(--radius);
+            margin-top: 32px; display: none;
+        }
+        .final-summary.active { display: block; animation: fadeIn 0.5s ease; }
+        .final-summary h3 { font-size: 22px; margin-bottom: 12px; }
+        .final-summary p { font-size: 16px; opacity: 0.95; }
+        .summary-details {
+            margin-top: 16px; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+        }
+        .summary-box {
+            background: rgba(255,255,255,0.2); padding: 14px;
+            border-radius: var(--radius-sm); text-align: center;
+        }
+        .summary-box .label { font-size: 13px; opacity: 0.9; }
+        .summary-box .value { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 0 20px; }
+            h1 { font-size: 26px; }
+            .section { padding: 22px 20px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">English<span>NMT</span></div>
+        <a href="../index.html" class="back-btn">← На головну</a>
+    </header>
+
+    <main class="main">
+        <h1>In Society</h1>
+        <div class="breadcrumb">Лексика → SOCIETY → In Society</div>
+
+        <!-- VOCABULARY -->
+        <div class="section">
+            <h2><span class="num">1</span>Словник</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card"><div class="vocab-word">society</div><div class="vocab-meaning">суспільство</div></div>
+                <div class="vocab-card"><div class="vocab-word">community</div><div class="vocab-meaning">громада, спільнота</div></div>
+                <div class="vocab-card"><div class="vocab-word">population</div><div class="vocab-meaning">населення</div></div>
+                <div class="vocab-card"><div class="vocab-word">citizen</div><div class="vocab-meaning">громадянин</div></div>
+                <div class="vocab-card"><div class="vocab-word">resident</div><div class="vocab-meaning">мешканець</div></div>
+                <div class="vocab-card"><div class="vocab-word">local</div><div class="vocab-meaning">місцевий житель</div></div>
+                <div class="vocab-card"><div class="vocab-word">foreigner</div><div class="vocab-meaning">іноземець</div></div>
+                <div class="vocab-card"><div class="vocab-word">immigrant</div><div class="vocab-meaning">іммігрант</div></div>
+                <div class="vocab-card"><div class="vocab-word">emigrant</div><div class="vocab-meaning">емігрант</div></div>
+                <div class="vocab-card"><div class="vocab-word">refugee</div><div class="vocab-meaning">біженець</div></div>
+                <div class="vocab-card"><div class="vocab-word">minority</div><div class="vocab-meaning">меншина</div></div>
+                <div class="vocab-card"><div class="vocab-word">majority</div><div class="vocab-meaning">більшість</div></div>
+                <div class="vocab-card"><div class="vocab-word">ethnic group</div><div class="vocab-meaning">етнічна група</div></div>
+                <div class="vocab-card"><div class="vocab-word">race</div><div class="vocab-meaning">раса</div></div>
+                <div class="vocab-card"><div class="vocab-word">nationality</div><div class="vocab-meaning">національність</div></div>
+                <div class="vocab-card"><div class="vocab-word">culture</div><div class="vocab-meaning">культура</div></div>
+                <div class="vocab-card"><div class="vocab-word">tradition</div><div class="vocab-meaning">традиція</div></div>
+                <div class="vocab-card"><div class="vocab-word">custom</div><div class="vocab-meaning">звичай</div></div>
+                <div class="vocab-card"><div class="vocab-word">habit</div><div class="vocab-meaning">звичка</div></div>
+                <div class="vocab-card"><div class="vocab-word">values</div><div class="vocab-meaning">цінності</div></div>
+                <div class="vocab-card"><div class="vocab-word">belief</div><div class="vocab-meaning">впевненість, віра</div></div>
+                <div class="vocab-card"><div class="vocab-word">religion</div><div class="vocab-meaning">релігія</div></div>
+                <div class="vocab-card"><div class="vocab-word">faith</div><div class="vocab-meaning">віросповідання, віра</div></div>
+                <div class="vocab-card"><div class="vocab-word">language</div><div class="vocab-meaning">мова</div></div>
+                <div class="vocab-card"><div class="vocab-word">dialect</div><div class="vocab-meaning">діалект</div></div>
+                <div class="vocab-card"><div class="vocab-word">generation</div><div class="vocab-meaning">покоління</div></div>
+                <div class="vocab-card"><div class="vocab-word">age group</div><div class="vocab-meaning">вікова група</div></div>
+                <div class="vocab-card"><div class="vocab-word">youth</div><div class="vocab-meaning">молодь</div></div>
+                <div class="vocab-card"><div class="vocab-word">elderly</div><div class="vocab-meaning">люди похилого віку</div></div>
+                <div class="vocab-card"><div class="vocab-word">senior citizen</div><div class="vocab-meaning">пенсіонер</div></div>
+                <div class="vocab-card"><div class="vocab-word">teenager</div><div class="vocab-meaning">підліток</div></div>
+                <div class="vocab-card"><div class="vocab-word">adolescent</div><div class="vocab-meaning">юнак, підліток</div></div>
+                <div class="vocab-card"><div class="vocab-word">adult</div><div class="vocab-meaning">дорослий</div></div>
+                <div class="vocab-card"><div class="vocab-word">child</div><div class="vocab-meaning">дитина</div></div>
+                <div class="vocab-card"><div class="vocab-word">toddler</div><div class="vocab-meaning">малюк</div></div>
+                <div class="vocab-card"><div class="vocab-word">infant</div><div class="vocab-meaning">немовля</div></div>
+                <div class="vocab-card"><div class="vocab-word">family</div><div class="vocab-meaning">сім'я</div></div>
+                <div class="vocab-card"><div class="vocab-word">household</div><div class="vocab-meaning">домогосподарство</div></div>
+                <div class="vocab-card"><div class="vocab-word">single-parent family</div><div class="vocab-meaning">неповна сім'я</div></div>
+                <div class="vocab-card"><div class="vocab-word">extended family</div><div class="vocab-meaning">велика сім'я</div></div>
+                <div class="vocab-card"><div class="vocab-word">nuclear family</div><div class="vocab-meaning">нуклеарна сім'я</div></div>
+                <div class="vocab-card"><div class="vocab-word">sibling</div><div class="vocab-meaning">рідний брат/сестра</div></div>
+                <div class="vocab-card"><div class="vocab-word">relative</div><div class="vocab-meaning">родич</div></div>
+                <div class="vocab-card"><div class="vocab-word">ancestor</div><div class="vocab-meaning">предок</div></div>
+                <div class="vocab-card"><div class="vocab-word">descendant</div><div class="vocab-meaning">нащадок</div></div>
+                <div class="vocab-card"><div class="vocab-word">neighbour</div><div class="vocab-meaning">сусід</div></div>
+                <div class="vocab-card"><div class="vocab-word">acquaintance</div><div class="vocab-meaning">знайомий</div></div>
+                <div class="vocab-card"><div class="vocab-word">stranger</div><div class="vocab-meaning">незнайомець</div></div>
+                <div class="vocab-card"><div class="vocab-word">colleague</div><div class="vocab-meaning">колега</div></div>
+                <div class="vocab-card"><div class="vocab-word">classmate</div><div class="vocab-meaning">однокласник</div></div>
+                <div class="vocab-card"><div class="vocab-word">peer</div><div class="vocab-meaning">рівний, одноліток</div></div>
+                <div class="vocab-card"><div class="vocab-word">social class</div><div class="vocab-meaning">соціальний клас</div></div>
+                <div class="vocab-card"><div class="vocab-word">upper class</div><div class="vocab-meaning">вищий клас</div></div>
+                <div class="vocab-card"><div class="vocab-word">middle class</div><div class="vocab-meaning">середній клас</div></div>
+                <div class="vocab-card"><div class="vocab-word">working class</div><div class="vocab-meaning">робочий клас</div></div>
+                <div class="vocab-card"><div class="vocab-word">poverty</div><div class="vocab-meaning">бідність</div></div>
+                <div class="vocab-card"><div class="vocab-word">wealth</div><div class="vocab-meaning">багатство</div></div>
+                <div class="vocab-card"><div class="vocab-word">equality</div><div class="vocab-meaning">рівність</div></div>
+                <div class="vocab-card"><div class="vocab-word">inequality</div><div class="vocab-meaning">нерівність</div></div>
+                <div class="vocab-card"><div class="vocab-word">justice</div><div class="vocab-meaning">справедливість</div></div>
+                <div class="vocab-card"><div class="vocab-word">injustice</div><div class="vocab-meaning">несправедливість</div></div>
+                <div class="vocab-card"><div class="vocab-word">freedom</div><div class="vocab-meaning">свобода</div></div>
+                <div class="vocab-card"><div class="vocab-word">rights</div><div class="vocab-meaning">права</div></div>
+                <div class="vocab-card"><div class="vocab-word">human rights</div><div class="vocab-meaning">права людини</div></div>
+                <div class="vocab-card"><div class="vocab-word">duty / obligation</div><div class="vocab-meaning">обов'язок</div></div>
+                <div class="vocab-card"><div class="vocab-word">responsibility</div><div class="vocab-meaning">відповідальність</div></div>
+                <div class="vocab-card"><div class="vocab-word">law</div><div class="vocab-meaning">закон</div></div>
+                <div class="vocab-card"><div class="vocab-word">rule</div><div class="vocab-meaning">правило</div></div>
+                <div class="vocab-card"><div class="vocab-word">regulation</div><div class="vocab-meaning">регулювання, правило</div></div>
+                <div class="vocab-card"><div class="vocab-word">government</div><div class="vocab-meaning">уряд</div></div>
+                <div class="vocab-card"><div class="vocab-word">authority</div><div class="vocab-meaning">влада</div></div>
+                <div class="vocab-card"><div class="vocab-word">politics</div><div class="vocab-meaning">політика</div></div>
+                <div class="vocab-card"><div class="vocab-word">politician</div><div class="vocab-meaning">політик</div></div>
+                <div class="vocab-card"><div class="vocab-word">election</div><div class="vocab-meaning">вибори</div></div>
+                <div class="vocab-card"><div class="vocab-word">vote</div><div class="vocab-meaning">голосувати</div></div>
+                <div class="vocab-card"><div class="vocab-word">campaign</div><div class="vocab-meaning">кампанія</div></div>
+                <div class="vocab-card"><div class="vocab-word">party</div><div class="vocab-meaning">партія</div></div>
+                <div class="vocab-card"><div class="vocab-word">democracy</div><div class="vocab-meaning">демократія</div></div>
+                <div class="vocab-card"><div class="vocab-word">dictatorship</div><div class="vocab-meaning">диктатура</div></div>
+                <div class="vocab-card"><div class="vocab-word">constitution</div><div class="vocab-meaning">конституція</div></div>
+                <div class="vocab-card"><div class="vocab-word">parliament</div><div class="vocab-meaning">парламент</div></div>
+                <div class="vocab-card"><div class="vocab-word">court</div><div class="vocab-meaning">суд</div></div>
+                <div class="vocab-card"><div class="vocab-word">judge</div><div class="vocab-meaning">суддя</div></div>
+                <div class="vocab-card"><div class="vocab-word">lawyer</div><div class="vocab-meaning">адвокат</div></div>
+                <div class="vocab-card"><div class="vocab-word">police</div><div class="vocab-meaning">поліція</div></div>
+                <div class="vocab-card"><div class="vocab-word">officer</div><div class="vocab-meaning">офіцер, поліцейський</div></div>
+                <div class="vocab-card"><div class="vocab-word">crime</div><div class="vocab-meaning">злочин</div></div>
+                <div class="vocab-card"><div class="vocab-word">criminal</div><div class="vocab-meaning">злочинець</div></div>
+                <div class="vocab-card"><div class="vocab-word">victim</div><div class="vocab-meaning">жертва</div></div>
+                <div class="vocab-card"><div class="vocab-word">witness</div><div class="vocab-meaning">свідок</div></div>
+                <div class="vocab-card"><div class="vocab-word">evidence</div><div class="vocab-meaning">докази</div></div>
+                <div class="vocab-card"><div class="vocab-word">punishment</div><div class="vocab-meaning">покарання</div></div>
+                <div class="vocab-card"><div class="vocab-word">prison / jail</div><div class="vocab-meaning">в'язниця</div></div>
+                <div class="vocab-card"><div class="vocab-word">fine</div><div class="vocab-meaning">штраф</div></div>
+                <div class="vocab-card"><div class="vocab-word">tax</div><div class="vocab-meaning">податок</div></div>
+                <div class="vocab-card"><div class="vocab-word">welfare</div><div class="vocab-meaning">добробут, соціальна допомога</div></div>
+                <div class="vocab-card"><div class="vocab-word">benefit</div><div class="vocab-meaning">пільга, допомога</div></div>
+                <div class="vocab-card"><div class="vocab-word">pension</div><div class="vocab-meaning">пенсія</div></div>
+                <div class="vocab-card"><div class="vocab-word">unemployment</div><div class="vocab-meaning">безробіття</div></div>
+                <div class="vocab-card"><div class="vocab-word">employment</div><div class="vocab-meaning">зайнятість</div></div>
+                <div class="vocab-card"><div class="vocab-word">volunteer</div><div class="vocab-meaning">волонтер</div></div>
+                <div class="vocab-card"><div class="vocab-word">charity</div><div class="vocab-meaning">благодійність</div></div>
+                <div class="vocab-card"><div class="vocab-word">donation</div><div class="vocab-meaning">пожертва</div></div>
+                <div class="vocab-card"><div class="vocab-word">organisation</div><div class="vocab-meaning">організація</div></div>
+                <div class="vocab-card"><div class="vocab-word">NGO</div><div class="vocab-meaning">неурядова організація</div></div>
+                <div class="vocab-card"><div class="vocab-word">demonstration</div><div class="vocab-meaning">демонстрація</div></div>
+                <div class="vocab-card"><div class="vocab-word">protest</div><div class="vocab-meaning">протест</div></div>
+                <div class="vocab-card"><div class="vocab-word">strike</div><div class="vocab-meaning">страйк</div></div>
+                <div class="vocab-card"><div class="vocab-word">boycott</div><div class="vocab-meaning">бойкот</div></div>
+                <div class="vocab-card"><div class="vocab-word">petition</div><div class="vocab-meaning">петиція</div></div>
+                <div class="vocab-card"><div class="vocab-word">social media</div><div class="vocab-meaning">соціальні мережі</div></div>
+                <div class="vocab-card"><div class="vocab-word">influence</div><div class="vocab-meaning">вплив</div></div>
+                <div class="vocab-card"><div class="vocab-word">trend</div><div class="vocab-meaning">тренд</div></div>
+                <div class="vocab-card"><div class="vocab-word">stereotype</div><div class="vocab-meaning">стереотип</div></div>
+                <div class="vocab-card"><div class="vocab-word">prejudice</div><div class="vocab-meaning">упередження</div></div>
+                <div class="vocab-card"><div class="vocab-word">discrimination</div><div class="vocab-meaning">дискримінація</div></div>
+                <div class="vocab-card"><div class="vocab-word">racism</div><div class="vocab-meaning">расизм</div></div>
+                <div class="vocab-card"><div class="vocab-word">sexism</div><div class="vocab-meaning">сексизм</div></div>
+                <div class="vocab-card"><div class="vocab-word">bullying</div><div class="vocab-meaning">цькування</div></div>
+                <div class="vocab-card"><div class="vocab-word">harassment</div><div class="vocab-meaning">домагання</div></div>
+                <div class="vocab-card"><div class="vocab-word">tolerance</div><div class="vocab-meaning">толерантність</div></div>
+                <div class="vocab-card"><div class="vocab-word">respect</div><div class="vocab-meaning">повага</div></div>
+                <div class="vocab-card"><div class="vocab-word">diversity</div><div class="vocab-meaning">різноманітність</div></div>
+                <div class="vocab-card"><div class="vocab-word">integration</div><div class="vocab-meaning">інтеграція</div></div>
+                <div class="vocab-card"><div class="vocab-word">cooperation</div><div class="vocab-meaning">співпраця</div></div>
+                <div class="vocab-card"><div class="vocab-word">conflict</div><div class="vocab-meaning">конфлікт</div></div>
+                <div class="vocab-card"><div class="vocab-word">violence</div><div class="vocab-meaning">насильство</div></div>
+                <div class="vocab-card"><div class="vocab-word">peace</div><div class="vocab-meaning">мир</div></div>
+                <div class="vocab-card"><div class="vocab-word">security</div><div class="vocab-meaning">безпека</div></div>
+                <div class="vocab-card"><div class="vocab-word">safety</div><div class="vocab-meaning">безпека</div></div>
+            </div>
+        </div>
+
+        <!-- EXERCISE 1: Text gaps -->
+        <div class="section">
+            <h2><span class="num">2</span>Вправа: текст із пропусками</h2>
+            <div class="exercise-text">
+                Every <input type="text" class="gap-input" id="e1_1" placeholder="1"> has the right to vote in democratic <input type="text" class="gap-input" id="e1_2" placeholder="2"> . Unfortunately, some groups still face <input type="text" class="gap-input" id="e1_3" placeholder="3"> and <input type="text" class="gap-input" id="e1_4" placeholder="4"> in many parts of the world. Many <input type="text" class="gap-input" id="e1_5" placeholder="5"> work hard to protect human rights and promote equality.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Перевірити</button>
+            <div class="feedback" id="f1"></div>
+        </div>
+
+        <!-- EXERCISE 2: Matching -->
+        <div class="section">
+            <h2><span class="num">3</span>Вправа: оберіть переклад</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. prejudice</div>
+                <div class="options" id="e2_1_opts">
+                    <label class="opt-label"><input type="radio" name="e2_1" value="a"><span class="radio"></span>передумова</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="b"><span class="radio"></span>упередження</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="c"><span class="radio"></span>перевага</label>
+                    <label class="opt-label"><input type="radio" name="e2_1" value="d"><span class="radio"></span>прогноз</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. welfare</div>
+                <div class="options" id="e2_2_opts">
+                    <label class="opt-label"><input type="radio" name="e2_2" value="a"><span class="radio"></span>добробут, соціальна допомога</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="b"><span class="radio"></span>здоров'я</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="c"><span class="radio"></span>багатство</label>
+                    <label class="opt-label"><input type="radio" name="e2_2" value="d"><span class="radio"></span>освіта</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. petition</div>
+                <div class="options" id="e2_3_opts">
+                    <label class="opt-label"><input type="radio" name="e2_3" value="a"><span class="radio"></span>протест</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="b"><span class="radio"></span>страйк</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="c"><span class="radio"></span>петиція</label>
+                    <label class="opt-label"><input type="radio" name="e2_3" value="d"><span class="radio"></span>кампанія</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. descendant</div>
+                <div class="options" id="e2_4_opts">
+                    <label class="opt-label"><input type="radio" name="e2_4" value="a"><span class="radio"></span>предок</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="b"><span class="radio"></span>родич</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="c"><span class="radio"></span>нащадок</label>
+                    <label class="opt-label"><input type="radio" name="e2_4" value="d"><span class="radio"></span>сусід</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. tolerance</div>
+                <div class="options" id="e2_5_opts">
+                    <label class="opt-label"><input type="radio" name="e2_5" value="a"><span class="radio"></span>терпимість, толерантність</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="b"><span class="radio"></span>терпіння</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="c"><span class="radio"></span>прийняття</label>
+                    <label class="opt-label"><input type="radio" name="e2_5" value="d"><span class="radio"></span>розуміння</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx2()">Перевірити</button>
+            <div class="feedback" id="f2"></div>
+        </div>
+
+        <!-- EXERCISE 3: Multiple choice -->
+        <div class="section">
+            <h2><span class="num">4</span>Вправа: оберіть правильну відповідь</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. A person who moves to another country to live there permanently is an...</div>
+                <div class="options" id="e3_1_opts">
+                    <label class="opt-label"><input type="radio" name="e3_1" value="a"><span class="radio"></span>emigrant</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="b"><span class="radio"></span>immigrant</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="c"><span class="radio"></span>refugee</label>
+                    <label class="opt-label"><input type="radio" name="e3_1" value="d"><span class="radio"></span>foreigner</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Treating someone unfairly because of their race is called...</div>
+                <div class="options" id="e3_2_opts">
+                    <label class="opt-label"><input type="radio" name="e3_2" value="a"><span class="radio"></span>sexism</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="b"><span class="radio"></span>racism</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="c"><span class="radio"></span>bullying</label>
+                    <label class="opt-label"><input type="radio" name="e3_2" value="d"><span class="radio"></span>harassment</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. A government system where people choose their leaders is...</div>
+                <div class="options" id="e3_3_opts">
+                    <label class="opt-label"><input type="radio" name="e3_3" value="a"><span class="radio"></span>dictatorship</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="b"><span class="radio"></span>monarchy</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="c"><span class="radio"></span>democracy</label>
+                    <label class="opt-label"><input type="radio" name="e3_3" value="d"><span class="radio"></span>oligarchy</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. People who work without pay to help others are called...</div>
+                <div class="options" id="e3_4_opts">
+                    <label class="opt-label"><input type="radio" name="e3_4" value="a"><span class="radio"></span>employees</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="b"><span class="radio"></span>volunteers</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="c"><span class="radio"></span>politicians</label>
+                    <label class="opt-label"><input type="radio" name="e3_4" value="d"><span class="radio"></span>criminals</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. The state of having no job is called...</div>
+                <div class="options" id="e3_5_opts">
+                    <label class="opt-label"><input type="radio" name="e3_5" value="a"><span class="radio"></span>employment</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="b"><span class="radio"></span>retirement</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="c"><span class="radio"></span>unemployment</label>
+                    <label class="opt-label"><input type="radio" name="e3_5" value="d"><span class="radio"></span>pension</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Перевірити</button>
+            <div class="feedback" id="f3"></div>
+        </div>
+
+        <!-- EXERCISE 4: Translation -->
+        <div class="section">
+            <h2><span class="num">5</span>Вправа: перекладіть речення</h2>
+            
+            <div class="exercise-item">
+                <div class="question">1. Кожен громадянин має право на свободу слова та рівність перед законом.</div>
+                <input type="text" class="translate-input" id="e4_1" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Благодійна організація збирає кошти для допомоги біженцям.</div>
+                <input type="text" class="translate-input" id="e4_2" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. Уряд повинен боротися з бідністю та забезпечити соціальну допомогу нужденним.</div>
+                <input type="text" class="translate-input" id="e4_3" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Волонтери організували демонстрацію на захист прав людини.</div>
+                <input type="text" class="translate-input" id="e4_4" placeholder="Ваша відповідь">
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. Толерантність і повага до різноманітності є основою мирного суспільства.</div>
+                <input type="text" class="translate-input" id="e4_5" placeholder="Ваша відповідь">
+            </div>
+            <button class="check-btn" onclick="checkEx4()">Перевірити</button>
+            <div class="feedback" id="f4"></div>
+        </div>
+
+        <!-- EXERCISE 5: Reading -->
+        <div class="section">
+            <h2><span class="num">6</span>Вправа: прочитайте текст і дайте відповіді</h2>
+            <div class="exercise-text">
+                Maria has been a volunteer at a local charity for five years. The organisation helps homeless people find temporary accommodation and provides them with food, clothing, and medical care. Last month, Maria organised a petition to demand better welfare support from the government. She believes that every citizen deserves a decent standard of living, regardless of their background. Unfortunately, many politicians ignore the problems of the working class and focus only on the interests of the wealthy. Maria decided to take action after she witnessed an elderly man being denied basic medical treatment because he couldn't afford it. She posted about the situation on social media, and her post went viral. Thousands of people joined her campaign, and they held a peaceful demonstration in front of the parliament building. The protest attracted media attention, and the government finally promised to review its policies on social benefits. Maria hopes that her actions will lead to real change and inspire others to stand up against injustice.
+            </div>
+            
+            <div class="exercise-item">
+                <div class="question">1. What does the charity organisation help with?</div>
+                <div class="options" id="e5_1_opts">
+                    <label class="opt-label"><input type="radio" name="e5_1" value="a"><span class="radio"></span>Finding jobs for immigrants</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="b"><span class="radio"></span>Helping homeless people with accommodation, food, and medical care</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="c"><span class="radio"></span>Teaching children from poor families</label>
+                    <label class="opt-label"><input type="radio" name="e5_1" value="d"><span class="radio"></span>Organising political campaigns</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">2. Why did Maria organise a petition?</div>
+                <div class="options" id="e5_2_opts">
+                    <label class="opt-label"><input type="radio" name="e5_2" value="a"><span class="radio"></span>To become famous on social media</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="b"><span class="radio"></span>To demand better welfare support from the government</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="c"><span class="radio"></span>To close the charity organisation</label>
+                    <label class="opt-label"><input type="radio" name="e5_2" value="d"><span class="radio"></span>To protest against immigrants</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">3. What made Maria take action?</div>
+                <div class="options" id="e5_3_opts">
+                    <label class="opt-label"><input type="radio" name="e5_3" value="a"><span class="radio"></span>She lost her job</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="b"><span class="radio"></span>She saw an elderly man being denied medical treatment</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="c"><span class="radio"></span>She was asked by politicians</label>
+                    <label class="opt-label"><input type="radio" name="e5_3" value="d"><span class="radio"></span>She wanted to start a new career</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">4. Where did the demonstration take place?</div>
+                <div class="options" id="e5_4_opts">
+                    <label class="opt-label"><input type="radio" name="e5_4" value="a"><span class="radio"></span>At the charity office</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="b"><span class="radio"></span>In front of the parliament building</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="c"><span class="radio"></span>At the hospital</label>
+                    <label class="opt-label"><input type="radio" name="e5_4" value="d"><span class="radio"></span>On social media</label>
+                </div>
+            </div>
+            <div class="exercise-item">
+                <div class="question">5. What did the government promise to do?</div>
+                <div class="options" id="e5_5_opts">
+                    <label class="opt-label"><input type="radio" name="e5_5" value="a"><span class="radio"></span>Close all charities</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="b"><span class="radio"></span>Review its policies on social benefits</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="c"><span class="radio"></span>Ignore the protest</label>
+                    <label class="opt-label"><input type="radio" name="e5_5" value="d"><span class="radio"></span>Arrest the protesters</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Перевірити</button>
+            <div class="feedback" id="f5"></div>
+        </div>
+
+        <!-- FINAL SUMMARY -->
+        <div class="final-summary" id="finalSummary">
+            <h3>🎉 Вітаємо! Ви завершили тему</h3>
+            <p>Ось ваш підсумковий результат:</p>
+            <div class="summary-details">
+                <div class="summary-box"><div class="label">Всього балів</div><div class="value" id="totalScore">0/25</div></div>
+                <div class="summary-box"><div class="label">Текст із пропусками</div><div class="value" id="scoreEx1">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад слів</div><div class="value" id="scoreEx2">0/5</div></div>
+                <div class="summary-box"><div class="label">Вибір відповіді</div><div class="value" id="scoreEx3">0/5</div></div>
+                <div class="summary-box"><div class="label">Переклад речень</div><div class="value" id="scoreEx4">0/5</div></div>
+                <div class="summary-box"><div class="label">Читання</div><div class="value" id="scoreEx5">0/5</div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="sticky-result" id="stickyResult">
+        <span>Набрано:</span>
+        <span class="score" id="stickyScore">0/25</span>
+    </div>
+
+    <script>
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0 };
+        let checked = { ex1: false, ex2: false, ex3: false, ex4: false, ex5: false };
+
+        function updateSticky() {
+            const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4 + scores.ex5;
+            document.getElementById('stickyScore').textContent = total + '/25';
+            document.getElementById('stickyResult').classList.add('visible');
+            
+            if (Object.values(checked).every(v => v)) {
+                document.getElementById('totalScore').textContent = total + '/25';
+                document.getElementById('scoreEx1').textContent = scores.ex1 + '/5';
+                document.getElementById('scoreEx2').textContent = scores.ex2 + '/5';
+                document.getElementById('scoreEx3').textContent = scores.ex3 + '/5';
+                document.getElementById('scoreEx4').textContent = scores.ex4 + '/5';
+                document.getElementById('scoreEx5').textContent = scores.ex5 + '/5';
+                document.getElementById('finalSummary').classList.add('active');
+                document.getElementById('stickyResult').style.display = 'none';
+            }
+        }
+
+        function checkEx1() {
+            const answers = ['citizen', 'elections', 'discrimination', 'injustice', 'NGOs'];
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                const input = document.getElementById('e1_' + (i+1));
+                const val = input.value.trim().toLowerCase();
+                if (val === ans) {
+                    input.classList.add('correct'); input.classList.remove('wrong');
+                    correct++;
+                } else {
+                    input.classList.add('wrong'); input.classList.remove('correct');
+                }
+            });
+            scores.ex1 = correct; checked.ex1 = true;
+            const fb = document.getElementById('f1');
+            fb.textContent = correct === 5 ? '✅ Відмінно! 5/5' : `❌ Результат: ${correct}/5. Перевірте помилки.`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : 'wrong');
+            updateSticky();
+        }
+
+        function checkEx2() {
+            const answers = { e2_1: 'b', e2_2: 'a', e2_3: 'c', e2_4: 'c', e2_5: 'a' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex2 = correct; checked.ex2 = true;
+            const fb = document.getElementById('f2');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx3() {
+            const answers = { e3_1: 'b', e3_2: 'b', e3_3: 'c', e3_4: 'b', e3_5: 'c' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex3 = correct; checked.ex3 = true;
+            const fb = document.getElementById('f3');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx4() {
+            const answers = [
+                ['every citizen has the right to freedom of speech and equality before the law'],
+                ['the charity organisation is raising funds to help refugees', 'the charitable organisation is collecting money to help refugees'],
+                ['the government must fight poverty and provide welfare for the needy', 'the government should fight poverty and provide social assistance to the needy'],
+                ['volunteers organised a demonstration in defence of human rights', 'volunteers organised a demonstration to protect human rights'],
+                ['tolerance and respect for diversity are the foundation of a peaceful society', 'tolerance and respect for diversity are the basis of a peaceful society']
+            ];
+            let correct = 0;
+            answers.forEach((ansList, i) => {
+                const input = document.getElementById('e4_' + (i+1));
+                const val = input.value.trim().toLowerCase().replace(/[.,!?:;]/g, '');
+                const isCorrect = ansList.some(a => val === a.toLowerCase().replace(/[.,!?:;]/g, ''));
+                if (isCorrect) { input.classList.add('correct'); input.classList.remove('wrong'); correct++; }
+                else { input.classList.add('wrong'); input.classList.remove('correct'); }
+            });
+            scores.ex4 = correct; checked.ex4 = true;
+            const fb = document.getElementById('f4');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+
+        function checkEx5() {
+            const answers = { e5_1: 'b', e5_2: 'b', e5_3: 'b', e5_4: 'b', e5_5: 'b' };
+            let correct = 0;
+            for (let key in answers) {
+                const opts = document.getElementById(key + '_opts');
+                const selected = document.querySelector(`input[name="${key}"]:checked`);
+                opts.querySelectorAll('.opt-label').forEach(label => {
+                    label.classList.add('disabled');
+                    const inp = label.querySelector('input');
+                    if (inp.value === answers[key]) label.classList.add('correct');
+                    else if (selected && inp === selected) label.classList.add('wrong');
+                });
+                if (selected && selected.value === answers[key]) correct++;
+            }
+            scores.ex5 = correct; checked.ex5 = true;
+            const fb = document.getElementById('f5');
+            fb.textContent = `Результат: ${correct}/5`;
+            fb.className = 'feedback ' + (correct === 5 ? 'correct' : (correct >= 3 ? '' : 'wrong'));
+            updateSticky();
+        }
+    </script>
+</body>
+</html>
